@@ -1,0 +1,21 @@
+{
+  "project": {
+    "name": "restful-booker-demo",
+    "language": "pt-BR",
+    "owner": "Andreline Lira"
+  },
+  "environments": {
+    "restful-booker": {
+      "baseUrl": "https://restful-booker.herokuapp.com",
+      "kind": "test",
+      "allowed": true,
+      "description": "Public API built for API-testing practice (shared, reset periodically). Only endpoints that need no credentials are exercised; data is fictitious."
+    }
+  },
+  "security": {
+    "blockedHosts": [],
+    "allowDataCreationIn": [
+      "restful-booker"
+    ]
+  }
+}

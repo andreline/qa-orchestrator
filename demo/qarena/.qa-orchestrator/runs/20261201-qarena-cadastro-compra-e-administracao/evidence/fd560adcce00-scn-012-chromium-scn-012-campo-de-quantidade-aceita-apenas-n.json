@@ -1,0 +1,15 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Carrinho › [SCN-012] Campo de quantidade aceita apenas números",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "expected",
+  "result": {
+    "status": "passed",
+    "durationMs": 1747,
+    "startTime": "2026-12-01T20:15:28.333Z",
+    "retry": 0
+  },
+  "errors": []
+}

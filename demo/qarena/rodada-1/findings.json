@@ -1,0 +1,143 @@
+[
+  {
+    "id": "FND-001",
+    "kind": "question",
+    "severity": null,
+    "title": "REQ-003: espaços no e-mail devem ser removidos automaticamente ou rejeitados com mensagem?",
+    "requirementIds": [
+      "REQ-003"
+    ],
+    "scenarioIds": []
+  },
+  {
+    "id": "FND-002",
+    "kind": "question",
+    "severity": null,
+    "title": "REQ-009: por quanto tempo a sessão deve durar com e sem 'Lembrar-me', e a sessão sem a opção deve sobreviver ao reinício do navegador?",
+    "requirementIds": [
+      "REQ-009"
+    ],
+    "scenarioIds": []
+  },
+  {
+    "id": "FND-003",
+    "kind": "defect",
+    "severity": "high",
+    "title": "Conta bloqueada consegue acessar a área logada",
+    "requirementIds": [
+      "REQ-001"
+    ],
+    "scenarioIds": [
+      "SCN-002"
+    ]
+  },
+  {
+    "id": "FND-004",
+    "kind": "defect",
+    "severity": "high",
+    "title": "Cadastro pendente acessa a área logada pelo link 'Continuar mesmo assim'",
+    "requirementIds": [
+      "REQ-011"
+    ],
+    "scenarioIds": [
+      "SCN-013"
+    ]
+  },
+  {
+    "id": "FND-005",
+    "kind": "defect",
+    "severity": "high",
+    "title": "Conta em primeiro acesso entra direto sem ser obrigada a trocar a senha",
+    "requirementIds": [
+      "REQ-010"
+    ],
+    "scenarioIds": [
+      "SCN-012"
+    ]
+  },
+  {
+    "id": "FND-006",
+    "kind": "defect",
+    "severity": "medium",
+    "title": "Usuário sem permissão vê uma área logada vazia, sem nenhuma mensagem",
+    "requirementIds": [
+      "REQ-006"
+    ],
+    "scenarioIds": [
+      "SCN-008"
+    ]
+  },
+  {
+    "id": "FND-007",
+    "kind": "question",
+    "severity": null,
+    "title": "Mensagem de 'senha incorreta' pode permitir enumeração de contas: produto e segurança concordam com o REQ-002?",
+    "requirementIds": [
+      "REQ-002"
+    ],
+    "scenarioIds": [
+      "SCN-003"
+    ]
+  },
+  {
+    "id": "FND-008",
+    "kind": "defect",
+    "severity": "medium",
+    "title": "Senha incorreta exibe 'Usuário não encontrado' para uma conta existente",
+    "requirementIds": [
+      "REQ-002"
+    ],
+    "scenarioIds": [
+      "SCN-003"
+    ]
+  },
+  {
+    "id": "FND-009",
+    "kind": "defect",
+    "severity": "medium",
+    "title": "E-mail válido com espaços nas pontas é tratado como 'Usuário não encontrado'",
+    "requirementIds": [
+      "REQ-003"
+    ],
+    "scenarioIds": [
+      "SCN-004"
+    ]
+  },
+  {
+    "id": "FND-010",
+    "kind": "defect",
+    "severity": "low",
+    "title": "Botão Entrar fica habilitado com campos obrigatórios vazios",
+    "requirementIds": [
+      "REQ-004"
+    ],
+    "scenarioIds": [
+      "SCN-005",
+      "SCN-006"
+    ]
+  },
+  {
+    "id": "FND-011",
+    "kind": "defect",
+    "severity": "low",
+    "title": "Formato de e-mail não é validado antes do envio do formulário",
+    "requirementIds": [
+      "REQ-005"
+    ],
+    "scenarioIds": [
+      "SCN-007"
+    ]
+  },
+  {
+    "id": "FND-012",
+    "kind": "question",
+    "severity": null,
+    "title": "Sessão sem 'Lembrar-me' continua ativa após reiniciar o navegador: é o comportamento desejado?",
+    "requirementIds": [
+      "REQ-009"
+    ],
+    "scenarioIds": [
+      "SCN-011"
+    ]
+  }
+]

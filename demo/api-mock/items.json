@@ -1,0 +1,18 @@
+{
+  "requirements": [
+    { "text": "GET /health returns 200 with status ok", "source": "requirements.md #1" },
+    { "text": "GET /products lists the catalog with sku, name and price", "source": "requirements.md #2" },
+    { "text": "POST /orders with a known sku and positive quantity returns 201 with id, quantity and total = price x quantity", "source": "requirements.md #3" },
+    { "text": "POST /orders rejects an unknown sku with 422", "source": "requirements.md #4" },
+    { "text": "POST /orders rejects a quantity lower than 1 with 422", "source": "requirements.md #5" },
+    { "text": "GET /orders/{id} returns the created order, and 404 for an unknown id", "source": "requirements.md #6" }
+  ],
+  "scenarios": [
+    { "title": "Health check answers ok", "layer": "api", "priority": "P3", "requirementIds": ["REQ-001"], "expected": "200 {status: ok}" },
+    { "title": "Catalog exposes sku, name and price", "layer": "api", "priority": "P2", "requirementIds": ["REQ-002"], "expected": "200 with the three fields" },
+    { "title": "Order is created with the correct total", "layer": "api", "priority": "P1", "requirementIds": ["REQ-003"], "data": "BOOK-001 x2", "expected": "201, total 50" },
+    { "title": "Unknown sku is rejected", "type": "negative", "layer": "api", "priority": "P2", "requirementIds": ["REQ-004"], "expected": "422" },
+    { "title": "Quantity lower than 1 is rejected", "type": "boundary", "layer": "api", "priority": "P1", "requirementIds": ["REQ-005"], "data": "quantity 0 and -3", "expected": "422 for both" },
+    { "title": "Created order can be read back; unknown id is 404", "layer": "api", "priority": "P2", "requirementIds": ["REQ-006"], "expected": "200 for the created id, 404 for an unknown id" }
+  ]
+}

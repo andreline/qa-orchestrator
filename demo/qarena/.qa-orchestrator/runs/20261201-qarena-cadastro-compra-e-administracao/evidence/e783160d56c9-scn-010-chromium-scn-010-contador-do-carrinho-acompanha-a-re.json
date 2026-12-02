@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Carrinho › [SCN-010] Contador do carrinho acompanha a remoção de um item",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 6908,
+    "startTime": "2026-12-01T20:15:12.766Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByTestId('app-sidebar-badge-carrinho')\nExpected: \"1\"\nReceived: \"2\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveText\" with timeout 5000ms\n  - waiting for getByTestId('app-sidebar-badge-carrinho')\n    14 × locator resolved to <span data-testid=\"app-sidebar-badge-carrinho\" class=\"flex h-5 min-w-5 items-center justify-center rounded-full bg-neon-cyan px-1.5 font-mono text-xs font-semibold text-base-900\">2</span>\n       - unexpected value \"2\"\n\n\n  148 |     await page.waitForTimeout(400);\n  149 |     await expect(page.locator('[data-testid^=\"carrinho-item-\"]')).toHaveCount(1);\n> 150 |     await expect(page.getByTestId('app-sidebar-badge-carrinho')).toHaveText('1');\n      |                                                                  ^\n  151 |   });\n  152 |\n  153 |   test('[SCN-011] Carrinho é exclusivo de cada conta', async ({ page }) => {\n    at <project>\\tests\\compras-admin.spec.ts:150:66"
+  ]
+}

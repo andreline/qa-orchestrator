@@ -1,0 +1,49 @@
+{
+  "runner": "qa-api-runner",
+  "executedAt": "2026-12-01T20:15:38.655Z",
+  "environment": "local",
+  "scenario": "SCN-001",
+  "name": "health check",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:4010/health",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "connection": "keep-alive",
+      "content-type": "application/json",
+      "date": "Tue, 01 Dec 2026 20:15:38 GMT",
+      "keep-alive": "timeout=5",
+      "transfer-encoding": "chunked"
+    },
+    "body": {
+      "status": "ok"
+    },
+    "elapsedMs": 87
+  },
+  "assertions": [
+    {
+      "name": "status",
+      "ok": true,
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "name": "jsonPath $.status",
+      "ok": true,
+      "expected": "ok",
+      "actual": "ok"
+    },
+    {
+      "name": "response time",
+      "ok": true,
+      "expected": "<= 2000 ms",
+      "actual": "87 ms"
+    }
+  ],
+  "passed": true,
+  "captured": {}
+}

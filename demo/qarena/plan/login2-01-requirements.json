@@ -1,0 +1,82 @@
+{
+  "requirements": [
+    {
+      "text": "Usuário com status bloqueado não deve conseguir acessar o sistema",
+      "source": "requisitos/Login #1"
+    },
+    {
+      "text": "Senha incorreta deve exibir uma mensagem clara informando que a senha está incorreta",
+      "source": "requisitos/Login #2"
+    },
+    {
+      "text": "O e-mail informado deve ser validado, incluindo espaços em branco no início ou no fim",
+      "source": "requisitos/Login #3",
+      "ambiguities": [
+        "Não define se os espaços devem ser removidos (trim) ou rejeitados com mensagem"
+      ]
+    },
+    {
+      "text": "O botão de entrar só deve ficar habilitado quando e-mail e senha estiverem preenchidos",
+      "source": "requisitos/Login #4"
+    },
+    {
+      "text": "O formato do e-mail deve ser validado antes do envio do formulário",
+      "source": "requisitos/Login #5"
+    },
+    {
+      "text": "Usuário sem permissão de acesso deve ver uma mensagem clara, nunca uma tela vazia",
+      "source": "requisitos/Login #6"
+    },
+    {
+      "text": "Uma conta suspensa deve ser barrada no login, com uma mensagem clara explicando o motivo",
+      "source": "requisitos/Login #7"
+    },
+    {
+      "text": "Depois de sair da conta, voltar no navegador não deve mostrar novamente uma tela autenticada",
+      "source": "requisitos/Login #8"
+    },
+    {
+      "text": "A opção \"Lembrar-me\" deve realmente manter a sessão ativa por mais tempo quando marcada",
+      "source": "requisitos/Login #9",
+      "ambiguities": [
+        "Não define a duração da sessão com e sem a opção, nem o comportamento ao reiniciar o navegador"
+      ]
+    },
+    {
+      "text": "Uma conta em primeiro acesso deve ser obrigada a trocar a senha antes de continuar usando o sistema",
+      "source": "requisitos/Login #10"
+    },
+    {
+      "text": "Um cadastro pendente de regularização não deve dar acesso ao restante do sistema até ser regularizado",
+      "source": "requisitos/Login #11"
+    },
+    {
+      "text": "Depois de regularizar o cadastro, o status pendente não deve voltar a aparecer nos próximos logins",
+      "source": "requisitos/Login #12"
+    },
+    {
+      "text": "Um cadastro pendente de regularização não deve conseguir finalizar compras acessando rotas diretamente pela URL",
+      "source": "requisitos/Login #13"
+    },
+    {
+      "text": "Uma conta ativa com credenciais válidas acessa a área logada",
+      "source": "implicit: pré-condição de todos os demais requisitos de login"
+    },
+    {
+      "text": "Mensagens de falha de autenticação não revelam se a conta existe (OWASP Authentication Cheat Sheet: Authentication Responses)",
+      "source": "implicit: OWASP, aplicado a funcionalidades que identificam pessoas"
+    },
+    {
+      "text": "A recuperação de senha responde da mesma forma para e-mails cadastrados e não cadastrados (OWASP Forgot Password Cheat Sheet)",
+      "source": "implicit: OWASP, aplicado a funcionalidades que identificam pessoas"
+    },
+    {
+      "text": "O sistema deve avisar quando o e-mail informado no cadastro já estiver cadastrado",
+      "source": "requisitos/Cadastro #5 (impacta a análise de enumeração)"
+    },
+    {
+      "text": "O e-mail é reconhecido no login sem diferenciar maiúsculas de minúsculas (normalização de identificador, OWASP WSTG-IDNT-04)",
+      "source": "implicit: OWASP WSTG-IDNT-04, objetivo de normalização de identificadores"
+    }
+  ]
+}

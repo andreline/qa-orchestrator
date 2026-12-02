@@ -1,0 +1,5 @@
+{
+  "project": { "name": "orders-api-demo", "language": "en" },
+  "environments": { "local": { "baseUrl": "http://127.0.0.1:4010", "kind": "test", "allowed": true } },
+  "security": { "blockedHosts": [], "allowDataCreationIn": ["local"] }
+}

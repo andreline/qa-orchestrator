@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Meus Pedidos › [SCN-022] Valor do pedido é o total pago, já com o desconto do cupom",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 2288,
+    "startTime": "2026-12-01T20:16:19.442Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(received).toBeCloseTo(expected, precision)\n\nExpected: 127.42\nReceived: 149.9\n\nExpected precision:    2\nExpected difference: < 0.005\nReceived difference:   22.480000000000004\n\n  279 |     const numero = (await page.getByTestId('checkout-numero-pedido').innerText()).trim();\n  280 |     await page.goto('/app/pedidos');\n> 281 |     expect(await valor(page, `pedidos-total-${numero}`)).toBeCloseTo(pago, 2);\n      |                                                          ^\n  282 |   });\n  283 |\n  284 |   test('[SCN-023] Filtro por status mostra apenas pedidos com aquele status', async ({ page }) => {\n    at <project>\\tests\\compras-admin.spec.ts:281:58"
+  ]
+}

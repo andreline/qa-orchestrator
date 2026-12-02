@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Cadastro › [SCN-006] Mensagem de sucesso não aparece quando o cadastro não é concluído",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 3269,
+    "startTime": "2026-12-01T20:14:57.276Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: mensagem de sucesso exibida sem cadastro concluído\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true\n\n  91 |     await evidencia(page, 'mensagem-apos-cadastro-recusado');\n  92 |     const concluido = await contaFoiCriada(page, 'usuario.sucesso@qazero.com', 'Nova@123456');\n> 93 |     expect(mostrouSucesso && !concluido, 'mensagem de sucesso exibida sem cadastro concluído').toBe(false);\n     |                                                                                                ^\n  94 |   });\n  95 |\n  96 |   test('[SCN-007] A tecla Tab percorre os campos na ordem visual do formulário', async ({ page }) => {\n    at <project>\\tests\\compras-admin.spec.ts:93:96"
+  ]
+}

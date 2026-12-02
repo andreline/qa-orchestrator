@@ -1,0 +1,15 @@
+{
+  "runner": "playwright",
+  "test": "identidade-sessao.spec.ts › Sessão · matriz de logout (requisito de ausência) › [SCN-022] Após sair, acesso direto às rotas protegidas não mostra área autenticada",
+  "file": "identidade-sessao.spec.ts",
+  "project": "webkit",
+  "expectedStatus": "passed",
+  "outcome": "expected",
+  "result": {
+    "status": "passed",
+    "durationMs": 22871,
+    "startTime": "2026-12-01T20:13:33.159Z",
+    "retry": 0
+  },
+  "errors": []
+}

@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Área Administrativa › com administrador › [SCN-031] Excluir produto pede confirmação antes de excluir",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 2681,
+    "startTime": "2026-12-01T20:17:10.611Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: algum pedido de confirmação\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n  393 |       const modal = await page.locator('[role=\"dialog\"], [data-testid*=\"confirm\"]').count();\n  394 |       await evidencia(page, 'apos-clicar-excluir');\n> 395 |       expect(pediuConfirmacao || modal > 0, 'algum pedido de confirmação').toBe(true);\n      |                                                                            ^\n  396 |       await expect(page.getByTestId('admin-item-adesivo-encontrei-um-bug')).toBeVisible();\n  397 |     });\n  398 |\n    at <project>\\tests\\compras-admin.spec.ts:395:76"
+  ]
+}

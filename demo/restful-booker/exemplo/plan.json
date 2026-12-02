@@ -1,0 +1,49 @@
+{
+  "requirements": [
+    {
+      "text": "POST /booking com uma reserva válida responde 200 com bookingid e a reserva enviada",
+      "source": "apidoc · CreateBooking"
+    },
+    {
+      "text": "Dados inválidos são recusados com erro do cliente (4xx), nunca 5xx",
+      "source": "implicit: convenção HTTP/REST"
+    },
+    {
+      "text": "GET /ping responde 201 (verificação de saúde)",
+      "source": "apidoc · HealthCheck"
+    }
+  ],
+  "scenarios": [
+    {
+      "title": "Criar reserva válida devolve bookingid e os dados enviados",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "data": "reserva fictícia com sobrenome único",
+      "expected": "200 com bookingid e booking igual ao enviado"
+    },
+    {
+      "title": "Reserva com tipos inválidos é recusada com 4xx",
+      "type": "negative",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "data": "totalprice e datas como texto",
+      "steps": "1. POST /booking com totalprice \"muito\", depositpaid \"talvez\" e datas \"ontem\"/\"amanhã\"\n2. Conferir o status e o corpo",
+      "expected": "4xx, sem detalhes internos"
+    },
+    {
+      "title": "Verificação manual do health check",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-003"
+      ]
+    }
+  ]
+}

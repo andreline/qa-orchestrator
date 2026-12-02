@@ -1,0 +1,74 @@
+{
+  "baseUrl": "https://restful-booker.herokuapp.com",
+  "variables": {
+    "nome": "QaOrchestrator",
+    "sobrenome": "Demo{{env.QA_DEMO_SUFFIX}}"
+  },
+  "requests": [
+    {
+      "scenario": "SCN-001",
+      "name": "criar reserva válida",
+      "method": "POST",
+      "path": "/booking",
+      "headers": {
+        "accept": "application/json"
+      },
+      "json": {
+        "firstname": "{{nome}}",
+        "lastname": "{{sobrenome}}",
+        "totalprice": 321,
+        "depositpaid": true,
+        "bookingdates": {
+          "checkin": "2099-03-10",
+          "checkout": "2099-03-12"
+        },
+        "additionalneeds": "Café da manhã"
+      },
+      "expect": {
+        "status": 200,
+        "jsonPathExists": [
+          "$.bookingid"
+        ],
+        "jsonPath": {
+          "$.booking.firstname": "{{nome}}",
+          "$.booking.lastname": "{{sobrenome}}",
+          "$.booking.totalprice": 321,
+          "$.booking.depositpaid": true,
+          "$.booking.bookingdates.checkin": "2099-03-10"
+        }
+      },
+      "capture": {
+        "id": "$.bookingid"
+      }
+    },
+    {
+      "scenario": "SCN-002",
+      "name": "reserva com tipos inválidos",
+      "method": "POST",
+      "path": "/booking",
+      "headers": {
+        "accept": "application/json"
+      },
+      "json": {
+        "firstname": "{{nome}}",
+        "lastname": "{{sobrenome}}",
+        "totalprice": "muito",
+        "depositpaid": "talvez",
+        "bookingdates": {
+          "checkin": "ontem",
+          "checkout": "amanhã"
+        }
+      },
+      "expect": {
+        "statusClass": "4xx",
+        "bodyNotContains": [
+          "stack",
+          "at Object.",
+          "node_modules",
+          "TypeError",
+          "/app/"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Carrinho › [SCN-009] Total do carrinho é a soma de preço × quantidade de cada item",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 2073,
+    "startTime": "2026-12-01T20:15:10.075Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(received).toBeCloseTo(expected, precision)\n\nExpected: 69.6\nReceived: 49.8\n\nExpected precision:    2\nExpected difference: < 0.005\nReceived difference:   19.799999999999997\n\n  137 |     }\n  138 |     expect(await itens.count()).toBe(2);\n> 139 |     expect(dinheiro(await page.getByTestId('carrinho-total').innerText())).toBeCloseTo(esperado, 2);\n      |                                                                            ^\n  140 |   });\n  141 |\n  142 |   test('[SCN-010] Contador do carrinho acompanha a remoção de um item', async ({ page }) => {\n    at <project>\\tests\\compras-admin.spec.ts:139:76"
+  ]
+}

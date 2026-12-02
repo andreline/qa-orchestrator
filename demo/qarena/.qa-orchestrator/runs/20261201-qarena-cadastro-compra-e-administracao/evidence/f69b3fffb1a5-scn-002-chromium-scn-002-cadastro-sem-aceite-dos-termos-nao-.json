@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Cadastro › [SCN-002] Cadastro sem aceite dos termos não é concluído",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 3293,
+    "startTime": "2026-12-01T20:14:37.953Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: conta criada sem aceite dos termos\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true\n\n  56 |     await page.waitForTimeout(800);\n  57 |     await evidencia(page, 'apos-enviar-sem-termos');\n> 58 |     expect(await contaFoiCriada(page, d.email, d.senha), 'conta criada sem aceite dos termos').toBe(false);\n     |                                                                                                ^\n  59 |   });\n  60 |\n  61 |   test('[SCN-003] CPF com dígito verificador inválido é recusado', async ({ page }) => {\n    at <project>\\tests\\compras-admin.spec.ts:58:96"
+  ]
+}

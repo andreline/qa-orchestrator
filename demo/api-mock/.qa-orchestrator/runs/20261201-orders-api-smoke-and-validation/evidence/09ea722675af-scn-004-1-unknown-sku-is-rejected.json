@@ -1,0 +1,42 @@
+{
+  "runner": "qa-api-runner",
+  "executedAt": "2026-12-01T20:15:38.655Z",
+  "environment": "local",
+  "scenario": "SCN-004",
+  "name": "unknown sku is rejected",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:4010/orders",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "sku": "NOPE-000",
+      "quantity": 1
+    }
+  },
+  "response": {
+    "status": 422,
+    "headers": {
+      "connection": "keep-alive",
+      "content-type": "application/json",
+      "date": "Tue, 01 Dec 2026 20:15:38 GMT",
+      "keep-alive": "timeout=5",
+      "transfer-encoding": "chunked"
+    },
+    "body": {
+      "error": "unknown sku"
+    },
+    "elapsedMs": 17
+  },
+  "assertions": [
+    {
+      "name": "status",
+      "ok": true,
+      "expected": 422,
+      "actual": 422
+    }
+  ],
+  "passed": true,
+  "captured": {}
+}

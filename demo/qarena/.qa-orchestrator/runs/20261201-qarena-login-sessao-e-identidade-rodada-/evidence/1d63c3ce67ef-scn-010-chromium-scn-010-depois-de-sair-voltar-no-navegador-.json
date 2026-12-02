@@ -1,0 +1,15 @@
+{
+  "runner": "playwright",
+  "test": "identidade-sessao.spec.ts › Sessão · matriz de logout (requisito de ausência) › [SCN-010] Depois de sair, voltar no navegador não mostra tela autenticada",
+  "file": "identidade-sessao.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "expected",
+  "result": {
+    "status": "passed",
+    "durationMs": 1997,
+    "startTime": "2026-12-01T20:13:39.888Z",
+    "retry": 0
+  },
+  "errors": []
+}

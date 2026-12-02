@@ -1,0 +1,14 @@
+{
+  "name": "qa-orchestrator-marketplace",
+  "owner": { "name": "Andreline Lira", "url": "https://github.com/andreline" },
+  "description": "Local/self-hosted marketplace that distributes the QA Orchestrator plugin.",
+  "plugins": [
+    {
+      "name": "qa-orchestrator",
+      "source": "./",
+      "description": "AI-assisted software quality engineering: requirements, risk, strategy, execution with evidence, triage, audit and reports.",
+      "version": "0.2.0",
+      "category": "testing"
+    }
+  ]
+}

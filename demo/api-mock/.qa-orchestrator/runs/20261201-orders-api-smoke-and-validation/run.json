@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "id": "20261201-orders-api-smoke-and-validation",
+  "title": "Orders API smoke and validation",
+  "createdAt": "2026-12-01T20:15:36.888Z",
+  "updatedAt": "2026-12-01T20:15:45.687Z",
+  "environment": "local",
+  "profiles": [],
+  "source": {
+    "type": "file",
+    "ref": "requirements.md",
+    "fingerprint": "7aabbbada0e25bc297ca6c7e720f77519a2c810dccdd05f9efbb3f960ecfd288",
+    "content": "# Orders API (fictitious demo): requirements\n\n1. `GET /health` returns 200 with `{ \"status\": \"ok\" }`.\n2. `GET /products` lists the catalog with `sku`, `name` and `price`.\n3. `POST /orders` with a known `sku` and a positive integer `quantity` returns 201 with `id`, `quantity` and `total = price × quantity`.\n4. `POST /orders` rejects an unknown `sku` with 422.\n5. `POST /orders` rejects a `quantity` lower than 1 with 422.\n6. `GET /orders/{id}` returns the created order, and 404 for an unknown id.\n"
+  },
+  "phases": {
+    "intake": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:15:36.888Z",
+      "notes": "Source registered: file:requirements.md"
+    },
+    "requirements": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:15:37.054Z",
+      "notes": null
+    },
+    "risks": {
+      "status": "skipped",
+      "updatedAt": "2026-12-01T20:15:37.140Z",
+      "notes": "Small fictitious API: risk analysis skipped in this demo"
+    },
+    "strategy": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:15:37.237Z",
+      "notes": "API runner, local environment only"
+    },
+    "design": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:15:37.345Z",
+      "notes": null
+    },
+    "execution": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:15:38.771Z",
+      "notes": null
+    },
+    "triage": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:15:38.924Z",
+      "notes": null
+    },
+    "audit": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:15:38.996Z",
+      "notes": null
+    },
+    "report": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:15:39.072Z",
+      "notes": null
+    }
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "key": "7b59b4a9868fcae9",
+      "text": "GET /health returns 200 with status ok",
+      "source": "requirements.md #1",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-002",
+      "key": "7dd439354ca94c53",
+      "text": "GET /products lists the catalog with sku, name and price",
+      "source": "requirements.md #2",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-003",
+      "key": "17f6f7eabf8b9624",
+      "text": "POST /orders with a known sku and positive quantity returns 201 with id, quantity and total = price x quantity",
+      "source": "requirements.md #3",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-004",
+      "key": "95b7184920095e47",
+      "text": "POST /orders rejects an unknown sku with 422",
+      "source": "requirements.md #4",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-005",
+      "key": "d2358a89cf1fabc2",
+      "text": "POST /orders rejects a quantity lower than 1 with 422",
+      "source": "requirements.md #5",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-006",
+      "key": "8b641d5cc752cbd0",
+      "text": "GET /orders/{id} returns the created order, and 404 for an unknown id",
+      "source": "requirements.md #6",
+      "ambiguities": []
+    }
+  ],
+  "risks": [],
+  "scenarios": [
+    {
+      "id": "SCN-001",
+      "key": "36d66b3136063c02",
+      "title": "Health check answers ok",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "200 {status: ok}",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-002",
+      "key": "b9b9d52283054709",
+      "title": "Catalog exposes sku, name and price",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "200 with the three fields",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-003",
+      "key": "71634b2ae6324ad1",
+      "title": "Order is created with the correct total",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": "BOOK-001 x2",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "201, total 50",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-004",
+      "key": "c16d4fa10dda818c",
+      "title": "Unknown sku is rejected",
+      "type": "negative",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "422",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-005",
+      "key": "c7ff30c6dadb7a09",
+      "title": "Quantity lower than 1 is rejected",
+      "type": "boundary",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-005"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": "quantity 0 and -3",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "422 for both",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-006",
+      "key": "be971bd0fd0e02b3",
+      "title": "Created order can be read back; unknown id is 404",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "200 for the created id, 404 for an unknown id",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    }
+  ],
+  "executions": [
+    {
+      "id": "EXE-001",
+      "scenarioId": "SCN-001",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:15:38.655Z",
+      "executor": "qa-api-runner",
+      "environment": "local",
+      "durationMs": null,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "api:orders.api.json:SCN-001:2026-12-01T20:15:38.655Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/b7449b6ac0d5-scn-001-1-health-check.json",
+          "sha256": "b7449b6ac0d5043ff87a9e489027b0e1c1bedee1e09958d4516486c969fc966d",
+          "label": "HTTP GET /health"
+        }
+      ],
+      "fingerprint": "8b969685246586dc71e34552c8bf99682ec46ff8b5a7088a850a0ca89ef2550a"
+    },
+    {
+      "id": "EXE-002",
+      "scenarioId": "SCN-002",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:15:38.655Z",
+      "executor": "qa-api-runner",
+      "environment": "local",
+      "durationMs": null,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "api:orders.api.json:SCN-002:2026-12-01T20:15:38.655Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/e3db9e44c566-scn-002-1-list-products.json",
+          "sha256": "e3db9e44c5663f540a343800c4b738dd8482d3ebd0d68dba6b49071995982bbc",
+          "label": "HTTP GET /products"
+        }
+      ],
+      "fingerprint": "c517473c8a5cfe3be47f6eaef008c32c46044c851b3012ed793f8086b69f93e9"
+    },
+    {
+      "id": "EXE-003",
+      "scenarioId": "SCN-003",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:15:38.655Z",
+      "executor": "qa-api-runner",
+      "environment": "local",
+      "durationMs": null,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "api:orders.api.json:SCN-003:2026-12-01T20:15:38.655Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/d5aa2d55dcae-scn-003-1-create-order.json",
+          "sha256": "d5aa2d55dcaebaddf53a635b8e8eff666fdd176eab025813e8f3d4eaf3b6928e",
+          "label": "HTTP POST /orders"
+        }
+      ],
+      "fingerprint": "2727578463bbac3973473d617ce1e6f469dfd6440d6752562d69df627f715d5c"
+    },
+    {
+      "id": "EXE-004",
+      "scenarioId": "SCN-006",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:15:38.655Z",
+      "executor": "qa-api-runner",
+      "environment": "local",
+      "durationMs": null,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "api:orders.api.json:SCN-006:2026-12-01T20:15:38.655Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/7525f69a2014-scn-006-1-read-created-order.json",
+          "sha256": "7525f69a2014661dd8297028616505e6f8970ed013ee9254785852d27cd7e837",
+          "label": "HTTP GET /orders/ord-1"
+        },
+        {
+          "type": "log",
+          "path": "evidence/ed594a25c6b5-scn-006-2-unknown-order-is-404.json",
+          "sha256": "ed594a25c6b5df8e29dc7422b93ee104810d7a55eb07c9aac128663ed8ac3456",
+          "label": "HTTP GET /orders/ord-999999"
+        }
+      ],
+      "fingerprint": "c3d320668df8ccb8e3fc8f7ca6d8773d4dc15c4bb80a445f398087fe9150b1c2"
+    },
+    {
+      "id": "EXE-005",
+      "scenarioId": "SCN-004",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:15:38.655Z",
+      "executor": "qa-api-runner",
+      "environment": "local",
+      "durationMs": null,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "api:orders.api.json:SCN-004:2026-12-01T20:15:38.655Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/09ea722675af-scn-004-1-unknown-sku-is-rejected.json",
+          "sha256": "09ea722675af53133d16d40aeeb0188a140484ea5602c755d6c037f324b24382",
+          "label": "HTTP POST /orders"
+        }
+      ],
+      "fingerprint": "d9b0394ce108258203a00f6cf27382bcf5c3b770a07d2544381a9dd0fabdf355"
+    },
+    {
+      "id": "EXE-006",
+      "scenarioId": "SCN-005",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:15:38.655Z",
+      "executor": "qa-api-runner",
+      "environment": "local",
+      "durationMs": null,
+      "notes": null,
+      "actual": "quantity zero is rejected: status expected 422 got 201\nnegative quantity is rejected: status expected 422 got 201",
+      "sourceRef": "api:orders.api.json:SCN-005:2026-12-01T20:15:38.655Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/f68b401d4f4d-scn-005-1-quantity-zero-is-rejected.json",
+          "sha256": "f68b401d4f4d4689da1a5a94f780ac31e65b853bfa21e19df3b4f10b3a36590f",
+          "label": "HTTP POST /orders"
+        },
+        {
+          "type": "log",
+          "path": "evidence/4f1a3ab2222f-scn-005-2-negative-quantity-is-rejected.json",
+          "sha256": "4f1a3ab2222f597b3726256680547532bdddfe0646a6987ecc64ef4fa4f9247e",
+          "label": "HTTP POST /orders"
+        }
+      ],
+      "fingerprint": "96d416c053d9056a9e2c0f6aa1dff7d8b80e7fe10693f63b470ce0a35ea190c7"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FND-001",
+      "key": "9ed35f294dbddba7",
+      "kind": "defect",
+      "title": "Orders accept zero and negative quantities",
+      "severity": "critical",
+      "priority": "P1",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-005"
+      ],
+      "executionIds": [
+        "EXE-006"
+      ],
+      "requirementIds": [
+        "REQ-005"
+      ],
+      "steps": "POST /orders {sku: BOOK-001, quantity: 0} and {quantity: -3}",
+      "expected": "422 for quantity < 1",
+      "actual": "201 Created; quantity -3 produces total -75",
+      "environment": "local",
+      "rationale": "Contradicts REQ-005; validation only checks the type of quantity",
+      "severityRationale": "Money miscalculated: a negative total credits the customer; affects every order, no workaround (critical in the guide)",
+      "priorityRationale": "Directly exploitable by any API client; fix before release",
+      "createdAt": "2026-12-01T20:15:38.847Z"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "REC-001",
+      "key": "407c1f6f506d3361",
+      "text": "Residual risk: unknown-SKU rejection (REQ-004) was checked with one value only; add malformed, empty and case-variant SKUs before relying on it.",
+      "basis": [
+        "REQ-004",
+        "SCN-004"
+      ]
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-12-01T20:15:36.973Z",
+      "action": "requirement",
+      "detail": "REQ-001"
+    },
+    {
+      "at": "2026-12-01T20:15:36.974Z",
+      "action": "requirement",
+      "detail": "REQ-002"
+    },
+    {
+      "at": "2026-12-01T20:15:36.974Z",
+      "action": "requirement",
+      "detail": "REQ-003"
+    },
+    {
+      "at": "2026-12-01T20:15:36.974Z",
+      "action": "requirement",
+      "detail": "REQ-004"
+    },
+    {
+      "at": "2026-12-01T20:15:36.974Z",
+      "action": "requirement",
+      "detail": "REQ-005"
+    },
+    {
+      "at": "2026-12-01T20:15:36.974Z",
+      "action": "requirement",
+      "detail": "REQ-006"
+    },
+    {
+      "at": "2026-12-01T20:15:36.974Z",
+      "action": "scenario",
+      "detail": "SCN-001"
+    },
+    {
+      "at": "2026-12-01T20:15:36.974Z",
+      "action": "scenario",
+      "detail": "SCN-002"
+    },
+    {
+      "at": "2026-12-01T20:15:36.974Z",
+      "action": "scenario",
+      "detail": "SCN-003"
+    },
+    {
+      "at": "2026-12-01T20:15:36.975Z",
+      "action": "scenario",
+      "detail": "SCN-004"
+    },
+    {
+      "at": "2026-12-01T20:15:36.975Z",
+      "action": "scenario",
+      "detail": "SCN-005"
+    },
+    {
+      "at": "2026-12-01T20:15:36.975Z",
+      "action": "scenario",
+      "detail": "SCN-006"
+    },
+    {
+      "at": "2026-12-01T20:15:37.055Z",
+      "action": "phase",
+      "detail": "requirements -> done"
+    },
+    {
+      "at": "2026-12-01T20:15:37.141Z",
+      "action": "phase",
+      "detail": "risks -> skipped"
+    },
+    {
+      "at": "2026-12-01T20:15:37.238Z",
+      "action": "phase",
+      "detail": "strategy -> done"
+    },
+    {
+      "at": "2026-12-01T20:15:37.345Z",
+      "action": "phase",
+      "detail": "design -> done"
+    },
+    {
+      "at": "2026-12-01T20:15:38.662Z",
+      "action": "execution",
+      "detail": "EXE-001 SCN-001 passed"
+    },
+    {
+      "at": "2026-12-01T20:15:38.664Z",
+      "action": "execution",
+      "detail": "EXE-002 SCN-002 passed"
+    },
+    {
+      "at": "2026-12-01T20:15:38.666Z",
+      "action": "execution",
+      "detail": "EXE-003 SCN-003 passed"
+    },
+    {
+      "at": "2026-12-01T20:15:38.669Z",
+      "action": "execution",
+      "detail": "EXE-004 SCN-006 passed"
+    },
+    {
+      "at": "2026-12-01T20:15:38.671Z",
+      "action": "execution",
+      "detail": "EXE-005 SCN-004 passed"
+    },
+    {
+      "at": "2026-12-01T20:15:38.674Z",
+      "action": "execution",
+      "detail": "EXE-006 SCN-005 failed"
+    },
+    {
+      "at": "2026-12-01T20:15:38.772Z",
+      "action": "phase",
+      "detail": "execution -> done"
+    },
+    {
+      "at": "2026-12-01T20:15:38.848Z",
+      "action": "finding",
+      "detail": "FND-001 defect"
+    },
+    {
+      "at": "2026-12-01T20:15:38.924Z",
+      "action": "phase",
+      "detail": "triage -> done"
+    },
+    {
+      "at": "2026-12-01T20:15:38.996Z",
+      "action": "phase",
+      "detail": "audit -> done"
+    },
+    {
+      "at": "2026-12-01T20:15:39.072Z",
+      "action": "phase",
+      "detail": "report -> done"
+    }
+  ]
+}

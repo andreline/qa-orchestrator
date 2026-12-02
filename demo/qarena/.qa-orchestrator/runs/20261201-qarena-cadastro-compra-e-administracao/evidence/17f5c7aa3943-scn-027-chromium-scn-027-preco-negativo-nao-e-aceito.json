@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Área Administrativa › com administrador › [SCN-027] Preço negativo não é aceito",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 2785,
+    "startTime": "2026-12-01T20:16:43.826Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: >= 0\nReceived:    -10\n\n  335 |       await editar(page, 'caneca-cafe-e-bugs', { preco: '-10' });\n  336 |       await evidencia(page, 'apos-salvar-preco-negativo');\n> 337 |       expect(await valor(page, 'admin-preco-caneca-cafe-e-bugs')).toBeGreaterThanOrEqual(0);\n      |                                                                   ^\n  338 |     });\n  339 |\n  340 |     test('[SCN-028] Estoque aceita apenas números', async ({ page }) => {\n    at <project>\\tests\\compras-admin.spec.ts:337:67"
+  ]
+}

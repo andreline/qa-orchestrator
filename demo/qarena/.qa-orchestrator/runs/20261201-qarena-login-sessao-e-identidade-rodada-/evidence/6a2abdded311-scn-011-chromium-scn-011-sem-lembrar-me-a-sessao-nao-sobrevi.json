@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "login.spec.ts › Login · sessão › [SCN-011] Sem \"Lembrar-me\", a sessão não sobrevive ao reinício do navegador",
+  "file": "login.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 7973,
+    "startTime": "2026-12-01T20:14:22.901Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('dashboard-saudacao')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByTestId('dashboard-saudacao')\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  113 |     await test.info().attach('apos-reiniciar-navegador', { path: test.info().outputPath('apos-reiniciar-navegador.png'), contentType: 'image/png' });\n  114 |     // Se a sessão persiste sem a opção marcada, \"Lembrar-me\" não muda nada (requisito 9).\n> 115 |     await expect(pagina.getByTestId('dashboard-saudacao')).toHaveCount(0);\n      |                                                            ^\n  116 |     await reaberto.close();\n  117 |   });\n  118 | });\n    at <project>\\tests\\login.spec.ts:115:60"
+  ]
+}

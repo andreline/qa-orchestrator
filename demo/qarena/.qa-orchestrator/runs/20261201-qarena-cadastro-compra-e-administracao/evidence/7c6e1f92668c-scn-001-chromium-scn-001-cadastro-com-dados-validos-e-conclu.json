@@ -1,0 +1,15 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Cadastro › [SCN-001] Cadastro com dados válidos é concluído e a conta consegue entrar",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "expected",
+  "result": {
+    "status": "passed",
+    "durationMs": 1334,
+    "startTime": "2026-12-01T20:14:36.518Z",
+    "retry": 0
+  },
+  "errors": []
+}

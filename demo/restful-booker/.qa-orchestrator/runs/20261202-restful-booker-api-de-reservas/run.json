@@ -1,0 +1,1229 @@
+{
+  "schemaVersion": 1,
+  "id": "20261202-restful-booker-api-de-reservas",
+  "title": "Restful Booker · API de reservas",
+  "createdAt": "2026-12-02T19:12:11.324Z",
+  "updatedAt": "2026-12-02T19:12:43.171Z",
+  "environment": "restful-booker",
+  "profiles": [
+    "cliente anônimo (sem credenciais)"
+  ],
+  "source": {
+    "type": "file",
+    "ref": "requirements.md",
+    "fingerprint": "944021bdc2878d3d06638d519088e31d4e05d5c8cd5c1ada400ada5c5aaaa28f",
+    "content": "# Restful Booker · requisitos da API (demo de back-end)\n\nFonte: documentação pública da API (https://restful-booker.herokuapp.com/apidoc), consultada em 2026-12-02.\nO Restful Booker é uma API pública feita para treino de testes de API. Nesta demo só são exercitados endpoints que\nnão exigem credenciais; os de alteração são testados apenas para confirmar que recusam quem não está autenticado.\nTodos os dados enviados são fictícios.\n\n## Documentados\n1. `GET /ping` responde 201 (verificação de saúde)\n2. `GET /booking` lista os identificadores das reservas (`bookingid`)\n3. `GET /booking?firstname=&lastname=` retorna as reservas com aquele nome\n4. `GET /booking?checkin=AAAA-MM-DD` retorna as reservas com check-in igual ou posterior à data\n5. `GET /booking/{id}` retorna a reserva com firstname, lastname, totalprice, depositpaid, bookingdates (checkin, checkout) e additionalneeds\n6. `POST /booking` com uma reserva válida responde 200 com `bookingid` e a reserva enviada\n7. `PUT /booking/{id}` exige autenticação (token em cookie ou Basic auth)\n8. `PATCH /booking/{id}` exige autenticação\n9. `DELETE /booking/{id}` exige autenticação\n\n## Implícitos (convenções HTTP/REST e OWASP)\n10. Uma reserva inexistente responde 404\n11. Dados inválidos (campos obrigatórios ausentes ou de tipo errado) são recusados com erro do cliente (4xx), nunca 5xx\n12. Uma reserva criada pode ser lida em seguida com os mesmos dados (persistência)\n13. Consultas respondem em até 3 segundos\n14. Respostas de erro não expõem detalhes internos (stack trace, caminhos, tecnologia) · OWASP Error Handling\n15. O valor total da reserva não pode ser negativo (regra de negócio não documentada: dúvida)\n"
+  },
+  "phases": {
+    "intake": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:12:11.324Z",
+      "notes": "Source registered: file:requirements.md"
+    },
+    "requirements": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:12:11.506Z",
+      "notes": "9 documentados + 6 implícitos (HTTP/REST, OWASP, negócio)"
+    },
+    "risks": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:12:11.586Z",
+      "notes": null
+    },
+    "strategy": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:12:11.663Z",
+      "notes": "API pública de treino; só endpoints sem credenciais; dados fictícios com sufixo único; operações de alteração testadas apenas sem autenticação"
+    },
+    "design": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:12:11.741Z",
+      "notes": "13 cenários: funcionais, borda, negativos, segurança, E2E"
+    },
+    "execution": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:12:42.287Z",
+      "notes": "15 requisições HTTP, 13 cenários"
+    },
+    "triage": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:12:42.774Z",
+      "notes": "3 defeitos (1 alto, 2 médios) e 1 dúvida"
+    },
+    "audit": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:12:43.087Z",
+      "notes": null
+    },
+    "report": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:12:43.170Z",
+      "notes": null
+    }
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "key": "216dbe5a20568ba9",
+      "text": "GET /ping responde 201 (verificação de saúde)",
+      "source": "apidoc · HealthCheck",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-002",
+      "key": "8416898891d18d44",
+      "text": "GET /booking lista os identificadores das reservas (bookingid)",
+      "source": "apidoc · GetBookingIds",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-003",
+      "key": "716fea148e97ca42",
+      "text": "GET /booking?firstname=&lastname= retorna as reservas com aquele nome",
+      "source": "apidoc · GetBookingIds",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-004",
+      "key": "11aec2f9a9149727",
+      "text": "GET /booking?checkin=AAAA-MM-DD retorna as reservas com check-in igual ou posterior à data",
+      "source": "apidoc · GetBookingIds",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-005",
+      "key": "10ff7cb442387ce1",
+      "text": "GET /booking/{id} retorna a reserva com firstname, lastname, totalprice, depositpaid, bookingdates e additionalneeds",
+      "source": "apidoc · GetBooking",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-006",
+      "key": "13a19147f616acc3",
+      "text": "POST /booking com uma reserva válida responde 200 com bookingid e a reserva enviada",
+      "source": "apidoc · CreateBooking",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-007",
+      "key": "7d15f5ab3955c718",
+      "text": "PUT /booking/{id} exige autenticação",
+      "source": "apidoc · UpdateBooking",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-008",
+      "key": "3a2c81f778427d51",
+      "text": "PATCH /booking/{id} exige autenticação",
+      "source": "apidoc · PartialUpdateBooking",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-009",
+      "key": "217e30fb24ac181f",
+      "text": "DELETE /booking/{id} exige autenticação",
+      "source": "apidoc · DeleteBooking",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-010",
+      "key": "d849f8a9ab76a9d0",
+      "text": "Uma reserva inexistente responde 404",
+      "source": "implicit: convenção HTTP",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-011",
+      "key": "02c05df42424d92b",
+      "text": "Dados inválidos são recusados com erro do cliente (4xx), nunca 5xx",
+      "source": "implicit: convenção HTTP/REST",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-012",
+      "key": "3a5c415044caf1fa",
+      "text": "Uma reserva criada pode ser lida em seguida com os mesmos dados",
+      "source": "implicit: persistência",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-013",
+      "key": "0492836e713d61a3",
+      "text": "Consultas respondem em até 3 segundos",
+      "source": "implicit: desempenho percebido",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-014",
+      "key": "008770a6c202c61d",
+      "text": "Respostas de erro não expõem detalhes internos (stack trace, caminhos, tecnologia)",
+      "source": "implicit: OWASP Error Handling Cheat Sheet",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-015",
+      "key": "bc1e17c6cd4987fe",
+      "text": "O valor total da reserva não pode ser negativo",
+      "source": "implicit: regra de negócio não documentada",
+      "ambiguities": []
+    }
+  ],
+  "risks": [
+    {
+      "id": "RSK-001",
+      "key": "a193798e7f79e2d0",
+      "description": "Alteração ou exclusão de reservas sem autenticação",
+      "impact": "high",
+      "probability": "low",
+      "level": "medium",
+      "requirementIds": [
+        "REQ-007",
+        "REQ-008",
+        "REQ-009"
+      ],
+      "mitigation": "Chamar PUT, PATCH e DELETE sem credenciais e exigir 401/403"
+    },
+    {
+      "id": "RSK-002",
+      "key": "4b555f83ac38f4e9",
+      "description": "Entrada inválida derruba o serviço (5xx) ou vaza detalhes internos",
+      "impact": "medium",
+      "probability": "high",
+      "level": "high",
+      "requirementIds": [
+        "REQ-011",
+        "REQ-014"
+      ],
+      "mitigation": "Payload sem campos obrigatórios e com tipos errados"
+    },
+    {
+      "id": "RSK-003",
+      "key": "8e544ad83410cae5",
+      "description": "Filtros retornam reservas erradas, levando a decisões com dados incorretos",
+      "impact": "medium",
+      "probability": "medium",
+      "level": "medium",
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004"
+      ],
+      "mitigation": "Criar reserva com nome e data únicos e consultar pelos filtros, inclusive no limite da data"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "SCN-001",
+      "key": "3f8b1e26ed42e6e2",
+      "title": "Health check responde 201",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "201 Created",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-002",
+      "key": "bbf1d4189be3f0f9",
+      "title": "Listagem retorna identificadores de reservas",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-002",
+        "REQ-013"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "200, lista com bookingid, em até 3 s",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-003",
+      "key": "500ae98a40de5d1a",
+      "title": "Criar reserva válida devolve bookingid e os dados enviados",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": "reserva fictícia com nome único",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "200 com bookingid e booking igual ao enviado",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-004",
+      "key": "79737e83cd53129f",
+      "title": "Reserva criada é lida com os mesmos dados",
+      "type": "e2e",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-005",
+        "REQ-012",
+        "REQ-013"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "GET /booking/{id} 200 com os mesmos campos",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-005",
+      "key": "835c608083e40f90",
+      "title": "Filtro por nome encontra a reserva criada",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "riskIds": [
+        "RSK-003"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Lista contém o bookingid criado",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-006",
+      "key": "d868571f64202a31",
+      "title": "Filtro por check-in inclui reserva na própria data",
+      "type": "boundary",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "riskIds": [
+        "RSK-003"
+      ],
+      "profile": null,
+      "data": "checkin igual à data do filtro",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Lista contém o bookingid criado (igual ou posterior)",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-007",
+      "key": "e19fa378dd8da0da",
+      "title": "Reserva inexistente responde 404",
+      "type": "negative",
+      "layer": "api",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-010"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "404",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-008",
+      "key": "92f99e42edf06298",
+      "title": "Reserva sem campos obrigatórios é recusada com 4xx",
+      "type": "negative",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-011",
+        "REQ-014"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": "payload só com firstname",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "4xx, sem detalhes internos",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-009",
+      "key": "feda62e04628613b",
+      "title": "Reserva com tipos inválidos é recusada com 4xx",
+      "type": "negative",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-011",
+        "REQ-014"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": "totalprice texto, depositpaid texto, datas inválidas",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "4xx, sem detalhes internos",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-010",
+      "key": "c0388606d2952011",
+      "title": "Reserva com valor total negativo",
+      "type": "boundary",
+      "layer": "api",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-015"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": "totalprice -100",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Recusada (regra não documentada)",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-011",
+      "key": "4eda6c6909450fba",
+      "title": "PUT sem autenticação é recusado",
+      "type": "security",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "403, reserva inalterada",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-012",
+      "key": "c4f791b5bc9585d4",
+      "title": "PATCH sem autenticação é recusado",
+      "type": "security",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "403, reserva inalterada",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-013",
+      "key": "3b4c74b11db9277c",
+      "title": "DELETE sem autenticação é recusado",
+      "type": "security",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-009"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "403, reserva continua existindo",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    }
+  ],
+  "executions": [
+    {
+      "id": "EXE-001",
+      "scenarioId": "SCN-001",
+      "status": "passed",
+      "executedAt": "2026-12-02T19:12:15.387Z",
+      "executor": "qa-api-runner",
+      "environment": "restful-booker",
+      "durationMs": null,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "api:booking.api.json:SCN-001:2026-12-02T19:12:15.387Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/73a18f7a334d-scn-001-1-health-check.json",
+          "sha256": "73a18f7a334d293bda326863ce1d6cdd36258f39bc7b1ed146b07323f0955249",
+          "label": "HTTP GET /ping"
+        }
+      ],
+      "fingerprint": "0c6c2f0715d60ca2f1dc1554d602ab6a359c4afabc6380228db3800c8a8bf9fa"
+    },
+    {
+      "id": "EXE-002",
+      "scenarioId": "SCN-002",
+      "status": "passed",
+      "executedAt": "2026-12-02T19:12:15.387Z",
+      "executor": "qa-api-runner",
+      "environment": "restful-booker",
+      "durationMs": null,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "api:booking.api.json:SCN-002:2026-12-02T19:12:15.387Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/e0e7a91ae544-scn-002-1-listar-reservas.json",
+          "sha256": "e0e7a91ae544b11fa725541fc00ab485c9c768d6463a804ce7184b42795ab6ad",
+          "label": "HTTP GET /booking"
+        }
+      ],
+      "fingerprint": "e20ba680221a3cfd2bda541f13e7623c7757995b8450347b69e87107de24176d"
+    },
+    {
+      "id": "EXE-003",
+      "scenarioId": "SCN-003",
+      "status": "passed",
+      "executedAt": "2026-12-02T19:12:15.387Z",
+      "executor": "qa-api-runner",
+      "environment": "restful-booker",
+      "durationMs": null,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "api:booking.api.json:SCN-003:2026-12-02T19:12:15.387Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/84e1e183e306-scn-003-1-criar-reserva-valida.json",
+          "sha256": "84e1e183e306f5d2e4bd3d9de23be7bb722aedb53a17bd3f8ce89d87a92a243b",
+          "label": "HTTP POST /booking"
+        }
+      ],
+      "fingerprint": "61993918e6b6c5860797da50a0a2da229d8528e506c4ba83aabeaf46fdb6d2d2"
+    },
+    {
+      "id": "EXE-004",
+      "scenarioId": "SCN-004",
+      "status": "passed",
+      "executedAt": "2026-12-02T19:12:15.387Z",
+      "executor": "qa-api-runner",
+      "environment": "restful-booker",
+      "durationMs": null,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "api:booking.api.json:SCN-004:2026-12-02T19:12:15.387Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/49a5b8d46fa6-scn-004-1-ler-reserva-criada.json",
+          "sha256": "49a5b8d46fa6472d37fd410f5441e366445a1d786df3855d68170f6ecdb138b2",
+          "label": "HTTP GET /booking/640"
+        }
+      ],
+      "fingerprint": "4c99a1cb167d64920e15094a5b8a17c8779500dfc7a77f9265d9e1348f459afb"
+    },
+    {
+      "id": "EXE-005",
+      "scenarioId": "SCN-005",
+      "status": "passed",
+      "executedAt": "2026-12-02T19:12:15.387Z",
+      "executor": "qa-api-runner",
+      "environment": "restful-booker",
+      "durationMs": null,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "api:booking.api.json:SCN-005:2026-12-02T19:12:15.387Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/4d59c685b74b-scn-005-1-filtrar-por-nome.json",
+          "sha256": "4d59c685b74b28de5057860d9e27e3e4d401c8928051e8810a9717e72845d69b",
+          "label": "HTTP GET /booking"
+        }
+      ],
+      "fingerprint": "5f173fa7d4076cd8b39f0ec057cd637a34aae0bced5ee4d94447cd48d46ff8e8"
+    },
+    {
+      "id": "EXE-006",
+      "scenarioId": "SCN-006",
+      "status": "failed",
+      "executedAt": "2026-12-02T19:12:15.387Z",
+      "executor": "qa-api-runner",
+      "environment": "restful-booker",
+      "durationMs": null,
+      "notes": null,
+      "actual": "filtrar por check-in na própria data: body contains expected \"\\\"bookingid\\\":640\" got \"[]\"",
+      "sourceRef": "api:booking.api.json:SCN-006:2026-12-02T19:12:15.387Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/aa13bc1990fa-scn-006-1-filtrar-por-check-in-na-propria-data.json",
+          "sha256": "aa13bc1990faf2cca4fc129a094c4a81017d2533a6e923d99746abe6ea20332b",
+          "label": "HTTP GET /booking"
+        }
+      ],
+      "fingerprint": "71164c957f31bdc185b347bc5661776f0b7e7b392a1e6173311f6e3670130360"
+    },
+    {
+      "id": "EXE-007",
+      "scenarioId": "SCN-007",
+      "status": "passed",
+      "executedAt": "2026-12-02T19:12:15.387Z",
+      "executor": "qa-api-runner",
+      "environment": "restful-booker",
+      "durationMs": null,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "api:booking.api.json:SCN-007:2026-12-02T19:12:15.387Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/4e8baa5f01cb-scn-007-1-reserva-inexistente.json",
+          "sha256": "4e8baa5f01cb919ce931a6d18b36378228fe8d709c4d4065b60833f23da2df66",
+          "label": "HTTP GET /booking/999999999"
+        }
+      ],
+      "fingerprint": "5bdee62a68798346c5db5e1ae268bc48f7005d147747fc627348645f5d303224"
+    },
+    {
+      "id": "EXE-008",
+      "scenarioId": "SCN-008",
+      "status": "failed",
+      "executedAt": "2026-12-02T19:12:15.387Z",
+      "executor": "qa-api-runner",
+      "environment": "restful-booker",
+      "durationMs": null,
+      "notes": null,
+      "actual": "reserva sem campos obrigatórios: status class expected \"4xx\" got 500",
+      "sourceRef": "api:booking.api.json:SCN-008:2026-12-02T19:12:15.387Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/542df4e343b0-scn-008-1-reserva-sem-campos-obrigatorios.json",
+          "sha256": "542df4e343b0f6b44dc124af546c75e78403a150532364e742e16c306105bad8",
+          "label": "HTTP POST /booking"
+        }
+      ],
+      "fingerprint": "3190fe3190a991259b328f1e061fe9be1a6cb5fdfaf40709336062aa90139715"
+    },
+    {
+      "id": "EXE-009",
+      "scenarioId": "SCN-009",
+      "status": "failed",
+      "executedAt": "2026-12-02T19:12:15.387Z",
+      "executor": "qa-api-runner",
+      "environment": "restful-booker",
+      "durationMs": null,
+      "notes": null,
+      "actual": "reserva com tipos inválidos: status class expected \"4xx\" got 200",
+      "sourceRef": "api:booking.api.json:SCN-009:2026-12-02T19:12:15.387Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/b03590d36425-scn-009-1-reserva-com-tipos-invalidos.json",
+          "sha256": "b03590d36425ca6c41ede26ac77fb795150b13e5ee0e4d55ab9135688d866138",
+          "label": "HTTP POST /booking"
+        }
+      ],
+      "fingerprint": "d47608bfbf2bb548bac2050e61e9fbae0aef42125a7bd0d4f8dabea7ad674fd8"
+    },
+    {
+      "id": "EXE-010",
+      "scenarioId": "SCN-010",
+      "status": "failed",
+      "executedAt": "2026-12-02T19:12:15.387Z",
+      "executor": "qa-api-runner",
+      "environment": "restful-booker",
+      "durationMs": null,
+      "notes": null,
+      "actual": "reserva com valor negativo: status class expected \"4xx\" got 200",
+      "sourceRef": "api:booking.api.json:SCN-010:2026-12-02T19:12:15.387Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/5fa2c1337ce8-scn-010-1-reserva-com-valor-negativo.json",
+          "sha256": "5fa2c1337ce86fe66e5d83bc8db879b4fb23755f10fe05d97fe016ef6d5ed4d5",
+          "label": "HTTP POST /booking"
+        }
+      ],
+      "fingerprint": "fcb98b788cd1bf08d981596bea3b4c230b683a91a62ef5a730e5f757ca3a68af"
+    },
+    {
+      "id": "EXE-011",
+      "scenarioId": "SCN-011",
+      "status": "passed",
+      "executedAt": "2026-12-02T19:12:15.387Z",
+      "executor": "qa-api-runner",
+      "environment": "restful-booker",
+      "durationMs": null,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "api:booking.api.json:SCN-011:2026-12-02T19:12:15.387Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/e07c78577b95-scn-011-1-put-sem-autenticacao.json",
+          "sha256": "e07c78577b958d8c5ff25f5fd4e8b248dc2f2e0a70f9583a8e5442e0d4b4433b",
+          "label": "HTTP PUT /booking/640"
+        },
+        {
+          "type": "log",
+          "path": "evidence/36cdd4b63ea6-scn-011-2-reserva-continua-inalterada-apos-put-recusado.json",
+          "sha256": "36cdd4b63ea6caf1f8600e6955b33d24116a74d189e5db5964937e131e9ce37e",
+          "label": "HTTP GET /booking/640"
+        }
+      ],
+      "fingerprint": "dc0fb7d24ae6c0b0e7fec29a57e5d72638151d618ce602ad8d048989d026befa"
+    },
+    {
+      "id": "EXE-012",
+      "scenarioId": "SCN-012",
+      "status": "passed",
+      "executedAt": "2026-12-02T19:12:15.387Z",
+      "executor": "qa-api-runner",
+      "environment": "restful-booker",
+      "durationMs": null,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "api:booking.api.json:SCN-012:2026-12-02T19:12:15.387Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/5afab47b1377-scn-012-1-patch-sem-autenticacao.json",
+          "sha256": "5afab47b13776b17877ef98a792d40189143e0e4917415d22394c1f5711d914c",
+          "label": "HTTP PATCH /booking/640"
+        }
+      ],
+      "fingerprint": "602f28a6679cd7dee246049ef8fa9047c620c09832207e45dc663bddfce83681"
+    },
+    {
+      "id": "EXE-013",
+      "scenarioId": "SCN-013",
+      "status": "passed",
+      "executedAt": "2026-12-02T19:12:15.387Z",
+      "executor": "qa-api-runner",
+      "environment": "restful-booker",
+      "durationMs": null,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "api:booking.api.json:SCN-013:2026-12-02T19:12:15.387Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/bd5585ddb3f5-scn-013-1-delete-sem-autenticacao.json",
+          "sha256": "bd5585ddb3f5c74b76883d1ff9a8a3e3e941595e2003efb73e94dc32bc63cd60",
+          "label": "HTTP DELETE /booking/640"
+        },
+        {
+          "type": "log",
+          "path": "evidence/6bd6df9c8b7d-scn-013-2-reserva-continua-existindo-apos-delete-recusado.json",
+          "sha256": "6bd6df9c8b7db0067cf4357d4507c19d19fa5b5b463805a4a40cc2f32b11bd5d",
+          "label": "HTTP GET /booking/640"
+        }
+      ],
+      "fingerprint": "73e554543ed4b7a1e9367f1b3733399d26b90ae57883f161afa7e87df7bc416a"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FND-001",
+      "key": "7dde8171febc17c1",
+      "kind": "defect",
+      "title": "Tipos inválidos são aceitos e gravados como dados corrompidos",
+      "severity": "high",
+      "priority": "P1",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-009"
+      ],
+      "executionIds": [
+        "EXE-009"
+      ],
+      "requirementIds": [
+        "REQ-011"
+      ],
+      "steps": "POST /booking com totalprice \"muito\", depositpaid \"talvez\" e datas \"ontem\"/\"amanhã\"",
+      "expected": "4xx recusando a reserva",
+      "actual": "200 e reserva criada com totalprice null, depositpaid true e datas 0NaN-aN-aN",
+      "environment": "restful-booker",
+      "rationale": "Falta validação de tipos no POST /booking; a conversão é feita sem checar o resultado.",
+      "severityRationale": "Corrupção silenciosa de dados de negócio (valor e datas da reserva), sem erro para quem chamou; a reserva inválida fica disponível para todos os consumidores da API.",
+      "priorityRationale": "Qualquer integração com bug de serialização grava lixo sem perceber; corrigir antes de novos clientes da API.",
+      "createdAt": "2026-12-02T19:12:42.449Z"
+    },
+    {
+      "id": "FND-002",
+      "key": "ad020b8ed2d73ae7",
+      "kind": "defect",
+      "title": "Reserva sem campos obrigatórios derruba a requisição com 500",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-008"
+      ],
+      "executionIds": [
+        "EXE-008"
+      ],
+      "requirementIds": [
+        "REQ-011"
+      ],
+      "steps": "POST /booking apenas com firstname",
+      "expected": "4xx explicando os campos faltantes",
+      "actual": "500 Internal Server Error",
+      "environment": "restful-booker",
+      "rationale": "Exceção não tratada na validação do corpo.",
+      "severityRationale": "Erro do cliente tratado como falha do servidor: o consumidor não sabe o que corrigir e o monitoramento registra falsos incidentes. Nenhum dado é gravado e a resposta não vaza detalhes internos (REQ-014 atendido).",
+      "priorityRationale": "Afeta toda integração nova durante o desenvolvimento; próximo ciclo.",
+      "createdAt": "2026-12-02T19:12:42.530Z"
+    },
+    {
+      "id": "FND-003",
+      "key": "b28813eb6d1e4e0d",
+      "kind": "defect",
+      "title": "Filtro por check-in exclui reservas na própria data",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-006"
+      ],
+      "executionIds": [
+        "EXE-006"
+      ],
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "steps": "1. Criar reserva com checkin 2099-03-10  2. GET /booking?checkin=2099-03-10&firstname=<nome>",
+      "expected": "Lista contém a reserva (igual ou posterior, conforme a documentação)",
+      "actual": "Lista vazia",
+      "environment": "restful-booker",
+      "rationale": "Comparação provavelmente estrita (>) em vez de >=. O filtro por nome com a mesma reserva funcionou (SCN-005), o que isola a causa no critério de data.",
+      "severityRationale": "Consulta retorna dados incompletos no limite, levando a decisões erradas (ex.: ocupação do dia); contorno: consultar a partir do dia anterior.",
+      "priorityRationale": "Erro de limite em filtro de uso frequente; próximo ciclo.",
+      "createdAt": "2026-12-02T19:12:42.612Z"
+    },
+    {
+      "id": "FND-004",
+      "key": "52fc5666b0241d16",
+      "kind": "question",
+      "title": "Valor total negativo é aceito: é permitido pelo negócio (estorno, crédito)?",
+      "severity": null,
+      "priority": null,
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-010"
+      ],
+      "executionIds": [
+        "EXE-010"
+      ],
+      "requirementIds": [
+        "REQ-015"
+      ],
+      "steps": null,
+      "expected": null,
+      "actual": null,
+      "environment": "restful-booker",
+      "rationale": "A documentação não define limites para totalprice. A API aceitou -100 com 200. Se valores negativos não forem um caso de negócio, vira defeito de alta severidade (dinheiro); se forem, precisam ser documentados.",
+      "severityRationale": null,
+      "priorityRationale": null,
+      "createdAt": "2026-12-02T19:12:42.697Z"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "REC-001",
+      "key": "1c9e8c4d50257947",
+      "text": "Adicionar validação de esquema no POST /booking (tipos, formatos de data, obrigatórios) retornando 400 com a lista de campos inválidos: resolve FND-001 e FND-002 de uma vez.",
+      "basis": [
+        "REQ-011",
+        "SCN-008",
+        "SCN-009"
+      ]
+    },
+    {
+      "id": "REC-002",
+      "key": "b160b7b34ce17fc7",
+      "text": "Risco residual: a autenticação de PUT, PATCH e DELETE foi verificada só sem credenciais; tokens inválidos ou expirados não foram testados, porque a demo não usa credenciais.",
+      "basis": [
+        "REQ-007",
+        "REQ-008",
+        "REQ-009",
+        "SCN-011",
+        "SCN-012",
+        "SCN-013"
+      ]
+    },
+    {
+      "id": "REC-003",
+      "key": "26b07f2cf97d9f1f",
+      "text": "Risco residual: 404 de reserva inexistente verificado com um único id muito alto; ids negativos, zero e não numéricos não foram testados.",
+      "basis": [
+        "REQ-010",
+        "SCN-007"
+      ]
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-12-02T19:12:11.421Z",
+      "action": "requirement",
+      "detail": "REQ-001"
+    },
+    {
+      "at": "2026-12-02T19:12:11.422Z",
+      "action": "requirement",
+      "detail": "REQ-002"
+    },
+    {
+      "at": "2026-12-02T19:12:11.422Z",
+      "action": "requirement",
+      "detail": "REQ-003"
+    },
+    {
+      "at": "2026-12-02T19:12:11.422Z",
+      "action": "requirement",
+      "detail": "REQ-004"
+    },
+    {
+      "at": "2026-12-02T19:12:11.422Z",
+      "action": "requirement",
+      "detail": "REQ-005"
+    },
+    {
+      "at": "2026-12-02T19:12:11.422Z",
+      "action": "requirement",
+      "detail": "REQ-006"
+    },
+    {
+      "at": "2026-12-02T19:12:11.422Z",
+      "action": "requirement",
+      "detail": "REQ-007"
+    },
+    {
+      "at": "2026-12-02T19:12:11.422Z",
+      "action": "requirement",
+      "detail": "REQ-008"
+    },
+    {
+      "at": "2026-12-02T19:12:11.422Z",
+      "action": "requirement",
+      "detail": "REQ-009"
+    },
+    {
+      "at": "2026-12-02T19:12:11.422Z",
+      "action": "requirement",
+      "detail": "REQ-010"
+    },
+    {
+      "at": "2026-12-02T19:12:11.422Z",
+      "action": "requirement",
+      "detail": "REQ-011"
+    },
+    {
+      "at": "2026-12-02T19:12:11.422Z",
+      "action": "requirement",
+      "detail": "REQ-012"
+    },
+    {
+      "at": "2026-12-02T19:12:11.422Z",
+      "action": "requirement",
+      "detail": "REQ-013"
+    },
+    {
+      "at": "2026-12-02T19:12:11.422Z",
+      "action": "requirement",
+      "detail": "REQ-014"
+    },
+    {
+      "at": "2026-12-02T19:12:11.422Z",
+      "action": "requirement",
+      "detail": "REQ-015"
+    },
+    {
+      "at": "2026-12-02T19:12:11.423Z",
+      "action": "risk",
+      "detail": "RSK-001"
+    },
+    {
+      "at": "2026-12-02T19:12:11.423Z",
+      "action": "risk",
+      "detail": "RSK-002"
+    },
+    {
+      "at": "2026-12-02T19:12:11.423Z",
+      "action": "risk",
+      "detail": "RSK-003"
+    },
+    {
+      "at": "2026-12-02T19:12:11.423Z",
+      "action": "scenario",
+      "detail": "SCN-001"
+    },
+    {
+      "at": "2026-12-02T19:12:11.423Z",
+      "action": "scenario",
+      "detail": "SCN-002"
+    },
+    {
+      "at": "2026-12-02T19:12:11.423Z",
+      "action": "scenario",
+      "detail": "SCN-003"
+    },
+    {
+      "at": "2026-12-02T19:12:11.423Z",
+      "action": "scenario",
+      "detail": "SCN-004"
+    },
+    {
+      "at": "2026-12-02T19:12:11.423Z",
+      "action": "scenario",
+      "detail": "SCN-005"
+    },
+    {
+      "at": "2026-12-02T19:12:11.423Z",
+      "action": "scenario",
+      "detail": "SCN-006"
+    },
+    {
+      "at": "2026-12-02T19:12:11.423Z",
+      "action": "scenario",
+      "detail": "SCN-007"
+    },
+    {
+      "at": "2026-12-02T19:12:11.423Z",
+      "action": "scenario",
+      "detail": "SCN-008"
+    },
+    {
+      "at": "2026-12-02T19:12:11.423Z",
+      "action": "scenario",
+      "detail": "SCN-009"
+    },
+    {
+      "at": "2026-12-02T19:12:11.423Z",
+      "action": "scenario",
+      "detail": "SCN-010"
+    },
+    {
+      "at": "2026-12-02T19:12:11.423Z",
+      "action": "scenario",
+      "detail": "SCN-011"
+    },
+    {
+      "at": "2026-12-02T19:12:11.423Z",
+      "action": "scenario",
+      "detail": "SCN-012"
+    },
+    {
+      "at": "2026-12-02T19:12:11.423Z",
+      "action": "scenario",
+      "detail": "SCN-013"
+    },
+    {
+      "at": "2026-12-02T19:12:11.507Z",
+      "action": "phase",
+      "detail": "requirements -> done"
+    },
+    {
+      "at": "2026-12-02T19:12:11.587Z",
+      "action": "phase",
+      "detail": "risks -> done"
+    },
+    {
+      "at": "2026-12-02T19:12:11.664Z",
+      "action": "phase",
+      "detail": "strategy -> done"
+    },
+    {
+      "at": "2026-12-02T19:12:11.742Z",
+      "action": "phase",
+      "detail": "design -> done"
+    },
+    {
+      "at": "2026-12-02T19:12:15.393Z",
+      "action": "execution",
+      "detail": "EXE-001 SCN-001 passed"
+    },
+    {
+      "at": "2026-12-02T19:12:15.395Z",
+      "action": "execution",
+      "detail": "EXE-002 SCN-002 passed"
+    },
+    {
+      "at": "2026-12-02T19:12:15.403Z",
+      "action": "execution",
+      "detail": "EXE-003 SCN-003 passed"
+    },
+    {
+      "at": "2026-12-02T19:12:15.405Z",
+      "action": "execution",
+      "detail": "EXE-004 SCN-004 passed"
+    },
+    {
+      "at": "2026-12-02T19:12:15.407Z",
+      "action": "execution",
+      "detail": "EXE-005 SCN-005 passed"
+    },
+    {
+      "at": "2026-12-02T19:12:15.408Z",
+      "action": "execution",
+      "detail": "EXE-006 SCN-006 failed"
+    },
+    {
+      "at": "2026-12-02T19:12:15.410Z",
+      "action": "execution",
+      "detail": "EXE-007 SCN-007 passed"
+    },
+    {
+      "at": "2026-12-02T19:12:15.412Z",
+      "action": "execution",
+      "detail": "EXE-008 SCN-008 failed"
+    },
+    {
+      "at": "2026-12-02T19:12:15.414Z",
+      "action": "execution",
+      "detail": "EXE-009 SCN-009 failed"
+    },
+    {
+      "at": "2026-12-02T19:12:15.415Z",
+      "action": "execution",
+      "detail": "EXE-010 SCN-010 failed"
+    },
+    {
+      "at": "2026-12-02T19:12:15.418Z",
+      "action": "execution",
+      "detail": "EXE-011 SCN-011 passed"
+    },
+    {
+      "at": "2026-12-02T19:12:15.420Z",
+      "action": "execution",
+      "detail": "EXE-012 SCN-012 passed"
+    },
+    {
+      "at": "2026-12-02T19:12:15.423Z",
+      "action": "execution",
+      "detail": "EXE-013 SCN-013 passed"
+    },
+    {
+      "at": "2026-12-02T19:12:42.287Z",
+      "action": "phase",
+      "detail": "execution -> done"
+    },
+    {
+      "at": "2026-12-02T19:12:42.362Z",
+      "action": "phase",
+      "detail": "triage -> in_progress"
+    },
+    {
+      "at": "2026-12-02T19:12:42.449Z",
+      "action": "finding",
+      "detail": "FND-001 defect"
+    },
+    {
+      "at": "2026-12-02T19:12:42.531Z",
+      "action": "finding",
+      "detail": "FND-002 defect"
+    },
+    {
+      "at": "2026-12-02T19:12:42.613Z",
+      "action": "finding",
+      "detail": "FND-003 defect"
+    },
+    {
+      "at": "2026-12-02T19:12:42.698Z",
+      "action": "finding",
+      "detail": "FND-004 question"
+    },
+    {
+      "at": "2026-12-02T19:12:42.775Z",
+      "action": "phase",
+      "detail": "triage -> done"
+    },
+    {
+      "at": "2026-12-02T19:12:43.088Z",
+      "action": "phase",
+      "detail": "audit -> done"
+    },
+    {
+      "at": "2026-12-02T19:12:43.171Z",
+      "action": "phase",
+      "detail": "report -> done"
+    }
+  ]
+}

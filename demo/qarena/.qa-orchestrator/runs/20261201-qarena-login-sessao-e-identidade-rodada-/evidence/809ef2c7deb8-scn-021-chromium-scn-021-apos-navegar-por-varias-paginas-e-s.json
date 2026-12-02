@@ -1,0 +1,15 @@
+{
+  "runner": "playwright",
+  "test": "identidade-sessao.spec.ts › Sessão · matriz de logout (requisito de ausência) › [SCN-021] Após navegar por várias páginas e sair, voltar três vezes não mostra área autenticada",
+  "file": "identidade-sessao.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "expected",
+  "result": {
+    "status": "passed",
+    "durationMs": 2910,
+    "startTime": "2026-12-01T20:13:41.994Z",
+    "retry": 0
+  },
+  "errors": []
+}

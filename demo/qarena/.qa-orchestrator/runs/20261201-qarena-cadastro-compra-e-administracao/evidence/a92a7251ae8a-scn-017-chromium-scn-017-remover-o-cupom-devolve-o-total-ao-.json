@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Cupom e Checkout › [SCN-017] Remover o cupom devolve o total ao valor sem desconto",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 2486,
+    "startTime": "2026-12-01T20:15:55.257Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 2\n\n  221 |     await page.getByTestId('checkout-btn-remover-cupom').click();\n  222 |     await page.waitForTimeout(400);\n> 223 |     expect(Math.abs(await valor(page, 'checkout-desconto'))).toBe(0);\n      |                                                              ^\n  224 |     expect(await valor(page, 'checkout-total')).toBeCloseTo(await valor(page, 'checkout-subtotal'), 2);\n  225 |   });\n  226 |\n    at <project>\\tests\\compras-admin.spec.ts:223:62"
+  ]
+}

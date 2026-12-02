@@ -1,0 +1,39 @@
+{
+  "requirements": [
+    { "text": "GET /ping responde 201 (verificação de saúde)", "source": "apidoc · HealthCheck" },
+    { "text": "GET /booking lista os identificadores das reservas (bookingid)", "source": "apidoc · GetBookingIds" },
+    { "text": "GET /booking?firstname=&lastname= retorna as reservas com aquele nome", "source": "apidoc · GetBookingIds" },
+    { "text": "GET /booking?checkin=AAAA-MM-DD retorna as reservas com check-in igual ou posterior à data", "source": "apidoc · GetBookingIds" },
+    { "text": "GET /booking/{id} retorna a reserva com firstname, lastname, totalprice, depositpaid, bookingdates e additionalneeds", "source": "apidoc · GetBooking" },
+    { "text": "POST /booking com uma reserva válida responde 200 com bookingid e a reserva enviada", "source": "apidoc · CreateBooking" },
+    { "text": "PUT /booking/{id} exige autenticação", "source": "apidoc · UpdateBooking" },
+    { "text": "PATCH /booking/{id} exige autenticação", "source": "apidoc · PartialUpdateBooking" },
+    { "text": "DELETE /booking/{id} exige autenticação", "source": "apidoc · DeleteBooking" },
+    { "text": "Uma reserva inexistente responde 404", "source": "implicit: convenção HTTP" },
+    { "text": "Dados inválidos são recusados com erro do cliente (4xx), nunca 5xx", "source": "implicit: convenção HTTP/REST" },
+    { "text": "Uma reserva criada pode ser lida em seguida com os mesmos dados", "source": "implicit: persistência" },
+    { "text": "Consultas respondem em até 3 segundos", "source": "implicit: desempenho percebido" },
+    { "text": "Respostas de erro não expõem detalhes internos (stack trace, caminhos, tecnologia)", "source": "implicit: OWASP Error Handling Cheat Sheet" },
+    { "text": "O valor total da reserva não pode ser negativo", "source": "implicit: regra de negócio não documentada" }
+  ],
+  "risks": [
+    { "description": "Alteração ou exclusão de reservas sem autenticação", "impact": "high", "probability": "low", "requirementIds": ["REQ-007", "REQ-008", "REQ-009"], "mitigation": "Chamar PUT, PATCH e DELETE sem credenciais e exigir 401/403" },
+    { "description": "Entrada inválida derruba o serviço (5xx) ou vaza detalhes internos", "impact": "medium", "probability": "high", "requirementIds": ["REQ-011", "REQ-014"], "mitigation": "Payload sem campos obrigatórios e com tipos errados" },
+    { "description": "Filtros retornam reservas erradas, levando a decisões com dados incorretos", "impact": "medium", "probability": "medium", "requirementIds": ["REQ-003", "REQ-004"], "mitigation": "Criar reserva com nome e data únicos e consultar pelos filtros, inclusive no limite da data" }
+  ],
+  "scenarios": [
+    { "title": "Health check responde 201", "layer": "api", "priority": "P3", "requirementIds": ["REQ-001"], "expected": "201 Created" },
+    { "title": "Listagem retorna identificadores de reservas", "layer": "api", "priority": "P2", "requirementIds": ["REQ-002", "REQ-013"], "expected": "200, lista com bookingid, em até 3 s" },
+    { "title": "Criar reserva válida devolve bookingid e os dados enviados", "layer": "api", "priority": "P1", "requirementIds": ["REQ-006"], "data": "reserva fictícia com nome único", "expected": "200 com bookingid e booking igual ao enviado" },
+    { "title": "Reserva criada é lida com os mesmos dados", "type": "e2e", "layer": "api", "priority": "P1", "requirementIds": ["REQ-005", "REQ-012", "REQ-013"], "expected": "GET /booking/{id} 200 com os mesmos campos" },
+    { "title": "Filtro por nome encontra a reserva criada", "layer": "api", "priority": "P2", "requirementIds": ["REQ-003"], "riskIds": ["RSK-003"], "expected": "Lista contém o bookingid criado" },
+    { "title": "Filtro por check-in inclui reserva na própria data", "type": "boundary", "layer": "api", "priority": "P2", "requirementIds": ["REQ-004"], "riskIds": ["RSK-003"], "data": "checkin igual à data do filtro", "expected": "Lista contém o bookingid criado (igual ou posterior)" },
+    { "title": "Reserva inexistente responde 404", "type": "negative", "layer": "api", "priority": "P3", "requirementIds": ["REQ-010"], "expected": "404" },
+    { "title": "Reserva sem campos obrigatórios é recusada com 4xx", "type": "negative", "layer": "api", "priority": "P2", "requirementIds": ["REQ-011", "REQ-014"], "riskIds": ["RSK-002"], "data": "payload só com firstname", "expected": "4xx, sem detalhes internos" },
+    { "title": "Reserva com tipos inválidos é recusada com 4xx", "type": "negative", "layer": "api", "priority": "P2", "requirementIds": ["REQ-011", "REQ-014"], "riskIds": ["RSK-002"], "data": "totalprice texto, depositpaid texto, datas inválidas", "expected": "4xx, sem detalhes internos" },
+    { "title": "Reserva com valor total negativo", "type": "boundary", "layer": "api", "priority": "P3", "requirementIds": ["REQ-015"], "data": "totalprice -100", "expected": "Recusada (regra não documentada)" },
+    { "title": "PUT sem autenticação é recusado", "type": "security", "layer": "api", "priority": "P1", "requirementIds": ["REQ-007"], "riskIds": ["RSK-001"], "expected": "403, reserva inalterada" },
+    { "title": "PATCH sem autenticação é recusado", "type": "security", "layer": "api", "priority": "P1", "requirementIds": ["REQ-008"], "riskIds": ["RSK-001"], "expected": "403, reserva inalterada" },
+    { "title": "DELETE sem autenticação é recusado", "type": "security", "layer": "api", "priority": "P1", "requirementIds": ["REQ-009"], "riskIds": ["RSK-001"], "expected": "403, reserva continua existindo" }
+  ]
+}

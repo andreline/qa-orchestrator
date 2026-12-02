@@ -1,0 +1,369 @@
+{
+  "generatedFrom": {
+    "runId": "20261201-orders-api-smoke-and-validation",
+    "updatedAt": "2026-12-01T20:15:45.687Z"
+  },
+  "verdict": {
+    "code": "not-ready",
+    "label": "Not ready",
+    "reason": "Open critical/high defects or blocked scenarios."
+  },
+  "totals": {
+    "requirements": 6,
+    "risks": 0,
+    "scenarios": 6,
+    "executions": 6,
+    "findings": 1,
+    "evidenceFiles": 8
+  },
+  "statusCount": {
+    "passed": 5,
+    "failed": 1,
+    "blocked": 0,
+    "skipped": 0,
+    "not_run": 0
+  },
+  "executed": 6,
+  "passRate": 83.3,
+  "executionRate": 100,
+  "requirementCoverage": 100,
+  "reqCoverage": {
+    "not_covered": 0,
+    "planned": 0,
+    "partially_verified": 0,
+    "verified": 5,
+    "failing": 1
+  },
+  "findingsByKind": {
+    "defect": 1,
+    "risk": 0,
+    "question": 0,
+    "improvement": 0,
+    "environment": 0
+  },
+  "defectsBySeverity": {
+    "critical": 1,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "defectsByPriority": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 0
+  },
+  "automationCount": {
+    "automated": 0,
+    "manual": 6
+  },
+  "documentationCount": {
+    "documented": 0,
+    "undocumented": 6
+  },
+  "securityFindings": {
+    "question": 0,
+    "risk": 0,
+    "vulnerability": 0
+  },
+  "risksByLevel": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "scenarioTypes": {
+    "functional": 4,
+    "negative": 1,
+    "boundary": 1
+  },
+  "layers": {
+    "api": 6
+  },
+  "blockers": [],
+  "scenarios": [
+    {
+      "id": "SCN-001",
+      "key": "36d66b3136063c02",
+      "title": "Health check answers ok",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "200 {status: ok}",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-001",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "passed",
+          "executionId": "EXE-001"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-002",
+      "key": "b9b9d52283054709",
+      "title": "Catalog exposes sku, name and price",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "200 with the three fields",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-002",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "passed",
+          "executionId": "EXE-002"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-003",
+      "key": "71634b2ae6324ad1",
+      "title": "Order is created with the correct total",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": "BOOK-001 x2",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "201, total 50",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-003",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "passed",
+          "executionId": "EXE-003"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-004",
+      "key": "c16d4fa10dda818c",
+      "title": "Unknown sku is rejected",
+      "type": "negative",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "422",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-005",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "passed",
+          "executionId": "EXE-005"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-005",
+      "key": "c7ff30c6dadb7a09",
+      "title": "Quantity lower than 1 is rejected",
+      "type": "boundary",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-005"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": "quantity 0 and -3",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "422 for both",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-006",
+      "evidenceCount": 2,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "failed",
+          "executionId": "EXE-006"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-006",
+      "key": "be971bd0fd0e02b3",
+      "title": "Created order can be read back; unknown id is 404",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "200 for the created id, 404 for an unknown id",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-004",
+      "evidenceCount": 2,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "passed",
+          "executionId": "EXE-004"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "text": "GET /health returns 200 with status ok",
+      "scenarioIds": [
+        "SCN-001"
+      ],
+      "executedScenarioIds": [
+        "SCN-001"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-002",
+      "text": "GET /products lists the catalog with sku, name and price",
+      "scenarioIds": [
+        "SCN-002"
+      ],
+      "executedScenarioIds": [
+        "SCN-002"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-003",
+      "text": "POST /orders with a known sku and positive quantity returns 201 with id, quantity and total = price x quantity",
+      "scenarioIds": [
+        "SCN-003"
+      ],
+      "executedScenarioIds": [
+        "SCN-003"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-004",
+      "text": "POST /orders rejects an unknown sku with 422",
+      "scenarioIds": [
+        "SCN-004"
+      ],
+      "executedScenarioIds": [
+        "SCN-004"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-005",
+      "text": "POST /orders rejects a quantity lower than 1 with 422",
+      "scenarioIds": [
+        "SCN-005"
+      ],
+      "executedScenarioIds": [
+        "SCN-005"
+      ],
+      "findingIds": [
+        "FND-001"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-006",
+      "text": "GET /orders/{id} returns the created order, and 404 for an unknown id",
+      "scenarioIds": [
+        "SCN-006"
+      ],
+      "executedScenarioIds": [
+        "SCN-006"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    }
+  ],
+  "autoRecommendations": [
+    {
+      "code": "severe-defects",
+      "n": 1
+    }
+  ],
+  "language": "en",
+  "autoRecommendationsText": [
+    "1 critical/high defect(s) open: release is not recommended until they are fixed or formally accepted."
+  ],
+  "runSha256": "38180633187aefc562e2d48e6841ee61d46d4768c127da8b1da2f906d0858428"
+}

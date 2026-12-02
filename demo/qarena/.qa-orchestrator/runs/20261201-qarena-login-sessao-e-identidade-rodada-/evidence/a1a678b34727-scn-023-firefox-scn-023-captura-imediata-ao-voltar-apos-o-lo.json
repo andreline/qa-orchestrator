@@ -1,0 +1,15 @@
+{
+  "runner": "playwright",
+  "test": "identidade-sessao.spec.ts › Sessão · matriz de logout (requisito de ausência) › [SCN-023] Captura imediata ao voltar após o logout não exibe conteúdo protegido",
+  "file": "identidade-sessao.spec.ts",
+  "project": "firefox",
+  "expectedStatus": "passed",
+  "outcome": "expected",
+  "result": {
+    "status": "passed",
+    "durationMs": 2610,
+    "startTime": "2026-12-01T20:13:41.220Z",
+    "retry": 0
+  },
+  "errors": []
+}

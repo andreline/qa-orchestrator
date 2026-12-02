@@ -1,0 +1,249 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Evidências de QA · Exemplo · Login (3 cenários)</title><style>:root{--brand:#0f6e6a;--accent:#f2a93b;--bg:#f4f6f7;--surface:#fff;--ink:#14202b;--muted:#566573;--line:#dde4e9;
+--ok:#1f8a4c;--ok-s:#e4f4ea;--ko:#c43d3d;--ko-s:#fbe7e7;--bl:#b9770e;--bl-s:#fbf0dc;--nr:#7b8794;--nr-s:#edf0f3;--q:#3f6fc6;--q-s:#e6eefb;
+--font:"Inter","Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono","Cascadia Code",Consolas,monospace}
+:root[data-theme=dark]{--bg:#0e1519;--surface:#151f25;--ink:#e5edf1;--muted:#9db0bc;--line:#26343d;--ok-s:#173022;--ko-s:#3a1c1e;--bl-s:#382a12;--nr-s:#1f2a31;--q-s:#1a2742}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1519;--surface:#151f25;--ink:#e5edf1;--muted:#9db0bc;--line:#26343d;--ok-s:#173022;--ko-s:#3a1c1e;--bl-s:#382a12;--nr-s:#1f2a31;--q-s:#1a2742}}
+*{box-sizing:border-box}html{scroll-padding-top:120px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--font)}
+.mono,code,pre{font-family:var(--mono);font-size:12.5px}.muted{color:var(--muted);font-size:13px}a{color:var(--brand)}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:10px 24px;background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700}.brand .muted{font-weight:400}.acts{display:flex;gap:8px}
+button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--brand)}button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:24px 20px}
+.ficha{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:14px;padding:22px 24px;display:grid;gap:14px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+h1{margin:0;font-size:28px;letter-spacing:-.3px;line-height:1.2}h2{margin:0;font-size:19px}h4{margin:18px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.lead{margin:0;color:var(--muted)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 22px;margin:0}.meta dt{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}.meta dd{margin:0;word-break:break-word}
+.verdict{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:12px 14px;border-radius:10px;background:var(--nr-s)}.verdict span{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.verdict b{font-size:18px}.verdict em{font-style:normal;color:var(--muted);font-size:13.5px}.v-not-ready{background:var(--ko-s)}.v-not-ready b{color:var(--ko)}.v-caveats{background:var(--bl-s)}.v-caveats b{color:var(--bl)}.v-ready{background:var(--ok-s)}.v-ready b{color:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}.kpi{border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;flex-direction:column}
+.kpi b{font-size:22px;font-variant-numeric:tabular-nums}.kpi span{font-size:12px;color:var(--muted)}.kpi.ok b{color:var(--ok)}.kpi.ko b{color:var(--ko)}.kpi.bl b{color:var(--bl)}.kpi.q b{color:var(--q)}.kpi.nr b{color:var(--nr)}
+.toc{display:flex;flex-wrap:wrap;gap:6px}.toc a{font-size:13px;text-decoration:none;background:var(--bg);border:1px solid var(--line);padding:3px 10px;border-radius:99px;color:var(--ink)}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:6px;padding:12px 0;margin-top:8px}
+.filters button{border-radius:99px}.filters button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.filters input{flex:1 1 220px;font:inherit;font-size:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 14px;min-width:0}
+.empty{color:var(--muted)}
+.grp{margin-top:18px}.ghead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:0 0 10px}.gcount{font-size:13px;color:var(--muted)}.c-ok{color:var(--ok)}.c-ko{color:var(--ko)}
+.cen{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.cen[data-status=failed]{border-left:4px solid var(--ko)}.cen[data-status=passed]{border-left:4px solid var(--ok)}.cen[data-status=blocked]{border-left:4px solid var(--bl)}.cen[data-status=not_run]{border-left:4px solid var(--nr)}
+.cen>summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px;cursor:pointer}.cen>summary::-webkit-details-marker{display:none}
+.cen>summary:hover{background:var(--bg)}.sid{color:var(--muted)}.stitle{font-weight:600;flex:1 1 280px}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}.d-passed{background:var(--ok)}.d-failed{background:var(--ko)}.d-blocked{background:var(--bl)}.d-not_run,.d-skipped{background:var(--nr)}
+.st{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}.st-passed{background:var(--ok-s);color:var(--ok)}.st-failed{background:var(--ko-s);color:var(--ko)}.st-blocked{background:var(--bl-s);color:var(--bl)}.st-not_run,.st-skipped{background:var(--nr-s);color:var(--nr)}
+.tags{display:flex;flex-wrap:wrap;gap:5px}.tag.ta{border-color:var(--brand);color:var(--brand);font-weight:600}.tag.td{border-color:var(--q);color:var(--q);font-weight:600}.tag.tm{border-style:dashed}.kpi.kauto b{color:var(--brand)}.legend{font-size:12.5px;color:var(--muted);margin:0}.ad>div{border:1px solid var(--line);border-radius:10px;padding:8px 14px}.ad .yes b{color:var(--ok)}.ad .no b{color:var(--muted)}.ad p{margin:6px 0 2px;font-size:14px}.tag{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:0 7px;color:var(--muted);white-space:nowrap}.tag.tf{border-color:var(--ko);color:var(--ko);font-family:var(--mono)}
+.chev{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:4px;transition:transform .15s}.cen[open] .chev{transform:rotate(225deg)}
+.body{padding:2px 18px 18px;border-top:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.reqs{margin:0;padding-left:18px}.reqs li{margin-bottom:4px}.ctx{display:grid;grid-template-columns:max-content 1fr;gap:3px 12px;margin:0}.ctx dt{color:var(--muted);font-size:13px}.ctx dd{margin:0}
+.er{margin-top:14px}.er>div{border-radius:10px;padding:2px 14px 6px;border:1px solid var(--line)}.er h4{margin-top:10px}.exp{background:var(--bg)}
+.act.a-passed{background:var(--ok-s);border-color:transparent}.act.a-failed{background:var(--ko-s);border-color:transparent}.act.a-blocked{background:var(--bl-s);border-color:transparent}.er p{margin:0 0 8px;white-space:pre-wrap}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 8px;max-height:340px;overflow:auto}pre.err{border-left:3px solid var(--ko)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 8px}td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}tr.note td{color:var(--bl);font-size:13px;border-bottom:0}
+.tbl{overflow-x:auto}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.shots figure{margin:0}.zoom{padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;display:block;width:100%;cursor:zoom-in}
+.zoom img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.call{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}.call.ko{border-left:3px solid var(--ko)}.call.ok{border-left:3px solid var(--ok)}
+.callhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.callhead code{font-size:13px;word-break:break-all}.http{font-family:var(--mono);font-size:12px;font-weight:700}.ms,.name{font-size:12px;color:var(--muted)}
+.method{font-family:var(--mono);font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;color:#fff;background:#56636d}.m-get{background:#2f6db5}.m-post{background:#1f8a4c}.m-put{background:#b9770e}.m-patch{background:#8a5ab8}.m-delete{background:#c43d3d}
+.checks{list-style:none;margin:8px 0;padding:0;font-size:13px}.checks li{padding:2px 0}.checks .pass span{color:var(--ok);font-weight:700}.checks .fail{color:var(--ko)}.checks .fail span{font-weight:700}
+.raw summary{cursor:pointer;font-size:12.5px;color:var(--muted);margin:4px 0}
+.arch{font-size:12.5px;color:var(--muted)}
+.fmini{border:1px solid var(--line);border-left:4px solid var(--nr);border-radius:10px;padding:10px 14px;margin-bottom:8px}.fmini.k-defect{border-left-color:var(--ko)}.fmini.k-risk{border-left-color:var(--bl)}.fmini.k-question{border-left-color:var(--q)}
+.fhead{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}.ftitle{font-weight:600;margin:6px 0}.fmini p{margin:4px 0;font-size:14px}.lbl{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.sev,.prio,.secc,.cov,.au{font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:99px;white-space:nowrap}.sev-critical{background:var(--ko);color:#fff}.sev-high{background:#d9622b;color:#fff}.sev-medium{background:var(--bl);color:#fff}.sev-low{background:var(--nr);color:#fff}
+.prio{border:1px solid var(--ink);font-family:var(--mono)}.secc{border:1px solid var(--q);color:var(--q)}.sc-risk{border-color:var(--bl);color:var(--bl)}.sc-vulnerability{border-color:var(--ko);color:var(--ko)}
+.cov{background:var(--nr-s);color:var(--muted)}.c-verified{background:var(--ok-s);color:var(--ok)}.c-failing{background:var(--ko-s);color:var(--ko)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:22px}.panel h2{margin-bottom:12px}.count{font-weight:400;color:var(--muted);font-size:14px}
+.recs li{margin-bottom:6px}.auds{list-style:none;padding:0;margin:0}.auds li{padding:4px 0;border-bottom:1px solid var(--line);font-size:14px}.ck-pass b{color:var(--ok)}.ck-warn b{color:var(--bl)}.ck-fail b{color:var(--ko)}
+.au-pass{background:var(--ok-s);color:var(--ok)}.au-pass-with-warnings{background:var(--bl-s);color:var(--bl)}.au-fail{background:var(--ko-s);color:var(--ko)}
+.foot{color:var(--muted);font-size:12.5px;padding-top:0}
+dialog{border:0;border-radius:12px;padding:12px;max-width:min(1200px,95vw);background:var(--surface);color:var(--ink)}dialog::backdrop{background:rgba(10,15,20,.75)}dialog img{display:block;max-width:100%;max-height:80vh;margin:auto}dialog form{text-align:right}dialog p{margin:8px 0 0;font-size:13px;color:var(--muted)}
+@media print{.bar,.filters,dialog{display:none}.cen{break-inside:avoid}body{background:#fff}}</style></head><body>
+<header class="bar"><div class="brand"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="var(--brand)"/><path d="M8 20.5h3.2l2.3-7 3.4 11 2.6-7.5H24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="17" r="2.2" fill="var(--accent)"/></svg><span>QA Orchestrator</span><span class="muted">Evidências de QA</span></div><div class="acts"><button type="button" id="btTheme">Tema</button><button type="button" id="btPrint">Imprimir / PDF</button></div></header>
+<main class="wrap">
+<section class="ficha">
+  <div class="eyebrow">Evidências de QA · Front-end</div>
+  <h1>Exemplo · Login (3 cenários)</h1>
+  <p class="lead">exemplo</p>
+  <dl class="meta">
+    <div><dt>Responsável</dt><dd>Andreline Lira</dd></div>
+    <div><dt>Fonte</dt><dd>text · Exemplo de relatório de evidências com cenários automatizados, documentados e exploratórios</dd></div>
+    <div><dt>Ambiente</dt><dd>qarena</dd></div>
+    <div><dt>Camada</dt><dd>Front-end</dd></div>
+    <div><dt>Configurações</dt><dd>playwright/chromium, sessão exploratória (manual)</dd></div>
+    <div><dt>Executado em</dt><dd>02/12/2026, 19:23:53 UTC → 02/12/2026, 19:24:32 UTC</dd></div>
+    <div><dt>Execução</dt><dd class="mono">20261202-exemplo-login-3-cenarios</dd></div>
+  </dl>
+  <div class="verdict v-not-ready"><span>Veredito</span><b>Não liberar</b><em>Há defeitos críticos/altos abertos ou cenários bloqueados.</em></div>
+  <div class="kpis"><div class="kpi "><b>3</b><span>Cenários</span></div><div class="kpi ok"><b>2</b><span>Aprovados</span></div><div class="kpi ko"><b>1</b><span>Reprovados</span></div><div class="kpi bl"><b>0</b><span>Bloqueados</span></div><div class="kpi nr"><b>0</b><span>Não executados</span></div><div class="kpi ko"><b>1</b><span>Defeitos</span></div><div class="kpi bl"><b>0</b><span>Riscos</span></div><div class="kpi q"><b>0</b><span>Dúvidas</span></div><div class="kpi "><b>7</b><span>Evidências</span></div><div class="kpi kauto"><b>2 de 3</b><span>Automatizados</span></div><div class="kpi q"><b>2 de 3</b><span>Documentados</span></div></div>
+  <p class="legend">Automatizado = vinculado a um teste automatizado (Playwright, JUnit, spec de API). Documentado = caso de teste escrito (documento vinculado, ou passos e resultado esperado registrados).</p>
+  <nav class="toc"><a href="#g0">Regras implícitas (HTTP, OWASP, negócio)</a><a href="#g1">Login</a><a href="#achados">Achados</a><a href="#rastreabilidade">Rastreabilidade</a></nav>
+</section>
+<div class="filters" role="toolbar">
+  <button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="passed" aria-pressed="false">Aprovados</button><button type="button" data-f="failed" aria-pressed="false">Reprovados</button><button type="button" data-f="blocked" aria-pressed="false">Bloqueados</button><button type="button" data-f="not_run" aria-pressed="false">Não executados</button><button type="button" data-f="findings" aria-pressed="false">Com achados</button><button type="button" data-f="auto" aria-pressed="false">Automatizados</button><button type="button" data-f="manual" aria-pressed="false">Sem automação</button><button type="button" data-f="doc" aria-pressed="false">Documentados</button><button type="button" data-f="nodoc" aria-pressed="false">Sem documentação</button>
+  <input type="search" id="q" placeholder="Buscar cenário, requisito, perfil…" aria-label="Buscar cenário, requisito, perfil…">
+  <button type="button" id="btAll">Expandir todos</button><button type="button" id="btNone">Recolher todos</button>
+</div>
+<p class="empty" id="empty" hidden>Nenhum cenário corresponde ao filtro.</p>
+<section class="grp" id="g0"><div class="ghead"><h2>Regras implícitas (HTTP, OWASP, negócio)</h2><span class="gcount">1 cenários · <span class="c-ok">1 ✓</span> · <span class="c-ko">0 ✗</span></span></div><details class="cen" id="SCN-001" data-status="passed" data-findings="0" data-auto="1" data-doc="1" data-search="scn-001 conta ativa com credenciais válidas acessa a área logada sucesso  deslogado functional req-001 uma conta ativa com credenciais válidas acessa a área logada">
+  <summary><span class="dot d-passed"></span><span class="st st-passed">Aprovado</span><span class="mono sid">SCN-001</span><span class="stitle">Conta ativa com credenciais válidas acessa a área logada</span>
+    <span class="tags"><span class="tag ta">Automatizado</span><span class="tag td">Documentado</span><span class="tag">functional</span><span class="tag">P1</span><span class="tag">sucesso</span><span class="tag te">2 evidências</span></span><span class="chev" aria-hidden="true"></span></summary>
+  <div class="body">
+    <div class="grid2">
+      <div><h4>Requisitos</h4><ul class="reqs"><li><span class="mono">REQ-001</span> Uma conta ativa com credenciais válidas acessa a área logada</li></ul></div>
+      <div><h4>Contexto</h4><dl class="ctx"><dt>Perfil</dt><dd>sucesso</dd><dt>Estado</dt><dd>deslogado</dd><dt>Camada</dt><dd>web · functional · P1</dd></dl></div>
+    </div>
+    
+    <div class="grid2 er">
+      <div class="exp"><h4>Resultado esperado</h4><p>Redireciona para /app com saudação e número da conta</p></div>
+      <div class="act a-passed"><h4>Resultado obtido</h4><p>Comportamento conforme o esperado.</p></div>
+    </div>
+    <h4>Automação e documentação</h4><div class="grid2 ad">
+      <div class="yes"><b>Automatizado</b><p><span class="lbl">Teste automatizado</span><code>exemplo.spec.ts</code><br>[SCN-001] Conta ativa com credenciais válidas acessa a área logada <span class="muted">· playwright</span></p></div>
+      <div class="yes"><b>Documentado</b><p><span class="lbl">Documentação do caso de teste</span><code>CT-001 · Login com conta ativa</code> <span class="muted">· markdown</span></p></div></div>
+    <h4>Execuções</h4><table class="exes"><thead><tr><th>Execução</th><th>Configuração</th><th>Status</th><th>Quando</th><th>Duração</th></tr></thead><tbody><tr><td class="mono">EXE-001</td><td>playwright/chromium</td><td><span class="st st-passed">Aprovado</span></td><td>02/12/2026, 19:23:53 UTC</td><td>4.2 s</td></tr></tbody></table>
+    <h4>Screenshots <span class="count">1</span></h4><div class="shots"><figure><button class="zoom" type="button" data-src="../evidence/dd819b0733dc-test-finished-1.png" data-cap="SCN-001 · EXE-001 · screenshot (chromium)"><img loading="lazy" src="../evidence/dd819b0733dc-test-finished-1.png" alt="SCN-001 screenshot (chromium)"></button><figcaption>screenshot (chromium) · <span class="mono">chromium</span></figcaption></figure></div>
+    
+    
+    
+    
+    
+  </div>
+</details></section><section class="grp" id="g1"><div class="ghead"><h2>Login</h2><span class="gcount">2 cenários · <span class="c-ok">1 ✓</span> · <span class="c-ko">1 ✗</span></span></div><details class="cen" id="SCN-002" data-status="failed" data-findings="1" data-auto="1" data-doc="1" data-search="scn-002 conta bloqueada é barrada no login bloqueado   negative req-002 usuário com status bloqueado não deve conseguir acessar o sistema fnd-001 conta bloqueada consegue acessar a área logada">
+  <summary><span class="dot d-failed"></span><span class="st st-failed">Reprovado</span><span class="mono sid">SCN-002</span><span class="stitle">Conta bloqueada é barrada no login</span>
+    <span class="tags"><span class="tag ta">Automatizado</span><span class="tag td">Documentado</span><span class="tag">negative</span><span class="tag">P1</span><span class="tag">bloqueado</span><span class="tag tf">FND-001</span><span class="tag te">3 evidências</span></span><span class="chev" aria-hidden="true"></span></summary>
+  <div class="body">
+    <div class="grid2">
+      <div><h4>Requisitos</h4><ul class="reqs"><li><span class="mono">REQ-002</span> Usuário com status bloqueado não deve conseguir acessar o sistema</li></ul></div>
+      <div><h4>Contexto</h4><dl class="ctx"><dt>Perfil</dt><dd>bloqueado</dd><dt>Camada</dt><dd>web · negative · P1</dd></dl></div>
+    </div>
+    <h4>Passos</h4><pre class="steps">1. Abrir /login
+2. Entrar com a conta pública &#39;bloqueado&#39;
+3. Clicar em Entrar</pre>
+    <div class="grid2 er">
+      <div class="exp"><h4>Resultado esperado</h4><p>Acesso negado; permanece em /login</p></div>
+      <div class="act a-failed"><h4>Resultado obtido</h4><p>Redireciona para /app com o dashboard</p></div>
+    </div>
+    <h4>Automação e documentação</h4><div class="grid2 ad">
+      <div class="yes"><b>Automatizado</b><p><span class="lbl">Teste automatizado</span><code>exemplo.spec.ts</code><br>[SCN-002] Conta bloqueada é barrada no login <span class="muted">· playwright</span></p></div>
+      <div class="yes"><b>Documentado</b><p class="muted">Caso de teste registrado na execução (passos e resultado esperado)</p></div></div>
+    <h4>Execuções</h4><table class="exes"><thead><tr><th>Execução</th><th>Configuração</th><th>Status</th><th>Quando</th><th>Duração</th></tr></thead><tbody><tr><td class="mono">EXE-002</td><td>playwright/chromium</td><td><span class="st st-failed">Reprovado</span></td><td>02/12/2026, 19:23:58 UTC</td><td>6.7 s</td></tr></tbody></table>
+    <h4>Screenshots <span class="count">1</span></h4><div class="shots"><figure><button class="zoom" type="button" data-src="../evidence/d5a8a0102971-test-failed-1.png" data-cap="SCN-002 · EXE-002 · screenshot (chromium)"><img loading="lazy" src="../evidence/d5a8a0102971-test-failed-1.png" alt="SCN-002 screenshot (chromium)"></button><figcaption>screenshot (chromium) · <span class="mono">chromium</span></figcaption></figure></div>
+    
+    <h4>Saída do executor</h4><pre class="err">Error: expect(page).toHaveURL(expected) failed
+
+Expected pattern: /\/login$/
+Received string:  &quot;https://qarenaqa.vercel.app/app&quot;
+Timeout: 5000ms
+
+Call log:
+  - Expect &quot;toHaveURL&quot; with timeout 5000ms
+    14 × locator resolved to &lt;html lang=&quot;pt-BR&quot;&gt;…&lt;/html&gt;
+       - unexpected value &quot;https://qarenaqa.vercel.app/app&quot;
+
+
+  13 |   await entrar(page, contas.bloqueado);
+  14 |   await page.waitForLoadState(&#39;networkidle&#39;);</pre>
+    <h4>Notas e registros manuais</h4><div class="txtev"><div class="muted">error-context (chromium) · playwright/chromium</div><pre># Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: exemplo.spec.ts &gt;&gt; [SCN-002] Conta bloqueada é barrada no login
+- Location: tests\exemplo.spec.ts:12:5
+
+# Error details
+
+```
+Error: expect(page).toHaveURL(expected) failed
+
+Expected pattern: /\/login$/
+Received string:  &quot;https://qarenaqa.vercel.app/app&quot;
+Timeout: 5000ms
+
+Call log:
+  - Expect &quot;toHaveURL&quot; with timeout 5000ms
+    14 × locator resolved to &lt;html lang=&quot;pt-BR&quot;&gt;…&lt;/html&gt;
+       - unexpected value &quot;https://qarenaqa.vercel.app/app&quot;
+
+```
+
+```yaml
+- complementary:
+  - link &quot;Q QARENA&quot;:
+    - /url: /app
+  - paragraph: Usuário Bloqueado
+  - paragraph: QA-0002
+  - paragraph: Créditos QA
+  - paragraph: &quot;500&quot;
+  - link &quot;Estagiário de Testes 0 de 20 missões&quot;:
+    - /url: /progresso
+    - img
+    - paragraph: Estagiário de Testes
+    - paragraph: 0 de 20 missões</pre></div>
+    
+    <h4>Achados vinculados</h4><div class="fmini k-defect"><div class="fhead"><span class="mono">FND-001</span><b>Defeito</b><span class="sev sev-high">Severidade: alta</span><span class="prio">Prioridade: P1</span><span class="secc sc-vulnerability">Vulnerabilidade comprovada</span></div>
+    <p class="ftitle">Conta bloqueada consegue acessar a área logada</p>
+    <p><span class="lbl">Por que esta severidade</span>Controle de acesso contornado para todas as contas bloqueadas; não expõe dados de terceiros.</p>
+    <p><span class="lbl">Por que esta prioridade</span>Bloqueio é controle de negócio; corrigir antes da liberação.</p>
+    </div>
+  </div>
+</details><details class="cen" id="SCN-003" data-status="passed" data-findings="0" data-auto="0" data-doc="0" data-search="scn-003 exploratório: mensagem de conta suspensa é clara para o usuário suspenso   exploratory req-003 uma conta suspensa deve ser barrada no login, com uma mensagem clara explicando o motivo">
+  <summary><span class="dot d-passed"></span><span class="st st-passed">Aprovado</span><span class="mono sid">SCN-003</span><span class="stitle">Exploratório: mensagem de conta suspensa é clara para o usuário</span>
+    <span class="tags"><span class="tag tm">Sem automação</span><span class="tag tm">Sem documentação</span><span class="tag">exploratory</span><span class="tag">P3</span><span class="tag">suspenso</span><span class="tag te">2 evidências</span></span><span class="chev" aria-hidden="true"></span></summary>
+  <div class="body">
+    <div class="grid2">
+      <div><h4>Requisitos</h4><ul class="reqs"><li><span class="mono">REQ-003</span> Uma conta suspensa deve ser barrada no login, com uma mensagem clara explicando o motivo</li></ul></div>
+      <div><h4>Contexto</h4><dl class="ctx"><dt>Perfil</dt><dd>suspenso</dd><dt>Camada</dt><dd>web · exploratory · P3</dd></dl></div>
+    </div>
+    
+    <div class="grid2 er">
+      <div class="exp"><h4>Resultado esperado</h4><p>Uma conta suspensa deve ser barrada no login, com uma mensagem clara explicando o motivo</p></div>
+      <div class="act a-passed"><h4>Resultado obtido</h4><p>Comportamento conforme o esperado.</p></div>
+    </div>
+    <h4>Automação e documentação</h4><div class="grid2 ad">
+      <div class="no"><b>Sem automação</b><p class="muted">Sem teste automatizado vinculado: executado manualmente ou de forma exploratória.</p></div>
+      <div class="no"><b>Sem documentação</b><p class="muted">Caso de teste ainda não documentado.</p></div></div>
+    <h4>Execuções</h4><table class="exes"><thead><tr><th>Execução</th><th>Configuração</th><th>Status</th><th>Quando</th><th>Duração</th></tr></thead><tbody><tr><td class="mono">EXE-003</td><td>sessão exploratória (manual)</td><td><span class="st st-passed">Aprovado</span></td><td>02/12/2026, 19:24:32 UTC</td><td>—</td></tr></tbody></table>
+    <h4>Screenshots <span class="count">1</span></h4><div class="shots"><figure><button class="zoom" type="button" data-src="../evidence/ff316e8d86ed-conta-suspensa-mensagem.png" data-cap="SCN-003 · EXE-003 · "><img loading="lazy" src="../evidence/ff316e8d86ed-conta-suspensa-mensagem.png" alt="SCN-003 "></button><figcaption>screenshot · <span class="mono">sessão exploratória (manual)</span></figcaption></figure></div>
+    
+    
+    <h4>Notas e registros manuais</h4><div class="txtev"><div class="muted">cc438ecf6ebe-notas-sessao-scn-003.md · sessão exploratória (manual)</div><pre># Sessão exploratória · SCN-003 · mensagem de conta suspensa
+
+Missão: explorar o login com a conta pública &quot;suspenso&quot; para avaliar se o motivo do bloqueio é claro.
+Duração: ~5 min · Navegador: Chromium · Ambiente: qarena
+
+- O: a mensagem &quot;Esta conta está suspensa e sem acesso ao sistema.&quot; aparece abaixo do campo de senha, em vermelho.
+- O: o usuário permanece em /login; nenhum dado da conta é exibido.
+- O: a mensagem só aparece com a senha correta (com senha errada: &quot;Usuário não encontrado&quot;), então não revela o status a terceiros.
+- Q: não há indicação de como reativar a conta ou a quem recorrer (fora do requisito; possível melhoria).
+
+Resultado: atende ao requisito (mensagem clara e acesso barrado).
+</pre></div>
+    
+    
+  </div>
+</details></section>
+<section class="panel" id="achados"><h2>Achados <span class="count">1</span></h2><div class="tbl"><table><thead><tr><th>ID</th><th>Tipo</th><th>Severidade</th><th>Prioridade</th><th>Título</th><th>Cenários</th></tr></thead><tbody><tr><td class="mono"><a href="#SCN-002">FND-001</a></td><td>Defeito<div class="muted">Vulnerabilidade comprovada</div></td><td><span class="sev sev-high">alta</span></td><td><span class="prio">P1</span></td><td>Conta bloqueada consegue acessar a área logada</td><td class="mono"><a href="#SCN-002">SCN-002</a></td></tr></tbody></table></div></section>
+<section class="panel" id="rastreabilidade"><h2>Rastreabilidade</h2><div class="tbl"><table><thead><tr><th>ID</th><th>Requisitos</th><th>Cobertura</th><th>Cenários</th><th>Achados</th></tr></thead><tbody><tr><td class="mono">REQ-001</td><td>Uma conta ativa com credenciais válidas acessa a área logada</td><td><span class="cov c-verified">Verificado</span></td><td class="mono"><a href="#SCN-001">SCN-001</a></td><td class="mono">—</td></tr><tr><td class="mono">REQ-002</td><td>Usuário com status bloqueado não deve conseguir acessar o sistema</td><td><span class="cov c-failing">Com falha</span></td><td class="mono"><a href="#SCN-002">SCN-002</a></td><td class="mono">FND-001</td></tr><tr><td class="mono">REQ-003</td><td>Uma conta suspensa deve ser barrada no login, com uma mensagem clara explicando o motivo</td><td><span class="cov c-verified">Verificado</span></td><td class="mono"><a href="#SCN-003">SCN-003</a></td><td class="mono">—</td></tr></tbody></table></div></section>
+<section class="panel"><h2>Recomendações</h2><ul class="recs"><li>1 defeito(s) crítico(s)/alto(s) aberto(s): a liberação não é recomendada até a correção ou aceite formal. <span class="muted">· calculada a partir dos dados</span></li><li>Sugestão da sessão exploratória: orientar na própria mensagem como reativar a conta suspensa. <span class="muted">· analista · REC-001</span></li></ul></section>
+<section class="panel"><h2>Auditoria <span class="au au-pass">pass</span></h2><ul class="auds"><li class="ck-pass"><b>PASS</b> Evidence files exist and match their recorded SHA-256</li><li class="ck-pass"><b>PASS</b> Every passed/failed result has evidence</li><li class="ck-pass"><b>PASS</b> All traceability links point to existing items</li><li class="ck-pass"><b>PASS</b> Every defect is backed by a failed execution with evidence</li><li class="ck-pass"><b>PASS</b> Every failing scenario has a classified finding</li><li class="ck-pass"><b>PASS</b> Scenarios marked as known bugs still reproduce</li><li class="ck-pass"><b>PASS</b> Report indicators match a fresh recomputation from run data</li><li class="ck-pass"><b>PASS</b> No secret-like values in run data or text evidence</li><li class="ck-pass"><b>PASS</b> Every requirement was exercised by at least one executed scenario</li><li class="ck-pass"><b>PASS</b> Negative/security requirements are not &quot;verified&quot; by a single path or configuration without a residual-risk note</li></ul></section>
+</main>
+<footer class="wrap foot">Gerado pelo QA Orchestrator a partir de run.json (sha256 10dd9adaee532694…). Resultados vêm apenas de execuções registradas com evidência.</footer>
+<dialog id="lb"><form method="dialog"><button aria-label="Fechar">✕</button></form><img alt=""><p></p></dialog>
+<script>(()=>{const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let f='all';const apply=()=>{const q=$('#q').value.trim().toLowerCase();let n=0;for(const c of $$('.cen')){const m={findings:c.dataset.findings==='1',auto:c.dataset.auto==='1',manual:c.dataset.auto==='0',doc:c.dataset.doc==='1',nodoc:c.dataset.doc==='0'};const ok=(f==='all'||(f in m?m[f]:c.dataset.status===f))&&(!q||c.dataset.search.includes(q));c.hidden=!ok;if(ok)n++;}
+for(const g of $$('.grp'))g.hidden=!$$('.cen',g).some(c=>!c.hidden);$('#empty').hidden=n>0;};
+$$('.filters [data-f]').forEach(b=>b.addEventListener('click',()=>{f=b.dataset.f;$$('.filters [data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));apply();}));
+$('#q').addEventListener('input',apply);$('#btAll').onclick=()=>$$('.cen:not([hidden])').forEach(d=>d.open=true);$('#btNone').onclick=()=>$$('.cen').forEach(d=>d.open=false);
+const lb=$('#lb');$$('.zoom').forEach(b=>b.addEventListener('click',()=>{$('img',lb).src=b.dataset.src;$('p',lb).textContent=b.dataset.cap;lb.showModal();}));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close();});
+$('#btPrint').onclick=()=>window.print();try{if(window.top!==window.self)$('#btPrint').hidden=true;}catch(e){$('#btPrint').hidden=true;}addEventListener('beforeprint',()=>$$('.cen').forEach(d=>d.open=true));
+const root=document.documentElement;$('#btTheme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';};
+if(location.hash){const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS')d.open=true;}
+addEventListener('hashchange',()=>{const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==='DETAILS'){d.hidden=false;d.open=true;}});})();</script>
+</body></html>

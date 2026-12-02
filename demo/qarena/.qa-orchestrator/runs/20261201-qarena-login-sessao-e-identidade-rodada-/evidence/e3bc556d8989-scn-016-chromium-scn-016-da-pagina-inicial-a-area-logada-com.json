@@ -1,0 +1,15 @@
+{
+  "runner": "playwright",
+  "test": "login.spec.ts › Jornada de ponta a ponta › [SCN-016] Da página inicial à área logada com conta e créditos visíveis",
+  "file": "login.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "expected",
+  "result": {
+    "status": "passed",
+    "durationMs": 1249,
+    "startTime": "2026-12-01T20:14:31.495Z",
+    "retry": 0
+  },
+  "errors": []
+}

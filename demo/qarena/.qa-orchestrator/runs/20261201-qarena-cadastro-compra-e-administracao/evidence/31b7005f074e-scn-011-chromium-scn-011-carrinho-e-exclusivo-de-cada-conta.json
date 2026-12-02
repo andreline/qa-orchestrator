@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Carrinho › [SCN-011] Carrinho é exclusivo de cada conta",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 7423,
+    "startTime": "2026-12-01T20:15:20.331Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('carrinho-item-mochila-qarena')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByTestId('carrinho-item-mochila-qarena')\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  157 |     await page.goto('/app/carrinho');\n  158 |     await page.waitForTimeout(500);\n> 159 |     await expect(page.getByTestId('carrinho-item-mochila-qarena')).toHaveCount(0);\n      |                                                                    ^\n  160 |   });\n  161 |\n  162 |   test('[SCN-012] Campo de quantidade aceita apenas números', async ({ page }) => {\n    at <project>\\tests\\compras-admin.spec.ts:159:68"
+  ]
+}

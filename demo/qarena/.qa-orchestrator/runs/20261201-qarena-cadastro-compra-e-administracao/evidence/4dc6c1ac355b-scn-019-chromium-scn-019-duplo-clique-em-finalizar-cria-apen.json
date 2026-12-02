@@ -1,0 +1,15 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Cupom e Checkout › [SCN-019] Duplo clique em finalizar cria apenas um pedido",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "expected",
+  "result": {
+    "status": "passed",
+    "durationMs": 3098,
+    "startTime": "2026-12-01T20:16:06.259Z",
+    "retry": 0
+  },
+  "errors": []
+}

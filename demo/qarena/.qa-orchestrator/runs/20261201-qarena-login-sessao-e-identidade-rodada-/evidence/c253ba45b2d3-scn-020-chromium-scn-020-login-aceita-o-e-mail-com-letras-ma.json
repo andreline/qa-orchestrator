@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "identidade-sessao.spec.ts › Identidade · enumeração de contas e normalização (OWASP WSTG-IDNT-04) › [SCN-020] Login aceita o e-mail com letras maiúsculas",
+  "file": "identidade-sessao.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 6067,
+    "startTime": "2026-12-01T20:13:33.101Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/app$/\nReceived string:  \"https://qarenaqa.vercel.app/login\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveURL\" with timeout 5000ms\n    14 × locator resolved to <html lang=\"pt-BR\">…</html>\n       - unexpected value \"https://qarenaqa.vercel.app/login\"\n\n\n  52 |   test('[SCN-020] Login aceita o e-mail com letras maiúsculas', async ({ page }) => {\n  53 |     await entrar(page, contas.sucesso.toUpperCase());\n> 54 |     await expect(page).toHaveURL(/\\/app$/);\n     |                        ^\n  55 |   });\n  56 | });\n  57 |\n    at <project>\\tests\\identidade-sessao.spec.ts:54:24"
+  ]
+}

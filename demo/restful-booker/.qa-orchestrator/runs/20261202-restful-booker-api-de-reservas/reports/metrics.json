@@ -1,0 +1,749 @@
+{
+  "generatedFrom": {
+    "runId": "20261202-restful-booker-api-de-reservas",
+    "updatedAt": "2026-12-02T19:12:43.171Z"
+  },
+  "verdict": {
+    "code": "not-ready",
+    "label": "Não liberar",
+    "reason": "Há defeitos críticos/altos abertos ou cenários bloqueados."
+  },
+  "totals": {
+    "requirements": 15,
+    "risks": 3,
+    "scenarios": 13,
+    "executions": 13,
+    "findings": 4,
+    "evidenceFiles": 15
+  },
+  "statusCount": {
+    "passed": 9,
+    "failed": 4,
+    "blocked": 0,
+    "skipped": 0,
+    "not_run": 0
+  },
+  "executed": 13,
+  "passRate": 69.2,
+  "executionRate": 100,
+  "requirementCoverage": 100,
+  "reqCoverage": {
+    "not_covered": 0,
+    "planned": 0,
+    "partially_verified": 0,
+    "verified": 11,
+    "failing": 4
+  },
+  "findingsByKind": {
+    "defect": 3,
+    "risk": 0,
+    "question": 1,
+    "improvement": 0,
+    "environment": 0
+  },
+  "defectsBySeverity": {
+    "critical": 0,
+    "high": 1,
+    "medium": 2,
+    "low": 0
+  },
+  "defectsByPriority": {
+    "P1": 1,
+    "P2": 2,
+    "P3": 0
+  },
+  "automationCount": {
+    "automated": 0,
+    "manual": 13
+  },
+  "documentationCount": {
+    "documented": 0,
+    "undocumented": 13
+  },
+  "securityFindings": {
+    "question": 0,
+    "risk": 0,
+    "vulnerability": 0
+  },
+  "risksByLevel": {
+    "high": 1,
+    "medium": 2,
+    "low": 0
+  },
+  "scenarioTypes": {
+    "functional": 4,
+    "e2e": 1,
+    "boundary": 2,
+    "negative": 3,
+    "security": 3
+  },
+  "layers": {
+    "api": 13
+  },
+  "blockers": [],
+  "scenarios": [
+    {
+      "id": "SCN-001",
+      "key": "3f8b1e26ed42e6e2",
+      "title": "Health check responde 201",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "201 Created",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-001",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "passed",
+          "executionId": "EXE-001"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-002",
+      "key": "bbf1d4189be3f0f9",
+      "title": "Listagem retorna identificadores de reservas",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-002",
+        "REQ-013"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "200, lista com bookingid, em até 3 s",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-002",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "passed",
+          "executionId": "EXE-002"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-003",
+      "key": "500ae98a40de5d1a",
+      "title": "Criar reserva válida devolve bookingid e os dados enviados",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": "reserva fictícia com nome único",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "200 com bookingid e booking igual ao enviado",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-003",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "passed",
+          "executionId": "EXE-003"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-004",
+      "key": "79737e83cd53129f",
+      "title": "Reserva criada é lida com os mesmos dados",
+      "type": "e2e",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-005",
+        "REQ-012",
+        "REQ-013"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "GET /booking/{id} 200 com os mesmos campos",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-004",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "passed",
+          "executionId": "EXE-004"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-005",
+      "key": "835c608083e40f90",
+      "title": "Filtro por nome encontra a reserva criada",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "riskIds": [
+        "RSK-003"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Lista contém o bookingid criado",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-005",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "passed",
+          "executionId": "EXE-005"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-006",
+      "key": "d868571f64202a31",
+      "title": "Filtro por check-in inclui reserva na própria data",
+      "type": "boundary",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "riskIds": [
+        "RSK-003"
+      ],
+      "profile": null,
+      "data": "checkin igual à data do filtro",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Lista contém o bookingid criado (igual ou posterior)",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-006",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "failed",
+          "executionId": "EXE-006"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-007",
+      "key": "e19fa378dd8da0da",
+      "title": "Reserva inexistente responde 404",
+      "type": "negative",
+      "layer": "api",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-010"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "404",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-007",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "passed",
+          "executionId": "EXE-007"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-008",
+      "key": "92f99e42edf06298",
+      "title": "Reserva sem campos obrigatórios é recusada com 4xx",
+      "type": "negative",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-011",
+        "REQ-014"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": "payload só com firstname",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "4xx, sem detalhes internos",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-008",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "failed",
+          "executionId": "EXE-008"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-009",
+      "key": "feda62e04628613b",
+      "title": "Reserva com tipos inválidos é recusada com 4xx",
+      "type": "negative",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-011",
+        "REQ-014"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": "totalprice texto, depositpaid texto, datas inválidas",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "4xx, sem detalhes internos",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-009",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "failed",
+          "executionId": "EXE-009"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-010",
+      "key": "c0388606d2952011",
+      "title": "Reserva com valor total negativo",
+      "type": "boundary",
+      "layer": "api",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-015"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": "totalprice -100",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Recusada (regra não documentada)",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-010",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "failed",
+          "executionId": "EXE-010"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-011",
+      "key": "4eda6c6909450fba",
+      "title": "PUT sem autenticação é recusado",
+      "type": "security",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "403, reserva inalterada",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-011",
+      "evidenceCount": 2,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "passed",
+          "executionId": "EXE-011"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-012",
+      "key": "c4f791b5bc9585d4",
+      "title": "PATCH sem autenticação é recusado",
+      "type": "security",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "403, reserva inalterada",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-012",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "passed",
+          "executionId": "EXE-012"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-013",
+      "key": "3b4c74b11db9277c",
+      "title": "DELETE sem autenticação é recusado",
+      "type": "security",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-009"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "403, reserva continua existindo",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-013",
+      "evidenceCount": 2,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "passed",
+          "executionId": "EXE-013"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "text": "GET /ping responde 201 (verificação de saúde)",
+      "scenarioIds": [
+        "SCN-001"
+      ],
+      "executedScenarioIds": [
+        "SCN-001"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-002",
+      "text": "GET /booking lista os identificadores das reservas (bookingid)",
+      "scenarioIds": [
+        "SCN-002"
+      ],
+      "executedScenarioIds": [
+        "SCN-002"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-003",
+      "text": "GET /booking?firstname=&lastname= retorna as reservas com aquele nome",
+      "scenarioIds": [
+        "SCN-005"
+      ],
+      "executedScenarioIds": [
+        "SCN-005"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-004",
+      "text": "GET /booking?checkin=AAAA-MM-DD retorna as reservas com check-in igual ou posterior à data",
+      "scenarioIds": [
+        "SCN-006"
+      ],
+      "executedScenarioIds": [
+        "SCN-006"
+      ],
+      "findingIds": [
+        "FND-003"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-005",
+      "text": "GET /booking/{id} retorna a reserva com firstname, lastname, totalprice, depositpaid, bookingdates e additionalneeds",
+      "scenarioIds": [
+        "SCN-004"
+      ],
+      "executedScenarioIds": [
+        "SCN-004"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-006",
+      "text": "POST /booking com uma reserva válida responde 200 com bookingid e a reserva enviada",
+      "scenarioIds": [
+        "SCN-003"
+      ],
+      "executedScenarioIds": [
+        "SCN-003"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-007",
+      "text": "PUT /booking/{id} exige autenticação",
+      "scenarioIds": [
+        "SCN-011"
+      ],
+      "executedScenarioIds": [
+        "SCN-011"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-008",
+      "text": "PATCH /booking/{id} exige autenticação",
+      "scenarioIds": [
+        "SCN-012"
+      ],
+      "executedScenarioIds": [
+        "SCN-012"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-009",
+      "text": "DELETE /booking/{id} exige autenticação",
+      "scenarioIds": [
+        "SCN-013"
+      ],
+      "executedScenarioIds": [
+        "SCN-013"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-010",
+      "text": "Uma reserva inexistente responde 404",
+      "scenarioIds": [
+        "SCN-007"
+      ],
+      "executedScenarioIds": [
+        "SCN-007"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-011",
+      "text": "Dados inválidos são recusados com erro do cliente (4xx), nunca 5xx",
+      "scenarioIds": [
+        "SCN-008",
+        "SCN-009"
+      ],
+      "executedScenarioIds": [
+        "SCN-008",
+        "SCN-009"
+      ],
+      "findingIds": [
+        "FND-001",
+        "FND-002"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-012",
+      "text": "Uma reserva criada pode ser lida em seguida com os mesmos dados",
+      "scenarioIds": [
+        "SCN-004"
+      ],
+      "executedScenarioIds": [
+        "SCN-004"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-013",
+      "text": "Consultas respondem em até 3 segundos",
+      "scenarioIds": [
+        "SCN-002",
+        "SCN-004"
+      ],
+      "executedScenarioIds": [
+        "SCN-002",
+        "SCN-004"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-014",
+      "text": "Respostas de erro não expõem detalhes internos (stack trace, caminhos, tecnologia)",
+      "scenarioIds": [
+        "SCN-008",
+        "SCN-009"
+      ],
+      "executedScenarioIds": [
+        "SCN-008",
+        "SCN-009"
+      ],
+      "findingIds": [
+        "FND-001",
+        "FND-002"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-015",
+      "text": "O valor total da reserva não pode ser negativo",
+      "scenarioIds": [
+        "SCN-010"
+      ],
+      "executedScenarioIds": [
+        "SCN-010"
+      ],
+      "findingIds": [
+        "FND-004"
+      ],
+      "coverage": "failing"
+    }
+  ],
+  "autoRecommendations": [
+    {
+      "code": "severe-defects",
+      "n": 1
+    },
+    {
+      "code": "questions",
+      "n": 1,
+      "ids": "FND-004"
+    }
+  ],
+  "language": "pt-BR",
+  "autoRecommendationsText": [
+    "1 defeito(s) crítico(s)/alto(s) aberto(s): a liberação não é recomendada até a correção ou aceite formal.",
+    "1 dúvida(s) aberta(s) aguardam resposta de produto/desenvolvimento: FND-004."
+  ],
+  "runSha256": "b0698fe4f4c8a4f2c3ad44c6668d28f90dacb542a503a28521a3f5599123fddf"
+}

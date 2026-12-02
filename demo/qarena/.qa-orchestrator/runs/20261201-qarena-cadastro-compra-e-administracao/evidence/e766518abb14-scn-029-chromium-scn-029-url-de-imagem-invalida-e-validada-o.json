@@ -1,0 +1,15 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Área Administrativa › com administrador › [SCN-029] URL de imagem inválida é validada ou o card usa imagem alternativa",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "expected",
+  "result": {
+    "status": "passed",
+    "durationMs": 5092,
+    "startTime": "2026-12-01T20:16:54.732Z",
+    "retry": 0
+  },
+  "errors": []
+}

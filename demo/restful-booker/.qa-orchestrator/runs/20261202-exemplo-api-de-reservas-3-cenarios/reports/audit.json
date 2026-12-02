@@ -1,0 +1,67 @@
+{
+  "runId": "20261202-exemplo-api-de-reservas-3-cenarios",
+  "auditedAt": "2026-12-02T19:26:34.045Z",
+  "status": "pass",
+  "checks": [
+    {
+      "id": "evidence-integrity",
+      "status": "pass",
+      "title": "Evidence files exist and match their recorded SHA-256",
+      "details": []
+    },
+    {
+      "id": "evidence-policy",
+      "status": "pass",
+      "title": "Every passed/failed result has evidence",
+      "details": []
+    },
+    {
+      "id": "traceability-integrity",
+      "status": "pass",
+      "title": "All traceability links point to existing items",
+      "details": []
+    },
+    {
+      "id": "defects-backed",
+      "status": "pass",
+      "title": "Every defect is backed by a failed execution with evidence",
+      "details": []
+    },
+    {
+      "id": "failures-triaged",
+      "status": "pass",
+      "title": "Every failing scenario has a classified finding",
+      "details": []
+    },
+    {
+      "id": "known-bug-drift",
+      "status": "pass",
+      "title": "Scenarios marked as known bugs still reproduce",
+      "details": []
+    },
+    {
+      "id": "report-consistency",
+      "status": "pass",
+      "title": "Report indicators match a fresh recomputation from run data",
+      "details": []
+    },
+    {
+      "id": "no-secrets",
+      "status": "pass",
+      "title": "No secret-like values in run data or text evidence",
+      "details": []
+    },
+    {
+      "id": "coverage",
+      "status": "pass",
+      "title": "Every requirement was exercised by at least one executed scenario",
+      "details": []
+    },
+    {
+      "id": "absence-claims",
+      "status": "pass",
+      "title": "Negative/security requirements are not \"verified\" by a single path or configuration without a residual-risk note",
+      "details": []
+    }
+  ]
+}

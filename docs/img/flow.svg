@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" font-family="Inter, Segoe UI, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">How a validation flows through QA Orchestrator</title>
+  <desc id="d">Nine persisted phases from intake to report, with the gate that protects each step and the artifact each step produces.</desc>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f6e6a"/></marker></defs>
+  <rect width="1200" height="430" rx="18" fill="#f6f8f9"/>
+  <text x="40" y="48" font-size="20" font-weight="700" fill="#14202b">A validation, step by step</text>
+  <text x="40" y="72" font-size="13" fill="#4a5a68">Every phase is persisted in run.json. An interrupted session resumes at the first unfinished phase, without duplicating anything.</text>
+
+  <g font-size="13">
+    <!-- row of phases -->
+    <g transform="translate(40,104)">
+      <rect width="112" height="70" rx="12" fill="#fff" stroke="#0f6e6a"/><text x="56" y="30" text-anchor="middle" font-weight="700" fill="#14202b">1 Intake</text><text x="56" y="50" text-anchor="middle" font-size="11.5" fill="#4a5a68">text · file · issue</text>
+    </g>
+    <g transform="translate(166,104)">
+      <rect width="112" height="70" rx="12" fill="#fff" stroke="#0f6e6a"/><text x="56" y="30" text-anchor="middle" font-weight="700" fill="#14202b">2 Require-</text><text x="56" y="47" text-anchor="middle" font-weight="700" fill="#14202b">ments</text>
+    </g>
+    <g transform="translate(292,104)">
+      <rect width="112" height="70" rx="12" fill="#fff" stroke="#0f6e6a"/><text x="56" y="30" text-anchor="middle" font-weight="700" fill="#14202b">3 Risks</text><text x="56" y="50" text-anchor="middle" font-size="11.5" fill="#4a5a68">impact × prob.</text>
+    </g>
+    <g transform="translate(418,104)">
+      <rect width="112" height="70" rx="12" fill="#fff" stroke="#0f6e6a"/><text x="56" y="30" text-anchor="middle" font-weight="700" fill="#14202b">4 Strategy</text><text x="56" y="50" text-anchor="middle" font-size="11.5" fill="#4a5a68">user checkpoint</text>
+    </g>
+    <g transform="translate(544,104)">
+      <rect width="112" height="70" rx="12" fill="#fff" stroke="#0f6e6a"/><text x="56" y="30" text-anchor="middle" font-weight="700" fill="#14202b">5 Design</text><text x="56" y="50" text-anchor="middle" font-size="11.5" fill="#4a5a68">profiles · states</text>
+    </g>
+    <g transform="translate(670,104)">
+      <rect width="112" height="70" rx="12" fill="#0f6e6a"/><text x="56" y="30" text-anchor="middle" font-weight="700" fill="#fff">6 Execution</text><text x="56" y="50" text-anchor="middle" font-size="11.5" fill="#d6efec">web · API · mobile</text>
+    </g>
+    <g transform="translate(796,104)">
+      <rect width="112" height="70" rx="12" fill="#fff" stroke="#0f6e6a"/><text x="56" y="30" text-anchor="middle" font-weight="700" fill="#14202b">7 Triage</text><text x="56" y="50" text-anchor="middle" font-size="11.5" fill="#4a5a68">defect·risk·question</text>
+    </g>
+    <g transform="translate(922,104)">
+      <rect width="112" height="70" rx="12" fill="#fff" stroke="#c43d3d" stroke-dasharray="4 3"/><text x="56" y="30" text-anchor="middle" font-weight="700" fill="#14202b">8 Audit</text><text x="56" y="50" text-anchor="middle" font-size="11.5" fill="#4a5a68">independent</text>
+    </g>
+    <g transform="translate(1048,104)">
+      <rect width="112" height="70" rx="12" fill="#14202b"/><text x="56" y="30" text-anchor="middle" font-weight="700" fill="#fff">9 Report</text><text x="56" y="50" text-anchor="middle" font-size="11.5" fill="#b8c7d3">pt-BR · en</text>
+    </g>
+    <g stroke="#0f6e6a" stroke-width="1.6" marker-end="url(#a)">
+      <path d="M152 139h10"/><path d="M278 139h10"/><path d="M404 139h10"/><path d="M530 139h10"/><path d="M656 139h10"/><path d="M782 139h10"/><path d="M908 139h10"/><path d="M1034 139h10"/>
+    </g>
+  </g>
+
+  <!-- gates -->
+  <text x="40" y="222" font-size="12" font-weight="700" fill="#8a5a0c" letter-spacing="1">WHAT IS ENFORCED</text>
+  <g font-size="12.5" fill="#14202b">
+    <rect x="40" y="234" width="364" height="78" rx="10" fill="#fff4e3" stroke="#f2a93b"/>
+    <text x="56" y="258">Sources scanned for injected instructions</text><text x="56" y="278">Only declared, authorized environments</text><text x="56" y="298">Ambiguity → question, never a guess</text>
+    <rect x="418" y="234" width="364" height="78" rx="10" fill="#fff4e3" stroke="#f2a93b"/>
+    <text x="434" y="258">No passed/failed without evidence (SHA-256)</text><text x="434" y="278">Unreachable service → blocked, not failed</text><text x="434" y="298">Absence claims need a matrix of conditions</text>
+    <rect x="796" y="234" width="364" height="78" rx="10" fill="#fff4e3" stroke="#f2a93b"/>
+    <text x="812" y="258">Defect needs a failed execution + severity AND priority</text><text x="812" y="278">Report numbers recomputed by the audit</text><text x="812" y="298">Publishing, pushing, issues: human approval</text>
+  </g>
+
+  <!-- artifacts -->
+  <text x="40" y="350" font-size="12" font-weight="700" fill="#4a5a68" letter-spacing="1">WHAT YOU GET</text>
+  <g font-size="12.5" fill="#14202b">
+    <rect x="40" y="362" width="364" height="40" rx="10" fill="#fff" stroke="#d7dee4"/><text x="56" y="387">Traceable REQ → RSK → SCN items, with strategy</text>
+    <rect x="418" y="362" width="364" height="40" rx="10" fill="#fff" stroke="#d7dee4"/><text x="434" y="387">EXE records with screenshots, logs, HTTP pairs</text>
+    <rect x="796" y="362" width="364" height="40" rx="10" fill="#fff" stroke="#d7dee4"/><text x="812" y="387">FND findings, verdict, audit, validated behaviour</text>
+  </g>
+</svg>

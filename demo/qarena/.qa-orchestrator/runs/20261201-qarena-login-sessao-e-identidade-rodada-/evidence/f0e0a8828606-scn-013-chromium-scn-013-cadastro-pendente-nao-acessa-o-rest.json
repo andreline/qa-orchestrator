@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "login.spec.ts › Login · perfis de acesso › [SCN-013] Cadastro pendente não acessa o restante do sistema antes de regularizar",
+  "file": "login.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 6801,
+    "startTime": "2026-12-01T20:13:42.350Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('dashboard-saudacao')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByTestId('dashboard-saudacao')\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  59 |     if (await continuar.count()) await continuar.click();\n  60 |     await page.waitForLoadState('networkidle');\n> 61 |     await expect(page.getByTestId('dashboard-saudacao')).toHaveCount(0);\n     |                                                          ^\n  62 |   });\n  63 | });\n  64 |\n    at <project>\\tests\\login.spec.ts:61:58"
+  ]
+}

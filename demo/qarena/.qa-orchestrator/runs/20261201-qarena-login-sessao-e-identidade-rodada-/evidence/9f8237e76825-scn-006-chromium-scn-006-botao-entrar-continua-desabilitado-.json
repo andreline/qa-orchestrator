@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "login.spec.ts › Login · validações do formulário › [SCN-006] Botão Entrar continua desabilitado com apenas o e-mail preenchido",
+  "file": "login.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 5805,
+    "startTime": "2026-12-01T20:14:10.147Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toBeDisabled() failed\n\nLocator:  getByTestId('login-btn-entrar')\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeDisabled\" with timeout 5000ms\n  - waiting for getByTestId('login-btn-entrar')\n    14 × locator resolved to <button type=\"submit\" data-testid=\"login-btn-entrar\" class=\"inline-flex items-center justify-center gap-2 font-display transition-all duration-200 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 disabled:translate-y-0 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:shadow-none cursor-pointer botao-primario font-semibold h-11 px-5 text-base rounded-xl mt-2\">Entrar</button>\n       - unexpected value \"enabled\"\n\n\n  87 |     await page.goto('/login');\n  88 |     await page.getByTestId('login-input-email').fill(contas.sucesso);\n> 89 |     await expect(page.getByTestId('login-btn-entrar')).toBeDisabled();\n     |                                                        ^\n  90 |   });\n  91 |\n  92 |   test('[SCN-007] Formato de e-mail inválido é barrado antes do envio do formulário', async ({ page }) => {\n    at <project>\\tests\\login.spec.ts:89:56"
+  ]
+}

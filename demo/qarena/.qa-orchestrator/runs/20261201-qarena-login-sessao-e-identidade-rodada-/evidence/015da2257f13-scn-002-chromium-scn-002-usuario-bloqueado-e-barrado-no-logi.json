@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "login.spec.ts › Login · perfis de acesso › [SCN-002] Usuário bloqueado é barrado no login",
+  "file": "login.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 6884,
+    "startTime": "2026-12-01T20:13:18.057Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/login$/\nReceived string:  \"https://qarenaqa.vercel.app/app\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toHaveURL\" with timeout 5000ms\n    14 × locator resolved to <html lang=\"pt-BR\">…</html>\n       - unexpected value \"https://qarenaqa.vercel.app/app\"\n\n\n  27 |     await entrar(page, contas.bloqueado);\n  28 |     await page.waitForLoadState('networkidle');\n> 29 |     await expect(page).toHaveURL(/\\/login$/);\n     |                        ^\n  30 |     await expect(page.getByTestId('dashboard-saudacao')).toHaveCount(0);\n  31 |   });\n  32 |\n    at <project>\\tests\\login.spec.ts:29:24"
+  ]
+}

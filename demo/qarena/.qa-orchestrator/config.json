@@ -1,0 +1,22 @@
+{
+  "project": {
+    "name": "qarena-login-demo",
+    "language": "pt-BR",
+    "owner": "Andreline Lira"
+  },
+  "environments": {
+    "qarena": {
+      "baseUrl": "https://qarenaqa.vercel.app",
+      "kind": "test",
+      "allowed": true,
+      "description": "QARENA: public QA training app with intentional bugs, owned by the plugin author. 100% client-side (data lives in the browser's localStorage)."
+    }
+  },
+  "security": {
+    "blockedHosts": [],
+    "allowDataCreationIn": [
+      "local",
+      "qarena"
+    ]
+  }
+}

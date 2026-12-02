@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Meus Pedidos › [SCN-020] Lista mostra apenas os pedidos do usuário logado",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 7634,
+    "startTime": "2026-12-01T20:16:09.462Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('pedidos-item-PED-1019')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByTestId('pedidos-item-PED-1019')\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  256 |     await page.goto('/app/pedidos');\n  257 |     await page.waitForTimeout(600);\n> 258 |     await expect(page.getByTestId(`pedidos-item-${numero}`)).toHaveCount(0);\n      |                                                              ^\n  259 |   });\n  260 |\n  261 |   test('[SCN-021] Pedidos aparecem do mais recente para o mais antigo', async ({ page }) => {\n    at <project>\\tests\\compras-admin.spec.ts:258:62"
+  ]
+}

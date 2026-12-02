@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Meus Pedidos › [SCN-021] Pedidos aparecem do mais recente para o mais antigo",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 1285,
+    "startTime": "2026-12-01T20:16:17.601Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 14\n+ Received  + 14\n\n  Array [\n-   1787749200000,\n-   1787599800000,\n-   1787385300000,\n-   1787236800000,\n-   1787049000000,\n+   1771424400000,\n+   1772703600000,\n+   1778601900000,\n+   1782818100000,\n    1786351800000,\n+   1787599800000,\n+   1774185000000,\n+   1776160800000,\n+   1780415100000,\n    1785932700000,\n-   1785615000000,\n+   1777395600000,\n    1784451600000,\n-   1782818100000,\n-   1780415100000,\n+   1787236800000,\n    1780165200000,\n-   1778601900000,\n-   1777395600000,\n-   1776160800000,\n-   1774185000000,\n-   1772703600000,\n-   1771424400000,\n+   1787385300000,\n+   1785615000000,\n+   1787049000000,\n+   1787749200000,\n  ]\n\n  268 |     });\n  269 |     expect(datas.length).toBeGreaterThan(1);\n> 270 |     expect(datas).toEqual([...datas].sort((a, b) => b - a));\n      |                   ^\n  271 |   });\n  272 |\n  273 |   test('[SCN-022] Valor do pedido é o total pago, já com o desconto do cupom', async ({ page }) => {\n    at <project>\\tests\\compras-admin.spec.ts:270:19"
+  ]
+}

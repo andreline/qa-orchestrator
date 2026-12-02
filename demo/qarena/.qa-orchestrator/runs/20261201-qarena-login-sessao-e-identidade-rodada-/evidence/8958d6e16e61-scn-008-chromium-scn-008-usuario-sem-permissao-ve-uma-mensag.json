@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "login.spec.ts › Login · perfis de acesso › [SCN-008] Usuário sem permissão vê uma mensagem clara, nunca uma tela vazia",
+  "file": "login.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 6959,
+    "startTime": "2026-12-01T20:13:25.827Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByTestId('dashboard-conteudo')\nExpected pattern: /permiss/i\nReceived string:  \"\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toContainText\" with timeout 5000ms\n  - waiting for getByTestId('dashboard-conteudo')\n    14 × locator resolved to <div class=\"container-arena py-16\" data-testid=\"dashboard-conteudo\"></div>\n       - unexpected value \"\"\n\n\n  36 |     const conteudo = page.getByTestId('dashboard-conteudo');\n  37 |     await expect(conteudo).toBeVisible();\n> 38 |     await expect(conteudo).toContainText(/permiss/i);\n     |                            ^\n  39 |   });\n  40 |\n  41 |   test('[SCN-009] Conta suspensa é barrada com mensagem explicando o motivo', async ({ page }) => {\n    at <project>\\tests\\login.spec.ts:38:28"
+  ]
+}

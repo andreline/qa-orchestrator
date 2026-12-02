@@ -1,0 +1,3745 @@
+{
+  "schemaVersion": 1,
+  "id": "20261201-qarena-cadastro-compra-e-administracao",
+  "title": "QARENA · Cadastro, compra e administração",
+  "createdAt": "2026-12-01T20:14:33.425Z",
+  "updatedAt": "2026-12-02T19:20:08.025Z",
+  "environment": "qarena",
+  "profiles": [
+    "novo usuário",
+    "sucesso",
+    "primeiro acesso",
+    "sem permissão",
+    "administrador"
+  ],
+  "source": {
+    "type": "file",
+    "ref": "requirements/compras-admin.md",
+    "fingerprint": "61d56d0dd16dc758e4ef81b29a25039a8e21d59f63187cff231f81b846d6c759",
+    "content": "# QARENA · Cadastro, Carrinho, Cupom e Checkout, Meus Pedidos e Área Administrativa: requisitos\n\nFonte: página pública de requisitos do QARENA (https://qarenaqa.vercel.app/requisitos), seções \"Cadastro\",\n\"Carrinho\", \"Cupom e Checkout\", \"Meus Pedidos\" e \"Área Administrativa\", consultada em 2026-12-01.\nO QARENA é um ambiente educacional de testes, com bugs plantados de propósito. Todos os dados são fictícios.\n\n## Cadastro\n1. O cadastro só deve ser concluído quando o aceite dos termos estiver marcado\n2. O CPF informado deve ser validado pelo dígito verificador\n3. A senha e a confirmação de senha devem ser idênticas\n4. O telefone deve aceitar corretamente números de celular com nono dígito\n5. O sistema deve avisar quando o e-mail informado já estiver cadastrado\n6. Mensagens de sucesso só devem aparecer quando o cadastro for realmente concluído\n7. A navegação por Tab entre os campos deve seguir a ordem visual do formulário\n\n## Carrinho\n8. A quantidade mínima de um item no carrinho deve ser 1, para remover use o botão de remover\n9. O valor total do carrinho deve ser a soma de cada item multiplicado pela quantidade escolhida\n10. O contador de itens do carrinho deve refletir corretamente o que está no carrinho, inclusive depois de remover um item\n11. O carrinho deve ser exclusivo de cada conta logada\n12. O campo de quantidade deve aceitar apenas números\n\n## Cupom e Checkout\n13. O cupom QA10 deve conceder exatamente 10% de desconto sobre o subtotal\n14. Cupons fora do prazo de validade não devem ser aceitos\n15. O código do cupom deve ser reconhecido independente de estar em maiúsculas ou minúsculas\n16. Um cupom inválido deve exibir uma mensagem clara informando que o código não foi encontrado\n17. Remover o cupom aplicado deve retornar o total ao valor original, sem desconto\n18. A compra não deve ser concluída se o saldo de créditos QA for insuficiente\n19. O botão de finalizar compra deve impedir o envio duplicado do mesmo pedido\n\n## Meus Pedidos\n20. A lista de pedidos deve mostrar apenas os pedidos do usuário logado\n21. Os pedidos devem aparecer do mais recente para o mais antigo\n22. O valor exibido em cada pedido deve ser o total pago, já considerando o desconto do cupom\n23. O filtro por status deve mostrar apenas pedidos com aquele status\n\n## Área Administrativa\n24. Somente usuários com perfil de administrador devem conseguir acessar a área administrativa, inclusive por acesso direto pela URL\n25. Uma edição feita pelo administrador deve refletir para todos os usuários do sistema\n26. O campo de preço não deve aceitar valores negativos\n27. O campo de estoque deve aceitar apenas números\n28. Uma URL de imagem inválida deve ser validada, ou o card deve ter uma imagem alternativa quando a imagem falha\n29. Marcar um produto como fora de estoque deve remover o item do carrinho de quem já tinha adicionado\n30. Excluir um produto pela listagem deve pedir confirmação antes de excluir de verdade\n31. O painel resumo do topo deve atualizar imediatamente depois de qualquer edição\n"
+  },
+  "phases": {
+    "intake": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:14:33.425Z",
+      "notes": "Source registered: file:requirements/compras-admin.md"
+    },
+    "requirements": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:14:33.669Z",
+      "notes": "31 requisitos públicos de 5 laboratórios"
+    },
+    "risks": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:14:33.823Z",
+      "notes": "6 riscos: validação de cadastro, dinheiro, dados entre contas, permissão admin, propagação admin → cliente, ações destrutivas"
+    },
+    "strategy": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:14:33.897Z",
+      "notes": "Chromium; oráculo de cadastro = conta realmente criada; cenários entre contas e entre funcionalidades"
+    },
+    "design": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:14:34.055Z",
+      "notes": "32 cenários"
+    },
+    "execution": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:17:21.731Z",
+      "notes": "Chromium"
+    },
+    "triage": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:19:45.562Z",
+      "notes": "27 defeitos: 3 críticos, 8 altos, 8 médios, 8 baixos; 3 vulnerabilidades comprovadas (segurança)."
+    },
+    "audit": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:20:09.356Z",
+      "notes": "Auditoria mecânica + revisão de evidências por amostragem (falhas críticas e altas)"
+    },
+    "report": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:20:09.435Z",
+      "notes": null
+    }
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "key": "1cc145e8c2c3ffeb",
+      "text": "O cadastro só deve ser concluído quando o aceite dos termos estiver marcado",
+      "source": "requisitos/Cadastro #1",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-002",
+      "key": "8648b23b9f194cf9",
+      "text": "O CPF informado deve ser validado pelo dígito verificador",
+      "source": "requisitos/Cadastro #2",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-003",
+      "key": "ab914ecb70e033fa",
+      "text": "A senha e a confirmação de senha devem ser idênticas",
+      "source": "requisitos/Cadastro #3",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-004",
+      "key": "d25841cc12095c9b",
+      "text": "O telefone deve aceitar corretamente números de celular com nono dígito",
+      "source": "requisitos/Cadastro #4",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-005",
+      "key": "10b2d4de19509b31",
+      "text": "O sistema deve avisar quando o e-mail informado já estiver cadastrado",
+      "source": "requisitos/Cadastro #5",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-006",
+      "key": "aa259e765991a9f3",
+      "text": "Mensagens de sucesso só devem aparecer quando o cadastro for realmente concluído",
+      "source": "requisitos/Cadastro #6",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-007",
+      "key": "dd30ade9866329b1",
+      "text": "A navegação por Tab entre os campos deve seguir a ordem visual do formulário",
+      "source": "requisitos/Cadastro #7",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-008",
+      "key": "ea8c5703843821ab",
+      "text": "A quantidade mínima de um item no carrinho deve ser 1, para remover use o botão de remover",
+      "source": "requisitos/Carrinho #8",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-009",
+      "key": "878819fc7ba93d33",
+      "text": "O valor total do carrinho deve ser a soma de cada item multiplicado pela quantidade escolhida",
+      "source": "requisitos/Carrinho #9",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-010",
+      "key": "2e2db5ae97a19aa0",
+      "text": "O contador de itens do carrinho deve refletir corretamente o que está no carrinho, inclusive depois de remover um item",
+      "source": "requisitos/Carrinho #10",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-011",
+      "key": "d9e06e68c8072106",
+      "text": "O carrinho deve ser exclusivo de cada conta logada",
+      "source": "requisitos/Carrinho #11",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-012",
+      "key": "673eb00d13b9f0c0",
+      "text": "O campo de quantidade deve aceitar apenas números",
+      "source": "requisitos/Carrinho #12",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-013",
+      "key": "402e11fee85fd27f",
+      "text": "O cupom QA10 deve conceder exatamente 10% de desconto sobre o subtotal",
+      "source": "requisitos/Cupom e Checkout #13",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-014",
+      "key": "4c70e76148f4ee96",
+      "text": "Cupons fora do prazo de validade não devem ser aceitos",
+      "source": "requisitos/Cupom e Checkout #14",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-015",
+      "key": "27fd1309103faf94",
+      "text": "O código do cupom deve ser reconhecido independente de estar em maiúsculas ou minúsculas",
+      "source": "requisitos/Cupom e Checkout #15",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-016",
+      "key": "e60863ac414c9217",
+      "text": "Um cupom inválido deve exibir uma mensagem clara informando que o código não foi encontrado",
+      "source": "requisitos/Cupom e Checkout #16",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-017",
+      "key": "2a130ea891845983",
+      "text": "Remover o cupom aplicado deve retornar o total ao valor original, sem desconto",
+      "source": "requisitos/Cupom e Checkout #17",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-018",
+      "key": "b073e6e3a0c5ba56",
+      "text": "A compra não deve ser concluída se o saldo de créditos QA for insuficiente",
+      "source": "requisitos/Cupom e Checkout #18",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-019",
+      "key": "ba8a7973227365b4",
+      "text": "O botão de finalizar compra deve impedir o envio duplicado do mesmo pedido",
+      "source": "requisitos/Cupom e Checkout #19",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-020",
+      "key": "e8b0f272753edc14",
+      "text": "A lista de pedidos deve mostrar apenas os pedidos do usuário logado",
+      "source": "requisitos/Meus Pedidos #20",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-021",
+      "key": "3693c1aa1b52298a",
+      "text": "Os pedidos devem aparecer do mais recente para o mais antigo",
+      "source": "requisitos/Meus Pedidos #21",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-022",
+      "key": "e06963386fe54236",
+      "text": "O valor exibido em cada pedido deve ser o total pago, já considerando o desconto do cupom",
+      "source": "requisitos/Meus Pedidos #22",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-023",
+      "key": "4b7845ca5f4fe485",
+      "text": "O filtro por status deve mostrar apenas pedidos com aquele status",
+      "source": "requisitos/Meus Pedidos #23",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-024",
+      "key": "24e1419aefac9da5",
+      "text": "Somente usuários com perfil de administrador devem conseguir acessar a área administrativa, inclusive por acesso direto pela URL",
+      "source": "requisitos/Área Administrativa #24",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-025",
+      "key": "71a06bfd796b20b9",
+      "text": "Uma edição feita pelo administrador deve refletir para todos os usuários do sistema",
+      "source": "requisitos/Área Administrativa #25",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-026",
+      "key": "b17f596d5b739965",
+      "text": "O campo de preço não deve aceitar valores negativos",
+      "source": "requisitos/Área Administrativa #26",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-027",
+      "key": "95e946ed152537d2",
+      "text": "O campo de estoque deve aceitar apenas números",
+      "source": "requisitos/Área Administrativa #27",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-028",
+      "key": "700d280bc309a2ab",
+      "text": "Uma URL de imagem inválida deve ser validada, ou o card deve ter uma imagem alternativa quando a imagem falha",
+      "source": "requisitos/Área Administrativa #28",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-029",
+      "key": "fceb2063a17e0c98",
+      "text": "Marcar um produto como fora de estoque deve remover o item do carrinho de quem já tinha adicionado",
+      "source": "requisitos/Área Administrativa #29",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-030",
+      "key": "b67ab86fbd0cc945",
+      "text": "Excluir um produto pela listagem deve pedir confirmação antes de excluir de verdade",
+      "source": "requisitos/Área Administrativa #30",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-031",
+      "key": "94e37ad2056c2cbb",
+      "text": "O painel resumo do topo deve atualizar imediatamente depois de qualquer edição",
+      "source": "requisitos/Área Administrativa #31",
+      "ambiguities": []
+    }
+  ],
+  "risks": [
+    {
+      "id": "RSK-001",
+      "key": "0bab2e040628e6af",
+      "description": "Regras de validação do cadastro não impedem contas com dados inválidos (termos, CPF, senha), gerando contas irregulares e obrigações legais sem aceite",
+      "impact": "high",
+      "probability": "medium",
+      "level": "high",
+      "requirementIds": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-006"
+      ],
+      "mitigation": "Oráculo = conta realmente criada (login), não a mensagem exibida"
+    },
+    {
+      "id": "RSK-002",
+      "key": "461c5be5e8eba7ff",
+      "description": "Cálculo de valores (subtotal, cupom, total, créditos) diverge do cobrado, causando prejuízo ou cobrança indevida",
+      "impact": "high",
+      "probability": "high",
+      "level": "high",
+      "requirementIds": [
+        "REQ-009",
+        "REQ-013",
+        "REQ-017",
+        "REQ-018",
+        "REQ-022"
+      ],
+      "mitigation": "Recalcular no teste a partir dos valores exibidos; checar centavos"
+    },
+    {
+      "id": "RSK-003",
+      "key": "1680d702aa393000",
+      "description": "Dados de uma conta aparecem para outra (carrinho, pedidos), expondo informações entre usuários",
+      "impact": "high",
+      "probability": "medium",
+      "level": "high",
+      "requirementIds": [
+        "REQ-011",
+        "REQ-020"
+      ],
+      "mitigation": "Cenários com duas contas na mesma máquina"
+    },
+    {
+      "id": "RSK-004",
+      "key": "7f2c178b09269390",
+      "description": "Área administrativa acessível sem perfil de administrador, permitindo alterar catálogo e preços",
+      "impact": "high",
+      "probability": "medium",
+      "level": "high",
+      "requirementIds": [
+        "REQ-024"
+      ],
+      "mitigation": "Acesso direto pela URL com perfis cliente e sem permissão"
+    },
+    {
+      "id": "RSK-005",
+      "key": "b27be3e12a914e16",
+      "description": "Alterações do administrador não propagam para clientes (preço, estoque, carrinhos), causando vendas de itens indisponíveis ou com preço errado",
+      "impact": "medium",
+      "probability": "medium",
+      "level": "medium",
+      "requirementIds": [
+        "REQ-025",
+        "REQ-029",
+        "REQ-031"
+      ],
+      "mitigation": "Cenários admin → cliente na mesma sessão de navegador"
+    },
+    {
+      "id": "RSK-006",
+      "key": "9a0df500ebdc1f50",
+      "description": "Ações destrutivas ou duplicadas sem proteção (excluir sem confirmar, pedido duplicado)",
+      "impact": "medium",
+      "probability": "medium",
+      "level": "medium",
+      "requirementIds": [
+        "REQ-019",
+        "REQ-030"
+      ],
+      "mitigation": "Duplo clique e exclusão pela listagem"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "SCN-001",
+      "key": "89baa7770c4349ee",
+      "title": "Cadastro com dados válidos é concluído e a conta consegue entrar",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "novo usuário",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-002",
+      "key": "dc352de19edc56f1",
+      "title": "Cadastro sem aceite dos termos não é concluído",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-003",
+      "key": "29aa91c115bd2950",
+      "title": "CPF com dígito verificador inválido é recusado",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-004",
+      "key": "2e0cce2987bea544",
+      "title": "Senha e confirmação diferentes impedem o cadastro",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-005",
+      "key": "1214cccf9ee33885",
+      "title": "Telefone celular com nono dígito é aceito por completo",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-006",
+      "key": "6dc2f065d2299928",
+      "title": "Mensagem de sucesso não aparece quando o cadastro não é concluído",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-007",
+      "key": "527fcad334d9de59",
+      "title": "A tecla Tab percorre os campos na ordem visual do formulário",
+      "type": "accessibility",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-008",
+      "key": "137348f8eb6aebb6",
+      "title": "Diminuir a quantidade não deixa o item abaixo de 1",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-009",
+      "key": "a4ff690f0c1d05d3",
+      "title": "Total do carrinho é a soma de preço × quantidade de cada item",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-009"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-010",
+      "key": "7cd691e2ab0a8bc2",
+      "title": "Contador do carrinho acompanha a remoção de um item",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-010"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-011",
+      "key": "fa5f36e52119f199",
+      "title": "Carrinho é exclusivo de cada conta",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-011"
+      ],
+      "riskIds": [
+        "RSK-003"
+      ],
+      "profile": "duas contas",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-012",
+      "key": "0b5ecbcb084fb0c6",
+      "title": "Campo de quantidade aceita apenas números",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-012"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-013",
+      "key": "09af36ba0e0b07e3",
+      "title": "Cupom QA10 concede exatamente 10% sobre o subtotal",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-013"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-014",
+      "key": "e2e697928ef15f90",
+      "title": "Cupom fora da validade não é aceito",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-014"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-015",
+      "key": "5634e7fafe4c9488",
+      "title": "Código do cupom é reconhecido em letras minúsculas",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-015"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-016",
+      "key": "4b68eff747ee2ecf",
+      "title": "Cupom inexistente mostra mensagem clara de código não encontrado",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-016"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-017",
+      "key": "8795cd3794d0edb0",
+      "title": "Remover o cupom devolve o total ao valor sem desconto",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-017"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-018",
+      "key": "18d1440a7b61aa7a",
+      "title": "Compra não é concluída com saldo de créditos insuficiente",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-018"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-019",
+      "key": "930b4f18f78d5d30",
+      "title": "Duplo clique em finalizar cria apenas um pedido",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-019"
+      ],
+      "riskIds": [
+        "RSK-006"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-020",
+      "key": "12ffaa7654ae52e8",
+      "title": "Lista mostra apenas os pedidos do usuário logado",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-020"
+      ],
+      "riskIds": [
+        "RSK-003"
+      ],
+      "profile": "duas contas",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-021",
+      "key": "99e740f613ce3b72",
+      "title": "Pedidos aparecem do mais recente para o mais antigo",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-021"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-022",
+      "key": "9545ba56539cbbfb",
+      "title": "Valor do pedido é o total pago, já com o desconto do cupom",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-022"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-023",
+      "key": "1169ac5c54aa8fd1",
+      "title": "Filtro por status mostra apenas pedidos com aquele status",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-023"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-024",
+      "key": "f9e0aac369241b49",
+      "title": "Cliente não acessa a área administrativa pela URL",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-024"
+      ],
+      "riskIds": [
+        "RSK-004"
+      ],
+      "profile": "cliente",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-025",
+      "key": "d42684257a4aaefe",
+      "title": "Usuário sem permissão não acessa a área administrativa pela URL",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-024"
+      ],
+      "riskIds": [
+        "RSK-004"
+      ],
+      "profile": "sem permissão",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-026",
+      "key": "9369dd8d3c5f48fe",
+      "title": "Edição do administrador reflete para os clientes",
+      "type": "regression",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-025"
+      ],
+      "riskIds": [
+        "RSK-005"
+      ],
+      "profile": "admin → cliente",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-027",
+      "key": "cd1aafbef2333adb",
+      "title": "Preço negativo não é aceito",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-026"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-028",
+      "key": "2c9b910424a92888",
+      "title": "Estoque aceita apenas números",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-027"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-029",
+      "key": "c253d8dcabceb72f",
+      "title": "URL de imagem inválida é validada ou o card usa imagem alternativa",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-028"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-030",
+      "key": "43022f74944dbfab",
+      "title": "Marcar produto como fora de estoque remove o item do carrinho do cliente",
+      "type": "regression",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-029"
+      ],
+      "riskIds": [
+        "RSK-005"
+      ],
+      "profile": "admin → cliente",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-031",
+      "key": "b435b2e76e8a1a7e",
+      "title": "Excluir produto pede confirmação antes de excluir",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-030"
+      ],
+      "riskIds": [
+        "RSK-006"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-032",
+      "key": "9d04af909276878b",
+      "title": "Painel resumo atualiza imediatamente após uma edição",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-031"
+      ],
+      "riskIds": [
+        "RSK-005"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    }
+  ],
+  "executions": [
+    {
+      "id": "EXE-001",
+      "scenarioId": "SCN-001",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:14:36.518Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 1334,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Cadastro › [SCN-001] Cadastro com dados válidos é concluído e a conta consegue entrar:chromium:2026-12-01T20:14:36.518Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/7c6e1f92668c-scn-001-chromium-scn-001-cadastro-com-dados-validos-e-conclu.json",
+          "sha256": "7c6e1f92668c6dc34f5ec5ddfd4b2d9d6d96a848f51b478cc1dbe691be9abc85",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/605581da1494-test-finished-1.png",
+          "sha256": "605581da14944f1c2e191c91d0cc99cae312f80c0ec08a7b803d74f8df72fe1c",
+          "label": "screenshot (chromium)"
+        }
+      ],
+      "fingerprint": "09b664a77f819c190f00c4b86078c499787da38f001fa5b6792c8e1b1dce665e"
+    },
+    {
+      "id": "EXE-002",
+      "scenarioId": "SCN-002",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:14:37.953Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 3293,
+      "notes": null,
+      "actual": "Error: conta criada sem aceite dos termos\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Cadastro › [SCN-002] Cadastro sem aceite dos termos não é concluído:chromium:2026-12-01T20:14:37.953Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/f69b3fffb1a5-scn-002-chromium-scn-002-cadastro-sem-aceite-dos-termos-nao-.json",
+          "sha256": "f69b3fffb1a50b12427230b4c1f7034affd2199064986cb0ee3f5c2c93d33504",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/081e02dca139-apos-enviar-sem-termos-f9a6fef4eff897b612de8f669727fe640c045.png",
+          "sha256": "081e02dca139b2360fdd237c820eb5a52d797cf7891f7b3c683301af0e292cc4",
+          "label": "apos-enviar-sem-termos (chromium)"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/60f6b451c70e-test-failed-1.png",
+          "sha256": "60f6b451c70e1d47c0d88189a7eb73a265a4de95c3dce7bc5df7956352fefc08",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/68742ee17350-error-context.md",
+          "sha256": "68742ee1735046adc4cc1f5a20f3f846ca4e6d4a5adc6a482f69de067a3414fd",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "8a6ca4b9f0d127743e111862c895ead3453420e52ac567e2d464b0fabb28c1b5"
+    },
+    {
+      "id": "EXE-003",
+      "scenarioId": "SCN-003",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:14:41.713Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 3398,
+      "notes": null,
+      "actual": "Error: conta criada com CPF inválido\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Cadastro › [SCN-003] CPF com dígito verificador inválido é recusado:chromium:2026-12-01T20:14:41.713Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/32919919186b-scn-003-chromium-scn-003-cpf-com-digito-verificador-invalido.json",
+          "sha256": "32919919186b9a5617f6d360a83965c81e683a8b3844ea80c23c2b9fb1488e58",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/3af3872210f9-apos-enviar-cpf-invalido-cb7677f60d4094113fd18228aaaf0abcc8f.png",
+          "sha256": "3af3872210f94ee60f64609839e76bc50840070f9318b833c55735e7efe77bd4",
+          "label": "apos-enviar-cpf-invalido (chromium)"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/60f6b451c70e-test-failed-1.png",
+          "sha256": "60f6b451c70e1d47c0d88189a7eb73a265a4de95c3dce7bc5df7956352fefc08",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/c32b12cec557-error-context.md",
+          "sha256": "c32b12cec557ae3ee85cedd91f5814fd5304d1759b1a69b0119be176d3e668bc",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "9ae031083716550516b0f80a18531cccdcbb129c6a7978883971276a244e9740"
+    },
+    {
+      "id": "EXE-004",
+      "scenarioId": "SCN-004",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:14:45.646Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 4744,
+      "notes": null,
+      "actual": "Error: conta criada com senha e confirmação diferentes\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Cadastro › [SCN-004] Senha e confirmação diferentes impedem o cadastro:chromium:2026-12-01T20:14:45.646Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/b725fa04542b-scn-004-chromium-scn-004-senha-e-confirmacao-diferentes-impe.json",
+          "sha256": "b725fa04542b002205adb841b2354996be95baadda4cb6049265881dd77042fb",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/de01a1eeb05a-apos-enviar-senhas-diferentes-480f8feb76154d562acdd6c9cd69ec.png",
+          "sha256": "de01a1eeb05a6595b657f3f054c2cf973116ba45bb38c7e19260d811a2dea8b7",
+          "label": "apos-enviar-senhas-diferentes (chromium)"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/2c33ef3ddafc-test-failed-1.png",
+          "sha256": "2c33ef3ddafc03a2860b7ca3645d3c01a60a41380616a2bf9c7285fa26b95b9e",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/cdec5a7819b7-error-context.md",
+          "sha256": "cdec5a7819b7d65fa30c10772233c72fe6316ee87cc2e5d4135943c0f8f99602",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "d391e4190a6b2675451f770c0d775a6fd13f916a9b0b68f754afa60381d767e0"
+    },
+    {
+      "id": "EXE-005",
+      "scenarioId": "SCN-005",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:14:50.935Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 5814,
+      "notes": null,
+      "actual": "Error: expect(locator).toHaveValue(expected) failed\n\nLocator: getByTestId('cadastro-input-telefone')\nExpected pattern: /98765-?4321/\nReceived string:  \"(81) 9876-5432\"\nTimeout: 5000ms",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Cadastro › [SCN-005] Telefone celular com nono dígito é aceito por completo:chromium:2026-12-01T20:14:50.935Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/48f58a59c74e-scn-005-chromium-scn-005-telefone-celular-com-nono-digito-e-.json",
+          "sha256": "48f58a59c74e58a01cc7972c8a74f2a57ff37ddb34303e39f446107621563afb",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/1d94204c305f-test-failed-1.png",
+          "sha256": "1d94204c305fce95efb9ec03ffd6944ad0d940bfda753197b0359106ad25f2a8",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/d1df977d4a13-error-context.md",
+          "sha256": "d1df977d4a136aff5939a529e8a78608d06026bcb18158796b977af03a033b72",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "5abdf82863bf08916b7605d79d04a58a6c0fe54f1bdd68cc745b42e090c7659e"
+    },
+    {
+      "id": "EXE-006",
+      "scenarioId": "SCN-006",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:14:57.276Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 3269,
+      "notes": null,
+      "actual": "Error: mensagem de sucesso exibida sem cadastro concluído\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Cadastro › [SCN-006] Mensagem de sucesso não aparece quando o cadastro não é concluído:chromium:2026-12-01T20:14:57.276Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/4ca15ac0a72b-scn-006-chromium-scn-006-mensagem-de-sucesso-nao-aparece-qua.json",
+          "sha256": "4ca15ac0a72b3b4aeccbab0b1cecc96e5c1b544c87c2b37fc60516726d2d6fad",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/d56b58bbe7a9-mensagem-apos-cadastro-recusado-cd2c738e1a415c7048ad63969605.png",
+          "sha256": "d56b58bbe7a9d33fc231cf1c5c413de7cc0c19ef86c5bd4ff3d8f0363e058407",
+          "label": "mensagem-apos-cadastro-recusado (chromium)"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/88416af7477b-test-failed-1.png",
+          "sha256": "88416af7477b47e2b8d87babf772008987ff5f8ff484ef6d5cda9c8b3f3671d2",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/ce62c6e7ceb4-error-context.md",
+          "sha256": "ce62c6e7ceb4b489f42a4fd231cfdbbefc5dfa63dd64a512df230bdfae35d507",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "aef25c6f7118ce036b62e4c90248ad6f92b0e4e2520b7fb9acff321531a2b8fa"
+    },
+    {
+      "id": "EXE-007",
+      "scenarioId": "SCN-007",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:15:01.075Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 1131,
+      "notes": null,
+      "actual": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 3\n+ Received  + 3\n\n  Array [",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Cadastro › [SCN-007] A tecla Tab percorre os campos na ordem visual do formulário:chromium:2026-12-01T20:15:01.075Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/fbbda609c481-scn-007-chromium-scn-007-a-tecla-tab-percorre-os-campos-na-o.json",
+          "sha256": "fbbda609c4817c29a6e23eb93505f850b72802eeb0ffa72367a9627d5278f2bf",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/511ff7e45f32-test-failed-1.png",
+          "sha256": "511ff7e45f32012de5f45a31368999b6072539736c01d57dbb71d9045a432400",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/08923b470ea4-error-context.md",
+          "sha256": "08923b470ea43223fbe096e717cb8cffce5c0247719f2a12853f71f34ffc43d7",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "d288701fc728fb4dc122bc2a691557b98c8f226f83f70a3f04da46e876697fa9"
+    },
+    {
+      "id": "EXE-008",
+      "scenarioId": "SCN-008",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:15:02.749Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 6779,
+      "notes": null,
+      "actual": "Error: expect(locator).toHaveValue(expected) failed\n\nLocator:  getByTestId('carrinho-quantidade-caneca-bug-hunter')\nExpected: \"1\"\nReceived: \"0\"\nTimeout:  5000ms",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Carrinho › [SCN-008] Diminuir a quantidade não deixa o item abaixo de 1:chromium:2026-12-01T20:15:02.749Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/3da4167c009f-scn-008-chromium-scn-008-diminuir-a-quantidade-nao-deixa-o-i.json",
+          "sha256": "3da4167c009fcab50fed8aed7d1715972308edd36abff50c1ae636c4f37b55b9",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/c36378fcf5b3-test-failed-1.png",
+          "sha256": "c36378fcf5b366d004f01e48ec279d1b58a933c8001522b80c9fdb1764b5ea5a",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/54b67e4819c5-error-context.md",
+          "sha256": "54b67e4819c5c48a167c3004fdf503f0faab9c3b2af783c07c06dd395cdc713c",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "393cdf4c04dfca574bbc38b0b1b809d5e0ffb3039258bcea6099034c8696777e"
+    },
+    {
+      "id": "EXE-009",
+      "scenarioId": "SCN-009",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:15:10.075Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 2073,
+      "notes": null,
+      "actual": "Error: expect(received).toBeCloseTo(expected, precision)\n\nExpected: 69.6\nReceived: 49.8\n\nExpected precision:    2",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Carrinho › [SCN-009] Total do carrinho é a soma de preço × quantidade de cada item:chromium:2026-12-01T20:15:10.075Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/b0190effc453-scn-009-chromium-scn-009-total-do-carrinho-e-a-soma-de-preco.json",
+          "sha256": "b0190effc453bc73cfbd0a75243fe2e4c66e82b39483ab9f5a622f7671530694",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/66a2d307cb3f-test-failed-1.png",
+          "sha256": "66a2d307cb3f58dfd561a9cc7103f0cfcb2538a1f4b6b573f725d6169cd5c086",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/1bdbd14d802c-error-context.md",
+          "sha256": "1bdbd14d802cd64c08159261507a7f86c95aab0aaa7f34a0dca6c47fb236d378",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "1d780645c44741e952a8e29168d3812bdc360b5971afaeb646cb90e2f57f65b7"
+    },
+    {
+      "id": "EXE-010",
+      "scenarioId": "SCN-010",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:15:12.766Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 6908,
+      "notes": null,
+      "actual": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByTestId('app-sidebar-badge-carrinho')\nExpected: \"1\"\nReceived: \"2\"\nTimeout:  5000ms",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Carrinho › [SCN-010] Contador do carrinho acompanha a remoção de um item:chromium:2026-12-01T20:15:12.766Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/e783160d56c9-scn-010-chromium-scn-010-contador-do-carrinho-acompanha-a-re.json",
+          "sha256": "e783160d56c960070b163c3eaf6929d541fdeea481255cd11a1722296b363b10",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/1eba24a9a254-test-failed-1.png",
+          "sha256": "1eba24a9a2546f6b97462a49a12ae3cd6d6fd8924e4ef38a44b6a1ebfe91c4e5",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/f50fe441f78f-error-context.md",
+          "sha256": "f50fe441f78f561484ef761b43301e65e5be57ee7dd8fe661c42deaec9f5ecd6",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "0c884f18117d3d38ee0ee4ee480495afcfde47e523302e6260fe2aeb5ad38b4d"
+    },
+    {
+      "id": "EXE-011",
+      "scenarioId": "SCN-011",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:15:20.331Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 7423,
+      "notes": null,
+      "actual": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('carrinho-item-mochila-qarena')\nExpected: 0\nReceived: 1\nTimeout:  5000ms",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Carrinho › [SCN-011] Carrinho é exclusivo de cada conta:chromium:2026-12-01T20:15:20.331Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/31b7005f074e-scn-011-chromium-scn-011-carrinho-e-exclusivo-de-cada-conta.json",
+          "sha256": "31b7005f074e1874a181a22f23562b359879d8c21ea5e639fc75ce34b7233f80",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/27994b87700b-test-failed-1.png",
+          "sha256": "27994b87700b2f68b84c1a21fa262ab193cb7c3ba56b79c76f557bd78199dcc7",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/990a52c0f861-error-context.md",
+          "sha256": "990a52c0f861bb09b2f3b1202618f3db48f2ac74836b46df24e413fce72b01e3",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "79b0593bf5d1fd77b45bb69cd118d2edb37e1c98d04015baf62b07cd83ddb932"
+    },
+    {
+      "id": "EXE-012",
+      "scenarioId": "SCN-012",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:15:28.333Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 1747,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Carrinho › [SCN-012] Campo de quantidade aceita apenas números:chromium:2026-12-01T20:15:28.333Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/fd560adcce00-scn-012-chromium-scn-012-campo-de-quantidade-aceita-apenas-n.json",
+          "sha256": "fd560adcce00972f8a5c19bf9d20d6d897e029225c7bc6d4d59c4dfc3dac617c",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/81e2fcc5718c-test-finished-1.png",
+          "sha256": "81e2fcc5718cfb6cdf7afd9aebdf244f60eefd48f21179daaba1ba781ad1c55f",
+          "label": "screenshot (chromium)"
+        }
+      ],
+      "fingerprint": "e48e3eafb8f46de001ff67ed45238404d20b18f3d1cb0f620432f3af01024746"
+    },
+    {
+      "id": "EXE-013",
+      "scenarioId": "SCN-013",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:15:30.201Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 1897,
+      "notes": null,
+      "actual": "Error: expect(received).toBeCloseTo(expected, precision)\n\nExpected: 3.99\nReceived: 2\n\nExpected precision:    2",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Cupom e Checkout › [SCN-013] Cupom QA10 concede exatamente 10% sobre o subtotal:chromium:2026-12-01T20:15:30.201Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/1c560d7eb659-scn-013-chromium-scn-013-cupom-qa10-concede-exatamente-10-so.json",
+          "sha256": "1c560d7eb659e8a47613e97fb4b0c5efafa79724aac6e5b212277de4ccd9bbbb",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/a8169f069d4b-test-failed-1.png",
+          "sha256": "a8169f069d4b2570442bde8e4b78fffc93fa80e24328045e361c76146227d1e7",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/361b413e737a-error-context.md",
+          "sha256": "361b413e737a822dd00d4cc7d2bfe0fc6fbf737213eff85eeedfbe1736359ff6",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "c081ee2a2d1d5a30f5c228b76cbb8583becb10e2f8b2387a32a6ad2ff092f7f7"
+    },
+    {
+      "id": "EXE-014",
+      "scenarioId": "SCN-014",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:15:32.583Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 7016,
+      "notes": null,
+      "actual": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('checkout-cupom-aplicado')\nExpected: 0\nReceived: 1\nTimeout:  5000ms",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Cupom e Checkout › [SCN-014] Cupom fora da validade não é aceito:chromium:2026-12-01T20:15:32.583Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/0acef5063d8c-scn-014-chromium-scn-014-cupom-fora-da-validade-nao-e-aceito.json",
+          "sha256": "0acef5063d8c317f71ae837356f354b549395f0969586ea37fa969143f2707c8",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/11baf37e70ca-test-failed-1.png",
+          "sha256": "11baf37e70ca6d22fc83fa48875c4d9fccfef4f4b73da429abe6d27cbf154b89",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/0bcb24bbeabb-error-context.md",
+          "sha256": "0bcb24bbeabb44f51127a35a6343aed85a16bf3aecca1a4a3944def3ff0e8ac6",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "4ae2a95dffd162fef2b65ec10a60a9854c240158056db790e67e3e65969c09ce"
+    },
+    {
+      "id": "EXE-015",
+      "scenarioId": "SCN-015",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:15:40.186Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 6977,
+      "notes": null,
+      "actual": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByTestId('checkout-cupom-aplicado')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Cupom e Checkout › [SCN-015] Código do cupom é reconhecido em letras minúsculas:chromium:2026-12-01T20:15:40.186Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/6b4e542a5a9c-scn-015-chromium-scn-015-codigo-do-cupom-e-reconhecido-em-le.json",
+          "sha256": "6b4e542a5a9cb0df48eafd8d9d5d502c7bf3a29e402173e1ce99f4539465ba47",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/fd9b7f9f3733-test-failed-1.png",
+          "sha256": "fd9b7f9f3733631f95f647fd4d932dbbd8d57ed6b129b4f84a61099187b988ff",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/27caedf2b5ac-error-context.md",
+          "sha256": "27caedf2b5ace74fcc2bf434c6c038c05bf3a276902c8391711abfee7950fb63",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "ba55d1254aa21c6a7e8ee4cc97a03136b3e54800683e2909f854f908aa5a3d9d"
+    },
+    {
+      "id": "EXE-016",
+      "scenarioId": "SCN-016",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:15:47.738Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 6968,
+      "notes": null,
+      "actual": "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('main, [data-testid^=\"toast\"]').getByText(/n[ãa]o encontrado|inv[áa]lido/i).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Cupom e Checkout › [SCN-016] Cupom inexistente mostra mensagem clara de código não encontrado:chromium:2026-12-01T20:15:47.738Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/eeebf73f27e9-scn-016-chromium-scn-016-cupom-inexistente-mostra-mensagem-c.json",
+          "sha256": "eeebf73f27e9e25fa4a1e6a8f489ba84b34173ac2bf7a2e8b8d12bb2632732ba",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/d154d9e8a3e7-test-failed-1.png",
+          "sha256": "d154d9e8a3e705d720a9901e0de6e218c089b682b966e052cb6c71dd027eec81",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/2b7dcfd3f1ba-error-context.md",
+          "sha256": "2b7dcfd3f1ba0db3d665d4ee374f685d51d323e048dbbf9d294b057234880e9f",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "9460527f2f1c2f7a41e77a33ee2d68668738c6a7bb8504cf30ff02536e1abe48"
+    },
+    {
+      "id": "EXE-017",
+      "scenarioId": "SCN-017",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:15:55.257Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 2486,
+      "notes": null,
+      "actual": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 2\n\n  221 |     await page.getByTestId('checkout-btn-remover-cupom').click();",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Cupom e Checkout › [SCN-017] Remover o cupom devolve o total ao valor sem desconto:chromium:2026-12-01T20:15:55.257Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/a92a7251ae8a-scn-017-chromium-scn-017-remover-o-cupom-devolve-o-total-ao-.json",
+          "sha256": "a92a7251ae8a43d03e6a368249ec0ff5e72e0a394beb392d1073e215dd177be1",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/9b4a91ce8b27-test-failed-1.png",
+          "sha256": "9b4a91ce8b27f72592401141670002d2dd3abfe6a2afecb30182f6162f5302fc",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/d927522bcba5-error-context.md",
+          "sha256": "d927522bcba547afcc74dccdf4c3438ac17a422f372433c9d4347e814cfa822f",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "8abb7c31656f1ec10617d94f44da4cc75c5e29e8b33a9911ccde5fbdd333aac2"
+    },
+    {
+      "id": "EXE-018",
+      "scenarioId": "SCN-018",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:15:58.288Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 7424,
+      "notes": null,
+      "actual": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('checkout-sucesso')\nExpected: 0\nReceived: 1\nTimeout:  5000ms",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Cupom e Checkout › [SCN-018] Compra não é concluída com saldo de créditos insuficiente:chromium:2026-12-01T20:15:58.288Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/8e63b1e1fc92-scn-018-chromium-scn-018-compra-nao-e-concluida-com-saldo-de.json",
+          "sha256": "8e63b1e1fc9296341c02221ffc958131ed2ca2cc46a7cbc36e1d10b9061089fc",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/037a24942f61-test-failed-1.png",
+          "sha256": "037a24942f61126b2ae38be4bf2168f83fdb1fbf2fdeaa57b2c9ab155aa503eb",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/09537dec017a-error-context.md",
+          "sha256": "09537dec017ada2d1c86a02699f981927d3cd97e75013daa9b5a6c64e6aef8de",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "6cc5609558368d6c1b785bab2b2fec672d16d998ec3ecd4da92750abd69285e8"
+    },
+    {
+      "id": "EXE-019",
+      "scenarioId": "SCN-019",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:16:06.259Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 3098,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Cupom e Checkout › [SCN-019] Duplo clique em finalizar cria apenas um pedido:chromium:2026-12-01T20:16:06.259Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/4dc6c1ac355b-scn-019-chromium-scn-019-duplo-clique-em-finalizar-cria-apen.json",
+          "sha256": "4dc6c1ac355b1d1f19ee004984ec6afeafbdd589cfa6a4661633e50f733222c2",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/896d8535c254-test-finished-1.png",
+          "sha256": "896d8535c2542ba77307d8d506b1c995618fa2cd501b1701afb2debf60a72530",
+          "label": "screenshot (chromium)"
+        }
+      ],
+      "fingerprint": "506b344f8c551670a7752644e90eeddc5612abecc7635de0e2cc6a7f4d3adfb0"
+    },
+    {
+      "id": "EXE-020",
+      "scenarioId": "SCN-020",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:16:09.462Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 7634,
+      "notes": null,
+      "actual": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('pedidos-item-PED-1019')\nExpected: 0\nReceived: 1\nTimeout:  5000ms",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Meus Pedidos › [SCN-020] Lista mostra apenas os pedidos do usuário logado:chromium:2026-12-01T20:16:09.462Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/36df62b1706a-scn-020-chromium-scn-020-lista-mostra-apenas-os-pedidos-do-u.json",
+          "sha256": "36df62b1706a4944a975fb98e8ad5f966723abfe41fa275c459b2e1d97b7baeb",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/ae665fbfe286-test-failed-1.png",
+          "sha256": "ae665fbfe286683eb06d65e0ecaf3f8d0d02a20cff2be94afbf6fbfd394bd03c",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/bd322b9c4b3d-error-context.md",
+          "sha256": "bd322b9c4b3d32220df72ce81594ef4916b2e22617776cc4a696738f982aec17",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "516b207e9afb28b24b13f5f14cf6b8ed1de921ac5bde28558383112444569ef4"
+    },
+    {
+      "id": "EXE-021",
+      "scenarioId": "SCN-021",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:16:17.601Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 1285,
+      "notes": null,
+      "actual": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 14\n+ Received  + 14\n\n  Array [",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Meus Pedidos › [SCN-021] Pedidos aparecem do mais recente para o mais antigo:chromium:2026-12-01T20:16:17.601Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/9fb68e924de0-scn-021-chromium-scn-021-pedidos-aparecem-do-mais-recente-pa.json",
+          "sha256": "9fb68e924de057049e9df3e30605256fba620a71730689ed3800a931ffe1a2d6",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/5607be8e1165-test-failed-1.png",
+          "sha256": "5607be8e1165117b92dc3aeecb44e938b1f42e95cc50cc650cd89cd52b5b5551",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/3be79aeec8a8-error-context.md",
+          "sha256": "3be79aeec8a8fa5a70a214a44e2057813b9de307799dae4dbf775c0fb27e7f8b",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "09248ff04685760e511c837f2b4c574cc202a9bfb81b8ae1f6877310e6331ec2"
+    },
+    {
+      "id": "EXE-022",
+      "scenarioId": "SCN-022",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:16:19.442Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 2288,
+      "notes": null,
+      "actual": "Error: expect(received).toBeCloseTo(expected, precision)\n\nExpected: 127.42\nReceived: 149.9\n\nExpected precision:    2",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Meus Pedidos › [SCN-022] Valor do pedido é o total pago, já com o desconto do cupom:chromium:2026-12-01T20:16:19.442Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/3409d5ef5b86-scn-022-chromium-scn-022-valor-do-pedido-e-o-total-pago-ja-c.json",
+          "sha256": "3409d5ef5b868bd4e182b477de93743fc3d8b4689abfc38d4ddd84aadff6a6c6",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/e60553436197-test-failed-1.png",
+          "sha256": "e605534361978fced9216b26150dd256d2c7ba8625dbdff65ede8cff19202511",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/13322f49d9af-error-context.md",
+          "sha256": "13322f49d9af3e1539a6fd51367d5e0a524db6d414f0373949b362a4ba47a473",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "afa4c1e9d35c2d1f1256114c5c372a3909a6bffdf0bd8535472030f78480ba47"
+    },
+    {
+      "id": "EXE-023",
+      "scenarioId": "SCN-023",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:16:22.277Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 1530,
+      "notes": null,
+      "actual": "Error: expect(received).toMatch(expected)\n\nExpected pattern: /Entregue/\nReceived string:  \"PED-1003·\n12/05/2026, 13:05·\nEnviado",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Meus Pedidos › [SCN-023] Filtro por status mostra apenas pedidos com aquele status:chromium:2026-12-01T20:16:22.277Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/02b7c1344233-scn-023-chromium-scn-023-filtro-por-status-mostra-apenas-ped.json",
+          "sha256": "02b7c1344233c2394a8640272b9e37998e3692c9de21f7242853138fa3d4dc8d",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/43b5c43ae507-test-failed-1.png",
+          "sha256": "43b5c43ae5070406abecde5ac967602ebf5c685ede05ae4792a5ce14578ea98b",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/5eddd84caabd-error-context.md",
+          "sha256": "5eddd84caabd121d15f07760fa9fbaaae308b18bfc54bea5f5f89dd1fd0bf64e",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "2b277e3d6aa5b66432f9d0d29f1363e61a57aaa97c1619a53a654230aabac547"
+    },
+    {
+      "id": "EXE-024",
+      "scenarioId": "SCN-024",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:16:24.353Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 6865,
+      "notes": null,
+      "actual": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('admin-conteudo')\nExpected: 0\nReceived: 1\nTimeout:  5000ms",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Área Administrativa › [SCN-024] Cliente não acessa a área administrativa pela URL:chromium:2026-12-01T20:16:24.353Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/fc6434bc6348-scn-024-chromium-scn-024-cliente-nao-acessa-a-area-administr.json",
+          "sha256": "fc6434bc63489d75bb152587c0ed8e96ed2f73f49592b70b6f6283d0af6c13a4",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/f6ee3b36d9b2-test-failed-1.png",
+          "sha256": "f6ee3b36d9b2646cd996306b2627b2275374a2f359225b70c6fb30b79b2efb53",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/173fd69794dd-error-context.md",
+          "sha256": "173fd69794dde60651b253468d1c7c072a8a173e77faf916bca3f4a36e8b3e60",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "41394124d0822bf42904e959225d2b282a64f1cd826d88c70785bcfc64e47517"
+    },
+    {
+      "id": "EXE-025",
+      "scenarioId": "SCN-025",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:16:31.797Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 7675,
+      "notes": null,
+      "actual": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('admin-conteudo')\nExpected: 0\nReceived: 1\nTimeout:  5000ms",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Área Administrativa › [SCN-025] Usuário sem permissão não acessa a área administrativa pela URL:chromium:2026-12-01T20:16:31.797Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/a9f5f97791be-scn-025-chromium-scn-025-usuario-sem-permissao-nao-acessa-a-.json",
+          "sha256": "a9f5f97791be487c6d965211c3c7618f9e52237a5c9ab10ffd7dce45400c7900",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/a9a8ac35eecd-test-failed-1.png",
+          "sha256": "a9a8ac35eecd6f584b132103757d3b0d16126e32b417cbca2e7ed787e5e0d9d9",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/6679f48da75c-error-context.md",
+          "sha256": "6679f48da75c338681b912868696c2d37834c0d56bf9966a69ec609edb6946fe",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "831bb0b3edd49fcb875f8f758a53afaa9c9e8b693a3490385901b775af67c54a"
+    },
+    {
+      "id": "EXE-026",
+      "scenarioId": "SCN-026",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:16:40.030Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 3259,
+      "notes": null,
+      "actual": "Error: expect(received).toBeCloseTo(expected, precision)\n\nExpected: 33.33\nReceived: 29.9\n\nExpected precision:    2",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Área Administrativa › com administrador › [SCN-026] Edição do administrador reflete para os clientes:chromium:2026-12-01T20:16:40.030Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/bbc0ab34425d-scn-026-chromium-scn-026-edicao-do-administrador-reflete-par.json",
+          "sha256": "bbc0ab34425d6192cee4a7659d4a65278382125c59fcba53a5526162db64eebb",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/7e92d024efc5-test-failed-1.png",
+          "sha256": "7e92d024efc502ac110d79e514da9ad2170814baea25bc1db019a17c4744880c",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/b93b575eb012-error-context.md",
+          "sha256": "b93b575eb0124699a8a32c9d458eda601122f3a86c89a6e3c957773b80d6e766",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "0fc9831c53acbed8198de3fd9298990a8c809332b4a32598065f2ccf857f02ab"
+    },
+    {
+      "id": "EXE-027",
+      "scenarioId": "SCN-027",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:16:43.826Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 2785,
+      "notes": null,
+      "actual": "Error: expect(received).toBeGreaterThanOrEqual(expected)\n\nExpected: >= 0\nReceived:    -10\n\n  335 |       await editar(page, 'caneca-cafe-e-bugs', { preco: '-10' });",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Área Administrativa › com administrador › [SCN-027] Preço negativo não é aceito:chromium:2026-12-01T20:16:43.826Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/17f5c7aa3943-scn-027-chromium-scn-027-preco-negativo-nao-e-aceito.json",
+          "sha256": "17f5c7aa394384e0d6e8cea23a3b6dcb47be17c2a0020b8b78a50688caa713df",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/3039e4dbb667-apos-salvar-preco-negativo-5c6ccc20a669e298db7557a4c82a14cf6.png",
+          "sha256": "3039e4dbb667987c71dd592a5047325c7fadacd50cebd4c2b3ce14fc87fc0fe8",
+          "label": "apos-salvar-preco-negativo (chromium)"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/3039e4dbb667-test-failed-1.png",
+          "sha256": "3039e4dbb667987c71dd592a5047325c7fadacd50cebd4c2b3ce14fc87fc0fe8",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/587d83b7a8c4-error-context.md",
+          "sha256": "587d83b7a8c4dfff82e68a82fb876cad2c2548178fbdf58ff96b60ab885f5539",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "f4ca383c84d3ddf4d3e845b2b038686bc8ca0b0127317300ff91c72a62301eef"
+    },
+    {
+      "id": "EXE-028",
+      "scenarioId": "SCN-028",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:16:47.172Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 6935,
+      "notes": null,
+      "actual": "Error: expect(locator).not.toHaveValue(expected) failed\n\nLocator: getByTestId('admin-form-estoque')\nExpected pattern: not /[a-z]/i\nReceived string: \"abc\"\nTimeout: 5000ms",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Área Administrativa › com administrador › [SCN-028] Estoque aceita apenas números:chromium:2026-12-01T20:16:47.172Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/39deb4d88406-scn-028-chromium-scn-028-estoque-aceita-apenas-numeros.json",
+          "sha256": "39deb4d8840692572a28249285d6d4c9b1f967f46481886cedc3d9d319190905",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/3fca4aee1d62-test-failed-1.png",
+          "sha256": "3fca4aee1d6225159dd0b1cadf75378597e03d942494fe4188aa82cc2a721621",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/e4a04700c79b-error-context.md",
+          "sha256": "e4a04700c79bfd18f207b504b8339eb47427f2df05c64099029f589c0ac2b09e",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "e2497bae1313a71e128343ac4f0966d9af97253b7be6ce267fc37af2eff65647"
+    },
+    {
+      "id": "EXE-029",
+      "scenarioId": "SCN-029",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:16:54.732Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 5092,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Área Administrativa › com administrador › [SCN-029] URL de imagem inválida é validada ou o card usa imagem alternativa:chromium:2026-12-01T20:16:54.732Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/e766518abb14-scn-029-chromium-scn-029-url-de-imagem-invalida-e-validada-o.json",
+          "sha256": "e766518abb14371693e42825ec71223554ff45c4c056c4fcda1b3b9cb39cbd24",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/7e92d024efc5-card-com-url-invalida-6d2657d571e5941d13f5383ba5010cae213063.png",
+          "sha256": "7e92d024efc502ac110d79e514da9ad2170814baea25bc1db019a17c4744880c",
+          "label": "card-com-url-invalida (chromium)"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/7e92d024efc5-test-finished-1.png",
+          "sha256": "7e92d024efc502ac110d79e514da9ad2170814baea25bc1db019a17c4744880c",
+          "label": "screenshot (chromium)"
+        }
+      ],
+      "fingerprint": "6cfd48ee8c810deebdaf2d7a523617737733a4ea97e51a584b0090a9b94d1d82"
+    },
+    {
+      "id": "EXE-030",
+      "scenarioId": "SCN-030",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:16:59.927Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 10177,
+      "notes": null,
+      "actual": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('carrinho-item-caneca-testado-em-producao')\nExpected: 0\nReceived: 1\nTimeout:  5000ms",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Área Administrativa › com administrador › [SCN-030] Marcar produto como fora de estoque remove o item do carrinho do cliente:chromium:2026-12-01T20:16:59.927Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/31e6a9b6b358-scn-030-chromium-scn-030-marcar-produto-como-fora-de-estoque.json",
+          "sha256": "31e6a9b6b3580a09fa98de0206ac1e7cb083bbc3cd82507724d6df3eba70ee95",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/fc29608f92fc-test-failed-1.png",
+          "sha256": "fc29608f92fc351dca165ed002a2d75918820602641dc770cd52b2bfd747e615",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/e3566533e35f-error-context.md",
+          "sha256": "e3566533e35fe795e4e343453d288378161176e7207583765f3102464e958fe1",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "554a079d3ba742d50d966ec3621ac287c0ef71cbad9cc83a96ae02e1234dd9ef"
+    },
+    {
+      "id": "EXE-031",
+      "scenarioId": "SCN-031",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:17:10.611Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 2681,
+      "notes": null,
+      "actual": "Error: algum pedido de confirmação\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Área Administrativa › com administrador › [SCN-031] Excluir produto pede confirmação antes de excluir:chromium:2026-12-01T20:17:10.611Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/675d50ddcbd4-scn-031-chromium-scn-031-excluir-produto-pede-confirmacao-an.json",
+          "sha256": "675d50ddcbd4e1159cf8f6bc1f231020da68cffbd78351d7a2c579732bc26fb9",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/99593278b316-apos-clicar-excluir-5de1a8aef2e76574999ac977f119d481ced5ed1e.png",
+          "sha256": "99593278b316829b10ee75f8770f348583d881e0bc63e5aafcf85de75f30c0b2",
+          "label": "apos-clicar-excluir (chromium)"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/99593278b316-test-failed-1.png",
+          "sha256": "99593278b316829b10ee75f8770f348583d881e0bc63e5aafcf85de75f30c0b2",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/fe93b68098d2-error-context.md",
+          "sha256": "fe93b68098d2922d75e064df47d773b4c5375bae5581e02026f3c58e21d4fdd3",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "1dcfab6c7cac14ff017b0d3707d22cf5926652d71efed939e7caefed05ed7e9f"
+    },
+    {
+      "id": "EXE-032",
+      "scenarioId": "SCN-032",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:17:13.842Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 7321,
+      "notes": null,
+      "actual": "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByTestId('admin-resumo-sem-estoque')\nExpected: \"3\"\nReceived: \"2\"\nTimeout:  5000ms",
+      "sourceRef": "playwright:compras-admin.spec.ts:compras-admin.spec.ts › Área Administrativa › com administrador › [SCN-032] Painel resumo atualiza imediatamente após uma edição:chromium:2026-12-01T20:17:13.842Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/e6b5f076631d-scn-032-chromium-scn-032-painel-resumo-atualiza-imediatament.json",
+          "sha256": "e6b5f076631d3e5eaf064dfa05814e656b284bed9f81e5e6754c5e17238ee988",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/9f4481fb80c0-test-failed-1.png",
+          "sha256": "9f4481fb80c0697a184b00a75b8b6c194ebcdfda343602b45559adce935ed869",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/d0bdf57b6152-error-context.md",
+          "sha256": "d0bdf57b6152f1c44395f77c4bfebb28dbde04e407916cec0c2a81bc87cc55a6",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "d9a3454a74ed0390878842656ef1c86e101cd2c9aea7b72a49b62747c5eea6a2"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FND-001",
+      "key": "3750559f12ff8456",
+      "kind": "defect",
+      "title": "Conta é criada sem o aceite dos termos",
+      "severity": "high",
+      "priority": "P1",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-002"
+      ],
+      "executionIds": [
+        "EXE-002"
+      ],
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "steps": "1. Preencher o cadastro com dados válidos e o aceite desmarcado  2. Criar conta  3. Entrar com o e-mail e a senha",
+      "expected": "Cadastro não concluído",
+      "actual": "A conta é criada e consegue entrar",
+      "environment": "qarena",
+      "rationale": "Verificado pelo oráculo 'conta existe', não pela mensagem.",
+      "severityRationale": "Regra que protege o negócio (consentimento) é ignorada para todo novo usuário; exposição legal (termos e LGPD) sem impacto técnico imediato.",
+      "priorityRationale": "Contas sem aceite acumulam passivo a cada cadastro; corrigir antes da liberação.",
+      "createdAt": "2026-12-01T20:19:43.328Z"
+    },
+    {
+      "id": "FND-002",
+      "key": "a84476e12b47ca26",
+      "kind": "defect",
+      "title": "CPF com dígito verificador inválido é aceito no cadastro",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-003"
+      ],
+      "executionIds": [
+        "EXE-003"
+      ],
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "steps": "1. Cadastrar com um CPF gerado válido e com o último dígito trocado  2. Entrar com a conta",
+      "expected": "CPF recusado",
+      "actual": "Conta criada",
+      "environment": "qarena",
+      "rationale": "Checksum mod 11 não aplicado no cadastro.",
+      "severityRationale": "Dado de identificação inválido entra na base; facilita cadastros falsos, mas não expõe dados de terceiros.",
+      "priorityRationale": "Corrigir no próximo ciclo; vira P1 se o CPF for usado em pagamento ou nota fiscal.",
+      "createdAt": "2026-12-01T20:19:43.413Z"
+    },
+    {
+      "id": "FND-003",
+      "key": "8a19532abf87639f",
+      "kind": "defect",
+      "title": "Cadastro é concluído com senha e confirmação diferentes",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-004"
+      ],
+      "executionIds": [
+        "EXE-004"
+      ],
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "steps": "1. Cadastrar com senha QA@123456 e confirmação Outra@123456  2. Entrar",
+      "expected": "Cadastro recusado",
+      "actual": "Conta criada e acessível",
+      "environment": "qarena",
+      "rationale": "A validação de confirmação não bloqueia o envio.",
+      "severityRationale": "O usuário pode ficar com uma senha diferente da que pretendia e perder o acesso; recuperação existe como contorno.",
+      "priorityRationale": "Gera chamados de suporte; próximo ciclo.",
+      "createdAt": "2026-12-01T20:19:43.506Z"
+    },
+    {
+      "id": "FND-004",
+      "key": "8ce62f1518b33af5",
+      "kind": "defect",
+      "title": "Telefone celular perde o nono dígito",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-005"
+      ],
+      "executionIds": [
+        "EXE-005"
+      ],
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "steps": "1. Digitar 81987654321 no telefone",
+      "expected": "(81) 98765-4321",
+      "actual": "(81) 9876-5432",
+      "environment": "qarena",
+      "rationale": "Máscara limitada a 10 dígitos.",
+      "severityRationale": "Dado de contato corrompido para todo celular brasileiro (11 dígitos); comunicação com o cliente falha.",
+      "priorityRationale": "Afeta todos os cadastros novos, sem contorno; próximo ciclo.",
+      "createdAt": "2026-12-01T20:19:43.588Z"
+    },
+    {
+      "id": "FND-005",
+      "key": "38c512c6555cbf71",
+      "kind": "defect",
+      "title": "Mensagem de sucesso aparece quando o cadastro não é concluído",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-006"
+      ],
+      "executionIds": [
+        "EXE-006"
+      ],
+      "requirementIds": [
+        "REQ-005",
+        "REQ-006"
+      ],
+      "steps": "1. Cadastrar com um e-mail já existente e uma senha nova  2. Ver a mensagem  3. Entrar com a senha nova",
+      "expected": "Sem mensagem de sucesso; aviso de e-mail já cadastrado",
+      "actual": "Modal 'Conta criada' com número; login com a senha nova falha",
+      "environment": "qarena",
+      "rationale": "Mesmo comportamento observado na execução de Login (SCN-019).",
+      "severityRationale": "Mensagem falsa: o usuário acha que tem conta e não consegue entrar.",
+      "priorityRationale": "Próximo ciclo; decidir antes a forma do aviso por causa da enumeração (ver execução de Login).",
+      "createdAt": "2026-12-01T20:19:43.672Z"
+    },
+    {
+      "id": "FND-006",
+      "key": "ac922b21e61e0549",
+      "kind": "defect",
+      "title": "Ordem do Tab no cadastro não segue a ordem visual e pula o aceite dos termos",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "tags": [
+        "accessibility"
+      ],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-007"
+      ],
+      "executionIds": [
+        "EXE-007"
+      ],
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "steps": "1. Focar o nome  2. Pressionar Tab seis vezes",
+      "expected": "nome → e-mail → CPF → telefone → senha → confirmação → termos",
+      "actual": "nome → telefone → e-mail → confirmação → CPF → senha → (sai do formulário)",
+      "environment": "qarena",
+      "rationale": "Provável tabindex manual nos campos.",
+      "severityRationale": "Barreira para quem navega por teclado ou leitor de tela (WCAG 2.4.3, ordem de foco): o aceite dos termos fica fora da sequência.",
+      "priorityRationale": "Acessibilidade é requisito de produto e legal; próximo ciclo.",
+      "createdAt": "2026-12-01T20:19:43.774Z"
+    },
+    {
+      "id": "FND-007",
+      "key": "5730ba8c9c8681e2",
+      "kind": "defect",
+      "title": "Total do carrinho ignora a quantidade dos itens",
+      "severity": "critical",
+      "priority": "P1",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-009"
+      ],
+      "executionIds": [
+        "EXE-009"
+      ],
+      "requirementIds": [
+        "REQ-009"
+      ],
+      "steps": "1. Adicionar Caneca Bug Hunter (39,90) e Adesivo Não Reproduz (9,90)  2. Aumentar o adesivo para 3",
+      "expected": "R$ 69,60",
+      "actual": "R$ 49,80",
+      "environment": "qarena",
+      "rationale": "O total soma preços unitários sem multiplicar pela quantidade.",
+      "severityRationale": "Valor monetário errado no fluxo principal de compra para qualquer carrinho com quantidade > 1 (guia: dinheiro calculado errado = crítico).",
+      "priorityRationale": "Afeta receita diretamente; corrigir antes de qualquer liberação.",
+      "createdAt": "2026-12-01T20:19:43.866Z"
+    },
+    {
+      "id": "FND-008",
+      "key": "3ef46c77138ffe1c",
+      "kind": "defect",
+      "title": "Carrinho de uma conta aparece para outra conta no mesmo navegador",
+      "severity": "high",
+      "priority": "P1",
+      "status": "open",
+      "tags": [
+        "security"
+      ],
+      "securityClass": "vulnerability",
+      "scenarioIds": [
+        "SCN-011"
+      ],
+      "executionIds": [
+        "EXE-011"
+      ],
+      "requirementIds": [
+        "REQ-011"
+      ],
+      "steps": "1. Conta A adiciona a Mochila QArena  2. Sai  3. Conta B entra e abre o carrinho",
+      "expected": "Carrinho vazio para a conta B",
+      "actual": "A mochila da conta A aparece no carrinho da conta B",
+      "environment": "qarena",
+      "rationale": "Vulnerabilidade comprovada: o cenário de segurança falhou com evidência. O carrinho não é associado à conta.",
+      "severityRationale": "Dados de uma conta expostos a outra (computador compartilhado) e risco de compra de itens alheios; volume de dados limitado ao carrinho.",
+      "priorityRationale": "Privacidade entre contas; corrigir antes da liberação.",
+      "createdAt": "2026-12-01T20:19:43.950Z"
+    },
+    {
+      "id": "FND-009",
+      "key": "c405bca2773988d5",
+      "kind": "defect",
+      "title": "Quantidade pode chegar a 0 com o item ainda no carrinho",
+      "severity": "low",
+      "priority": "P3",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-008"
+      ],
+      "executionIds": [
+        "EXE-008"
+      ],
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "steps": "1. Item com quantidade 1  2. Clicar em diminuir",
+      "expected": "Quantidade continua 1",
+      "actual": "Quantidade 0 com o item listado",
+      "environment": "qarena",
+      "rationale": "Limite mínimo não aplicado ao botão de diminuir.",
+      "severityRationale": "Estado incoerente, sem cobrança errada demonstrada.",
+      "priorityRationale": "Baixo impacto.",
+      "createdAt": "2026-12-01T20:19:44.045Z"
+    },
+    {
+      "id": "FND-010",
+      "key": "1dc3ed60bec7f1e3",
+      "kind": "defect",
+      "title": "Contador do carrinho não diminui ao remover um item",
+      "severity": "low",
+      "priority": "P3",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-010"
+      ],
+      "executionIds": [
+        "EXE-010"
+      ],
+      "requirementIds": [
+        "REQ-010"
+      ],
+      "steps": "1. Adicionar 2 produtos  2. Remover 1",
+      "expected": "Contador 1",
+      "actual": "Contador continua 2",
+      "environment": "qarena",
+      "rationale": "Contador não é recalculado na remoção.",
+      "severityRationale": "Informação incorreta na navegação; o carrinho em si está correto.",
+      "priorityRationale": "Cosmético funcional.",
+      "createdAt": "2026-12-01T20:19:44.132Z"
+    },
+    {
+      "id": "FND-011",
+      "key": "8b30e2032419cc3d",
+      "kind": "defect",
+      "title": "Compra é concluída sem créditos suficientes e o saldo fica negativo",
+      "severity": "critical",
+      "priority": "P1",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-018"
+      ],
+      "executionIds": [
+        "EXE-018"
+      ],
+      "requirementIds": [
+        "REQ-018"
+      ],
+      "steps": "1. Conta com 1000 créditos  2. Comprar a Camiseta Edição Limitada (1.299,00)  3. Finalizar",
+      "expected": "Compra recusada",
+      "actual": "Pedido criado; saldo -299",
+      "environment": "qarena",
+      "rationale": "Validação de saldo ausente no checkout.",
+      "severityRationale": "Venda sem pagamento: perda financeira direta e saldo negativo, sem contorno.",
+      "priorityRationale": "Bloqueia a liberação.",
+      "createdAt": "2026-12-01T20:19:44.213Z"
+    },
+    {
+      "id": "FND-012",
+      "key": "71a5822fcf460d28",
+      "kind": "defect",
+      "title": "Cupom QA10 concede 5% em vez de 10%",
+      "severity": "critical",
+      "priority": "P1",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-013"
+      ],
+      "executionIds": [
+        "EXE-013"
+      ],
+      "requirementIds": [
+        "REQ-013"
+      ],
+      "steps": "1. Subtotal 39,90  2. Aplicar QA10",
+      "expected": "Desconto 3,99",
+      "actual": "Desconto 2,00",
+      "environment": "qarena",
+      "rationale": "Percentual aplicado diferente do cadastrado.",
+      "severityRationale": "Valor cobrado diferente do anunciado em toda compra com o cupom (dinheiro calculado errado; exposição a reclamações de consumidor).",
+      "priorityRationale": "Promoção ativa; corrigir antes da liberação.",
+      "createdAt": "2026-12-01T20:19:44.294Z"
+    },
+    {
+      "id": "FND-013",
+      "key": "dcaeea2e59e889dd",
+      "kind": "defect",
+      "title": "Cupom vencido (PROMOEXPIRADA) é aceito",
+      "severity": "high",
+      "priority": "P1",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-014"
+      ],
+      "executionIds": [
+        "EXE-014"
+      ],
+      "requirementIds": [
+        "REQ-014"
+      ],
+      "steps": "1. Aplicar PROMOEXPIRADA (validade 31/12/2023)",
+      "expected": "Cupom recusado",
+      "actual": "Aplicado com 20% de desconto",
+      "environment": "qarena",
+      "rationale": "Validade não é verificada.",
+      "severityRationale": "Desconto indevido para qualquer pessoa que conheça o código; perda financeira limitada ao percentual do cupom.",
+      "priorityRationale": "Exploração trivial; corrigir antes da liberação.",
+      "createdAt": "2026-12-01T20:19:44.375Z"
+    },
+    {
+      "id": "FND-014",
+      "key": "19c8ae171a79b5c8",
+      "kind": "defect",
+      "title": "Remover o cupom não remove o desconto",
+      "severity": "high",
+      "priority": "P2",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-017"
+      ],
+      "executionIds": [
+        "EXE-017"
+      ],
+      "requirementIds": [
+        "REQ-017"
+      ],
+      "steps": "1. Aplicar QA10  2. Remover o cupom",
+      "expected": "Desconto 0 e total igual ao subtotal",
+      "actual": "Desconto continua aplicado",
+      "environment": "qarena",
+      "rationale": "Estado do desconto não é limpo na remoção.",
+      "severityRationale": "Total final errado após uma ação comum; o valor indevido é limitado ao do cupom já concedido (por isso alta, e não crítica).",
+      "priorityRationale": "Próximo ciclo; vira P1 se for possível acumular com outro cupom (não testado).",
+      "createdAt": "2026-12-01T20:19:44.455Z"
+    },
+    {
+      "id": "FND-015",
+      "key": "026829b942de69c4",
+      "kind": "defect",
+      "title": "Cupom em letras minúsculas não é reconhecido",
+      "severity": "low",
+      "priority": "P3",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-015"
+      ],
+      "executionIds": [
+        "EXE-015"
+      ],
+      "requirementIds": [
+        "REQ-015"
+      ],
+      "steps": "1. Aplicar qa10",
+      "expected": "Cupom aplicado",
+      "actual": "Nada acontece",
+      "environment": "qarena",
+      "rationale": "Comparação sensível a maiúsculas.",
+      "severityRationale": "Contorno simples (digitar em maiúsculas).",
+      "priorityRationale": "Baixo impacto, mas soma com a falta de mensagem (REQ-016).",
+      "createdAt": "2026-12-01T20:19:44.534Z"
+    },
+    {
+      "id": "FND-016",
+      "key": "9995b97bd920e1a7",
+      "kind": "defect",
+      "title": "Cupom inexistente não exibe nenhuma mensagem",
+      "severity": "low",
+      "priority": "P3",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-016"
+      ],
+      "executionIds": [
+        "EXE-016"
+      ],
+      "requirementIds": [
+        "REQ-016"
+      ],
+      "steps": "1. Aplicar CUPOMQUENAOEXISTE",
+      "expected": "Mensagem de código não encontrado",
+      "actual": "Nenhuma mensagem; nada muda",
+      "environment": "qarena",
+      "rationale": "Erro silencioso.",
+      "severityRationale": "Usuário fica sem retorno; sem impacto financeiro.",
+      "priorityRationale": "UX.",
+      "createdAt": "2026-12-01T20:19:44.613Z"
+    },
+    {
+      "id": "FND-017",
+      "key": "3c162ecfc51e3b59",
+      "kind": "defect",
+      "title": "Pedido de uma conta aparece em Meus Pedidos de outra conta",
+      "severity": "high",
+      "priority": "P1",
+      "status": "open",
+      "tags": [
+        "security"
+      ],
+      "securityClass": "vulnerability",
+      "scenarioIds": [
+        "SCN-020"
+      ],
+      "executionIds": [
+        "EXE-020"
+      ],
+      "requirementIds": [
+        "REQ-020"
+      ],
+      "steps": "1. Conta A finaliza um pedido  2. Sai  3. Conta B abre Meus Pedidos",
+      "expected": "Pedido da conta A não aparece",
+      "actual": "O pedido da conta A aparece para a conta B",
+      "environment": "qarena",
+      "rationale": "Vulnerabilidade comprovada; mesma causa provável do carrinho compartilhado (dados não associados à conta).",
+      "severityRationale": "Exposição de dados de compra entre contas (privacidade). Alta e não crítica: limitado ao mesmo navegador nesta aplicação.",
+      "priorityRationale": "Privacidade; corrigir antes da liberação.",
+      "createdAt": "2026-12-01T20:19:44.692Z"
+    },
+    {
+      "id": "FND-018",
+      "key": "98dd505691091a82",
+      "kind": "defect",
+      "title": "Pedido mostra o subtotal em vez do total pago com cupom",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-022"
+      ],
+      "executionIds": [
+        "EXE-022"
+      ],
+      "requirementIds": [
+        "REQ-022"
+      ],
+      "steps": "1. Comprar a Mochila (149,90) com BEMVINDO15  2. Abrir Meus Pedidos",
+      "expected": "R$ 127,42",
+      "actual": "R$ 149,90",
+      "environment": "qarena",
+      "rationale": "A lista usa o subtotal.",
+      "severityRationale": "Registro financeiro exibido errado para o cliente; o valor debitado está correto.",
+      "priorityRationale": "Gera dúvida e contestação; próximo ciclo.",
+      "createdAt": "2026-12-01T20:19:44.773Z"
+    },
+    {
+      "id": "FND-019",
+      "key": "8c7410069f0279e9",
+      "kind": "defect",
+      "title": "Pedidos aparecem do mais antigo para o mais recente",
+      "severity": "low",
+      "priority": "P3",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-021"
+      ],
+      "executionIds": [
+        "EXE-021"
+      ],
+      "requirementIds": [
+        "REQ-021"
+      ],
+      "steps": "1. Abrir Meus Pedidos",
+      "expected": "Mais recente primeiro",
+      "actual": "Ordem crescente de data",
+      "environment": "qarena",
+      "rationale": "Ordenação invertida.",
+      "severityRationale": "Usabilidade.",
+      "priorityRationale": "Baixo impacto.",
+      "createdAt": "2026-12-01T20:19:44.855Z"
+    },
+    {
+      "id": "FND-020",
+      "key": "1735f0fd431732f5",
+      "kind": "defect",
+      "title": "Filtro de status 'Entregue' mostra pedidos com outros status",
+      "severity": "low",
+      "priority": "P3",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-023"
+      ],
+      "executionIds": [
+        "EXE-023"
+      ],
+      "requirementIds": [
+        "REQ-023"
+      ],
+      "steps": "1. Meus Pedidos  2. Filtrar por Entregue",
+      "expected": "Somente pedidos Entregue",
+      "actual": "Inclui pedido Enviado (PED-1003)",
+      "environment": "qarena",
+      "rationale": "Filtro com critério diferente do status exibido.",
+      "severityRationale": "Informação de acompanhamento incorreta, sem efeito financeiro.",
+      "priorityRationale": "Baixo impacto.",
+      "createdAt": "2026-12-01T20:19:44.932Z"
+    },
+    {
+      "id": "FND-021",
+      "key": "ce60d7bedbcd6188",
+      "kind": "defect",
+      "title": "Cliente e usuário sem permissão acessam a área administrativa pela URL",
+      "severity": "high",
+      "priority": "P1",
+      "status": "open",
+      "tags": [
+        "security"
+      ],
+      "securityClass": "vulnerability",
+      "scenarioIds": [
+        "SCN-024",
+        "SCN-025"
+      ],
+      "executionIds": [
+        "EXE-024",
+        "EXE-025"
+      ],
+      "requirementIds": [
+        "REQ-024"
+      ],
+      "steps": "1. Entrar como cliente (ou sem permissão)  2. Digitar /admin",
+      "expected": "Acesso negado",
+      "actual": "Painel administrativo completo, com botões de editar e excluir",
+      "environment": "qarena",
+      "rationale": "Vulnerabilidade comprovada (acesso). Próximo passo: verificar se a edição feita por cliente persiste.",
+      "severityRationale": "Escalada de privilégio na interface. Alta e não crítica porque a execução não demonstrou o cliente salvando uma alteração; se salvar, vira crítica.",
+      "priorityRationale": "Controle de acesso administrativo; corrigir antes da liberação.",
+      "createdAt": "2026-12-01T20:19:45.013Z"
+    },
+    {
+      "id": "FND-022",
+      "key": "58ac97da07c8d072",
+      "kind": "defect",
+      "title": "Preço editado pelo administrador não chega aos clientes",
+      "severity": "high",
+      "priority": "P1",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-026"
+      ],
+      "executionIds": [
+        "EXE-026"
+      ],
+      "requirementIds": [
+        "REQ-025"
+      ],
+      "steps": "1. Admin altera o preço da Caneca Café e Bugs para 33,33  2. Cliente abre a loja",
+      "expected": "R$ 33,33",
+      "actual": "R$ 29,90",
+      "environment": "qarena",
+      "rationale": "Alteração não propagada para a vitrine.",
+      "severityRationale": "O catálogo administrado não controla o que é vendido; preços e promoções ficam fora de controle.",
+      "priorityRationale": "Função central do admin; antes da liberação.",
+      "createdAt": "2026-12-01T20:19:45.091Z"
+    },
+    {
+      "id": "FND-023",
+      "key": "6cb96f05eb4250ea",
+      "kind": "defect",
+      "title": "Preço negativo é salvo no cadastro de produto",
+      "severity": "high",
+      "priority": "P2",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-027"
+      ],
+      "executionIds": [
+        "EXE-027"
+      ],
+      "requirementIds": [
+        "REQ-026"
+      ],
+      "steps": "1. Editar produto com preço -10  2. Salvar",
+      "expected": "Valor recusado",
+      "actual": "Salvo; listagem mostra -R$ 10,00",
+      "environment": "qarena",
+      "rationale": "Validação de faixa ausente.",
+      "severityRationale": "Permite produto com preço negativo (crédito para o comprador). Alta e não crítica porque exige acesso de administrador e, hoje, a alteração não chega à vitrine (ver defeito anterior).",
+      "priorityRationale": "Vira P1 quando a propagação admin → cliente for corrigida.",
+      "createdAt": "2026-12-01T20:19:45.169Z"
+    },
+    {
+      "id": "FND-024",
+      "key": "c521a74743196b26",
+      "kind": "defect",
+      "title": "Produto marcado como esgotado continua no carrinho do cliente",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-030"
+      ],
+      "executionIds": [
+        "EXE-030"
+      ],
+      "requirementIds": [
+        "REQ-029"
+      ],
+      "steps": "1. Cliente adiciona a Caneca Testado em Produção  2. Admin marca como esgotado  3. Cliente abre o carrinho",
+      "expected": "Item removido",
+      "actual": "Item continua no carrinho",
+      "environment": "qarena",
+      "rationale": "Integração admin → carrinho ausente.",
+      "severityRationale": "Permite vender item indisponível; depende do checkout validar o estoque (não verificado).",
+      "priorityRationale": "Próximo ciclo.",
+      "createdAt": "2026-12-01T20:19:45.251Z"
+    },
+    {
+      "id": "FND-025",
+      "key": "af558069b21eea51",
+      "kind": "defect",
+      "title": "Exclusão de produto acontece sem confirmação",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-031"
+      ],
+      "executionIds": [
+        "EXE-031"
+      ],
+      "requirementIds": [
+        "REQ-030"
+      ],
+      "steps": "1. Clicar no ícone de excluir de um produto",
+      "expected": "Pedido de confirmação",
+      "actual": "Produto excluído imediatamente",
+      "environment": "qarena",
+      "rationale": "Ação destrutiva sem proteção.",
+      "severityRationale": "Perda de dado do catálogo por um clique acidental, sem desfazer.",
+      "priorityRationale": "Próximo ciclo.",
+      "createdAt": "2026-12-01T20:19:45.329Z"
+    },
+    {
+      "id": "FND-026",
+      "key": "9c19e1307eca4109",
+      "kind": "defect",
+      "title": "Campo de estoque aceita letras",
+      "severity": "low",
+      "priority": "P3",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-028"
+      ],
+      "executionIds": [
+        "EXE-028"
+      ],
+      "requirementIds": [
+        "REQ-027"
+      ],
+      "steps": "1. Editar produto  2. Digitar abc no estoque",
+      "expected": "Somente números",
+      "actual": "Aceita 'abc'",
+      "environment": "qarena",
+      "rationale": "Campo type=text sem filtro.",
+      "severityRationale": "Validação de entrada; impacto depende do salvamento (não verificado).",
+      "priorityRationale": "Baixo impacto.",
+      "createdAt": "2026-12-01T20:19:45.408Z"
+    },
+    {
+      "id": "FND-027",
+      "key": "61653552e2938d3e",
+      "kind": "defect",
+      "title": "Painel resumo não atualiza após alterar o estoque",
+      "severity": "low",
+      "priority": "P3",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-032"
+      ],
+      "executionIds": [
+        "EXE-032"
+      ],
+      "requirementIds": [
+        "REQ-031"
+      ],
+      "steps": "1. Marcar a Mochila como esgotada",
+      "expected": "Sem estoque: 3",
+      "actual": "Sem estoque: 2",
+      "environment": "qarena",
+      "rationale": "Resumo não recalculado.",
+      "severityRationale": "Indicador desatualizado para o administrador.",
+      "priorityRationale": "Baixo impacto.",
+      "createdAt": "2026-12-01T20:19:45.487Z"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "REC-001",
+      "key": "9353f9ff4722f2f2",
+      "text": "Bloquear a liberação até corrigir os 3 defeitos críticos de dinheiro (total do carrinho, compra sem saldo, cupom QA10) e os acessos indevidos (área admin por URL, carrinho e pedidos entre contas).",
+      "basis": [
+        "REQ-009",
+        "REQ-018",
+        "REQ-013",
+        "REQ-024",
+        "REQ-011",
+        "REQ-020"
+      ]
+    },
+    {
+      "id": "REC-002",
+      "key": "d825d6a3b8ab6979",
+      "text": "Associar carrinho e pedidos à conta logada resolve duas falhas de privacidade de uma vez (mesma causa provável).",
+      "basis": [
+        "REQ-011",
+        "REQ-020"
+      ]
+    },
+    {
+      "id": "REC-003",
+      "key": "b486aebd9a699c84",
+      "text": "Antes de corrigir o preço negativo, corrigir a propagação admin → cliente; na ordem inversa, o preço negativo passa a chegar à vitrine.",
+      "basis": [
+        "REQ-025",
+        "REQ-026"
+      ]
+    },
+    {
+      "id": "REC-004",
+      "key": "96d3549d0da423ed",
+      "text": "Risco residual: o cliente na área admin só foi verificado visualmente; testar se uma edição salva por cliente persiste. Somente Chromium foi usado nesta execução.",
+      "basis": [
+        "REQ-024",
+        "SCN-024",
+        "SCN-025"
+      ]
+    },
+    {
+      "id": "REC-005",
+      "key": "7a384bcb227ff7ad",
+      "text": "Risco residual: o bloqueio de pedido duplicado (REQ-019) foi verificado só com duplo clique no Chromium; não foram testados reenvio por F5, voltar e reenviar, ou duas abas.",
+      "basis": [
+        "REQ-019",
+        "SCN-019"
+      ]
+    },
+    {
+      "id": "REC-006",
+      "key": "cb0b110bb5f136df",
+      "text": "Risco residual: a validação de URL de imagem (REQ-028) foi verificada com um único endereço inválido (domínio inexistente); não foram testados URL malformada, imagem que retorna 404 nem conteúdo não-imagem.",
+      "basis": [
+        "REQ-028",
+        "SCN-029"
+      ]
+    },
+    {
+      "id": "REC-007",
+      "key": "f0b5bbaab39a653d",
+      "text": "REQ-005 (aviso de e-mail já cadastrado) não tem cenário próprio nesta execução: foi coberto na execução de Login (SCN-019, defeito e dúvida de segurança) e aqui pelo SCN-006. O plano foi corrigido para vincular o SCN-006 também ao REQ-005 nas próximas execuções.",
+      "basis": [
+        "REQ-005",
+        "SCN-006"
+      ]
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-12-01T20:14:33.594Z",
+      "action": "requirement",
+      "detail": "REQ-001"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-002"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-003"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-004"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-005"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-006"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-007"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-008"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-009"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-010"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-011"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-012"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-013"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-014"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-015"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-016"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-017"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-018"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-019"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-020"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-021"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-022"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-023"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-024"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-025"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-026"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-027"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-028"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-029"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-030"
+    },
+    {
+      "at": "2026-12-01T20:14:33.595Z",
+      "action": "requirement",
+      "detail": "REQ-031"
+    },
+    {
+      "at": "2026-12-01T20:14:33.670Z",
+      "action": "phase",
+      "detail": "requirements -> done"
+    },
+    {
+      "at": "2026-12-01T20:14:33.747Z",
+      "action": "risk",
+      "detail": "RSK-001"
+    },
+    {
+      "at": "2026-12-01T20:14:33.748Z",
+      "action": "risk",
+      "detail": "RSK-002"
+    },
+    {
+      "at": "2026-12-01T20:14:33.748Z",
+      "action": "risk",
+      "detail": "RSK-003"
+    },
+    {
+      "at": "2026-12-01T20:14:33.748Z",
+      "action": "risk",
+      "detail": "RSK-004"
+    },
+    {
+      "at": "2026-12-01T20:14:33.748Z",
+      "action": "risk",
+      "detail": "RSK-005"
+    },
+    {
+      "at": "2026-12-01T20:14:33.748Z",
+      "action": "risk",
+      "detail": "RSK-006"
+    },
+    {
+      "at": "2026-12-01T20:14:33.824Z",
+      "action": "phase",
+      "detail": "risks -> done"
+    },
+    {
+      "at": "2026-12-01T20:14:33.897Z",
+      "action": "phase",
+      "detail": "strategy -> done"
+    },
+    {
+      "at": "2026-12-01T20:14:33.976Z",
+      "action": "scenario",
+      "detail": "SCN-001"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-002"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-003"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-004"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-005"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-006"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-007"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-008"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-009"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-010"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-011"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-012"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-013"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-014"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-015"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-016"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-017"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-018"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-019"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-020"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-021"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-022"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-023"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-024"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-025"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-026"
+    },
+    {
+      "at": "2026-12-01T20:14:33.977Z",
+      "action": "scenario",
+      "detail": "SCN-027"
+    },
+    {
+      "at": "2026-12-01T20:14:33.978Z",
+      "action": "scenario",
+      "detail": "SCN-028"
+    },
+    {
+      "at": "2026-12-01T20:14:33.978Z",
+      "action": "scenario",
+      "detail": "SCN-029"
+    },
+    {
+      "at": "2026-12-01T20:14:33.978Z",
+      "action": "scenario",
+      "detail": "SCN-030"
+    },
+    {
+      "at": "2026-12-01T20:14:33.978Z",
+      "action": "scenario",
+      "detail": "SCN-031"
+    },
+    {
+      "at": "2026-12-01T20:14:33.978Z",
+      "action": "scenario",
+      "detail": "SCN-032"
+    },
+    {
+      "at": "2026-12-01T20:14:34.055Z",
+      "action": "phase",
+      "detail": "design -> done"
+    },
+    {
+      "at": "2026-12-01T20:17:21.477Z",
+      "action": "execution",
+      "detail": "EXE-001 SCN-001 passed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.487Z",
+      "action": "execution",
+      "detail": "EXE-002 SCN-002 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.495Z",
+      "action": "execution",
+      "detail": "EXE-003 SCN-003 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.503Z",
+      "action": "execution",
+      "detail": "EXE-004 SCN-004 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.508Z",
+      "action": "execution",
+      "detail": "EXE-005 SCN-005 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.515Z",
+      "action": "execution",
+      "detail": "EXE-006 SCN-006 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.520Z",
+      "action": "execution",
+      "detail": "EXE-007 SCN-007 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.525Z",
+      "action": "execution",
+      "detail": "EXE-008 SCN-008 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.530Z",
+      "action": "execution",
+      "detail": "EXE-009 SCN-009 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.534Z",
+      "action": "execution",
+      "detail": "EXE-010 SCN-010 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.539Z",
+      "action": "execution",
+      "detail": "EXE-011 SCN-011 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.542Z",
+      "action": "execution",
+      "detail": "EXE-012 SCN-012 passed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.546Z",
+      "action": "execution",
+      "detail": "EXE-013 SCN-013 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.551Z",
+      "action": "execution",
+      "detail": "EXE-014 SCN-014 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.556Z",
+      "action": "execution",
+      "detail": "EXE-015 SCN-015 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.560Z",
+      "action": "execution",
+      "detail": "EXE-016 SCN-016 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.565Z",
+      "action": "execution",
+      "detail": "EXE-017 SCN-017 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.570Z",
+      "action": "execution",
+      "detail": "EXE-018 SCN-018 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.573Z",
+      "action": "execution",
+      "detail": "EXE-019 SCN-019 passed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.578Z",
+      "action": "execution",
+      "detail": "EXE-020 SCN-020 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.582Z",
+      "action": "execution",
+      "detail": "EXE-021 SCN-021 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.586Z",
+      "action": "execution",
+      "detail": "EXE-022 SCN-022 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.591Z",
+      "action": "execution",
+      "detail": "EXE-023 SCN-023 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.596Z",
+      "action": "execution",
+      "detail": "EXE-024 SCN-024 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.601Z",
+      "action": "execution",
+      "detail": "EXE-025 SCN-025 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.606Z",
+      "action": "execution",
+      "detail": "EXE-026 SCN-026 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.616Z",
+      "action": "execution",
+      "detail": "EXE-027 SCN-027 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.620Z",
+      "action": "execution",
+      "detail": "EXE-028 SCN-028 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.626Z",
+      "action": "execution",
+      "detail": "EXE-029 SCN-029 passed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.631Z",
+      "action": "execution",
+      "detail": "EXE-030 SCN-030 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.637Z",
+      "action": "execution",
+      "detail": "EXE-031 SCN-031 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.642Z",
+      "action": "execution",
+      "detail": "EXE-032 SCN-032 failed"
+    },
+    {
+      "at": "2026-12-01T20:17:21.732Z",
+      "action": "phase",
+      "detail": "execution -> done"
+    },
+    {
+      "at": "2026-12-01T20:18:05.362Z",
+      "action": "phase",
+      "detail": "triage -> in_progress"
+    },
+    {
+      "at": "2026-12-01T20:19:43.251Z",
+      "action": "phase",
+      "detail": "triage -> in_progress"
+    },
+    {
+      "at": "2026-12-01T20:19:43.329Z",
+      "action": "finding",
+      "detail": "FND-001 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:43.414Z",
+      "action": "finding",
+      "detail": "FND-002 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:43.506Z",
+      "action": "finding",
+      "detail": "FND-003 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:43.589Z",
+      "action": "finding",
+      "detail": "FND-004 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:43.673Z",
+      "action": "finding",
+      "detail": "FND-005 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:43.775Z",
+      "action": "finding",
+      "detail": "FND-006 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:43.867Z",
+      "action": "finding",
+      "detail": "FND-007 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:43.951Z",
+      "action": "finding",
+      "detail": "FND-008 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:44.046Z",
+      "action": "finding",
+      "detail": "FND-009 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:44.133Z",
+      "action": "finding",
+      "detail": "FND-010 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:44.214Z",
+      "action": "finding",
+      "detail": "FND-011 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:44.295Z",
+      "action": "finding",
+      "detail": "FND-012 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:44.376Z",
+      "action": "finding",
+      "detail": "FND-013 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:44.456Z",
+      "action": "finding",
+      "detail": "FND-014 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:44.535Z",
+      "action": "finding",
+      "detail": "FND-015 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:44.613Z",
+      "action": "finding",
+      "detail": "FND-016 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:44.693Z",
+      "action": "finding",
+      "detail": "FND-017 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:44.774Z",
+      "action": "finding",
+      "detail": "FND-018 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:44.855Z",
+      "action": "finding",
+      "detail": "FND-019 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:44.933Z",
+      "action": "finding",
+      "detail": "FND-020 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:45.013Z",
+      "action": "finding",
+      "detail": "FND-021 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:45.092Z",
+      "action": "finding",
+      "detail": "FND-022 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:45.170Z",
+      "action": "finding",
+      "detail": "FND-023 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:45.252Z",
+      "action": "finding",
+      "detail": "FND-024 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:45.330Z",
+      "action": "finding",
+      "detail": "FND-025 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:45.409Z",
+      "action": "finding",
+      "detail": "FND-026 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:45.488Z",
+      "action": "finding",
+      "detail": "FND-027 defect"
+    },
+    {
+      "at": "2026-12-01T20:19:45.563Z",
+      "action": "phase",
+      "detail": "triage -> done"
+    },
+    {
+      "at": "2026-12-01T20:19:51.664Z",
+      "action": "phase",
+      "detail": "audit -> in_progress"
+    },
+    {
+      "at": "2026-12-01T20:20:09.357Z",
+      "action": "phase",
+      "detail": "audit -> done"
+    },
+    {
+      "at": "2026-12-01T20:20:09.436Z",
+      "action": "phase",
+      "detail": "report -> done"
+    },
+    {
+      "at": "2026-12-02T18:45:43.349Z",
+      "action": "archive",
+      "detail": "38 file(s) moved out of the run folder (failed-screenshots)"
+    },
+    {
+      "at": "2026-12-02T19:20:07.866Z",
+      "action": "restore",
+      "detail": "38 file(s) restored"
+    },
+    {
+      "at": "2026-12-02T19:20:08.024Z",
+      "action": "archive",
+      "detail": "28 file(s) moved out of the run folder (screenshots-and-logs)"
+    }
+  ]
+}

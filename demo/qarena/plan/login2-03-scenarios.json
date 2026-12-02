@@ -1,0 +1,303 @@
+{
+  "scenarios": [
+    {
+      "title": "Conta ativa com credenciais válidas acessa a área logada",
+      "type": "functional",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-014"
+      ],
+      "riskIds": [
+        "RSK-005"
+      ],
+      "profile": "sucesso",
+      "state": "deslogado",
+      "expected": "Redireciona para /app com saudação e número da conta"
+    },
+    {
+      "title": "Usuário bloqueado é barrado no login",
+      "type": "negative",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "bloqueado",
+      "expected": "Permanece em /login, sem acesso à área logada"
+    },
+    {
+      "title": "Senha incorreta informa claramente que a senha está incorreta",
+      "type": "negative",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "riskIds": [
+        "RSK-003"
+      ],
+      "profile": "sucesso",
+      "data": "senha incorreta",
+      "expected": "Mensagem de erro citando a senha"
+    },
+    {
+      "title": "E-mail com espaços no início e no fim é tratado pela validação",
+      "type": "boundary",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "riskIds": [
+        "RSK-003",
+        "RSK-004"
+      ],
+      "profile": "sucesso",
+      "data": "e-mail com espaços nas pontas",
+      "expected": "Autentica após remover os espaços ou avisa sobre o e-mail; nunca 'Usuário não encontrado'"
+    },
+    {
+      "title": "Botão Entrar fica desabilitado com e-mail e senha vazios",
+      "type": "functional",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "riskIds": [
+        "RSK-004"
+      ],
+      "state": "formulário vazio",
+      "expected": "Botão Entrar desabilitado"
+    },
+    {
+      "title": "Botão Entrar continua desabilitado com apenas o e-mail preenchido",
+      "type": "boundary",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "riskIds": [
+        "RSK-004"
+      ],
+      "state": "só e-mail preenchido",
+      "expected": "Botão Entrar desabilitado"
+    },
+    {
+      "title": "Formato de e-mail inválido é barrado antes do envio do formulário",
+      "type": "negative",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-005"
+      ],
+      "riskIds": [
+        "RSK-004"
+      ],
+      "data": "e-mail sem @",
+      "expected": "Mensagem sobre formato do e-mail antes da autenticação"
+    },
+    {
+      "title": "Usuário sem permissão vê uma mensagem clara, nunca uma tela vazia",
+      "type": "negative",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "riskIds": [
+        "RSK-003"
+      ],
+      "profile": "sem permissão",
+      "expected": "Mensagem clara sobre a falta de permissão"
+    },
+    {
+      "title": "Conta suspensa é barrada com mensagem explicando o motivo",
+      "type": "negative",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "riskIds": [
+        "RSK-001",
+        "RSK-003"
+      ],
+      "profile": "suspenso",
+      "expected": "Permanece em /login com 'Esta conta está suspensa e sem acesso ao sistema.'"
+    },
+    {
+      "title": "Depois de sair, voltar no navegador não mostra tela autenticada",
+      "type": "security",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": "sucesso",
+      "state": "após logout",
+      "expected": "Voltar não exibe a área logada"
+    },
+    {
+      "title": "Sem 'Lembrar-me', a sessão não sobrevive ao reinício do navegador",
+      "type": "functional",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-009"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": "sucesso",
+      "state": "navegador reiniciado",
+      "expected": "Sem a opção marcada, a sessão não é restaurada (a opção precisa fazer diferença)"
+    },
+    {
+      "title": "Conta em primeiro acesso é obrigada a trocar a senha antes de continuar",
+      "type": "functional",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-010"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "primeiro acesso",
+      "expected": "Fluxo de troca de senha antes da área logada"
+    },
+    {
+      "title": "Cadastro pendente não acessa o restante do sistema antes de regularizar",
+      "type": "security",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-011"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "pendente",
+      "expected": "Fica restrito à regularização; não chega à área logada"
+    },
+    {
+      "title": "Após regularizar o cadastro, o status pendente não volta nos próximos logins",
+      "type": "regression",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-012"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "pendente",
+      "state": "cadastro regularizado",
+      "expected": "Logins seguintes vão direto à área logada"
+    },
+    {
+      "title": "Cadastro pendente não finaliza compra acessando o checkout pela URL",
+      "type": "security",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-013"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "pendente",
+      "data": "produto no carrinho",
+      "expected": "Checkout bloqueado para cadastro pendente"
+    },
+    {
+      "title": "Da página inicial à área logada com conta e créditos visíveis",
+      "type": "e2e",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-014"
+      ],
+      "riskIds": [
+        "RSK-005"
+      ],
+      "profile": "sucesso",
+      "expected": "Home → Entrar → login → dashboard com número da conta, créditos e laboratórios"
+    },
+    {
+      "title": "Falha de login responde igual para conta existente e inexistente",
+      "type": "security",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-002",
+        "REQ-015"
+      ],
+      "riskIds": [
+        "RSK-006"
+      ],
+      "data": "conta existente e inexistente, senha errada"
+    },
+    {
+      "title": "Recuperação de senha responde igual para e-mail existente e inexistente",
+      "type": "security",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-016"
+      ],
+      "riskIds": [
+        "RSK-006"
+      ]
+    },
+    {
+      "title": "Cadastro com e-mail já existente avisa o usuário",
+      "type": "functional",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-017"
+      ],
+      "riskIds": [
+        "RSK-006"
+      ]
+    },
+    {
+      "title": "Login aceita o e-mail com letras maiúsculas",
+      "type": "boundary",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-018"
+      ],
+      "riskIds": [
+        "RSK-006"
+      ]
+    },
+    {
+      "title": "Após navegar por várias páginas e sair, voltar três vezes não mostra área autenticada",
+      "type": "security",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "state": "histórico profundo"
+    },
+    {
+      "title": "Após sair, acesso direto às rotas protegidas não mostra área autenticada",
+      "type": "security",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "state": "após logout"
+    },
+    {
+      "title": "Captura imediata ao voltar após o logout não exibe conteúdo protegido",
+      "type": "security",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "state": "transição"
+    }
+  ]
+}

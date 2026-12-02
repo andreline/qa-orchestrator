@@ -1,0 +1,15 @@
+{
+  "runner": "playwright",
+  "test": "login.spec.ts › Login · perfis de acesso › [SCN-009] Conta suspensa é barrada com mensagem explicando o motivo",
+  "file": "login.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "expected",
+  "result": {
+    "status": "passed",
+    "durationMs": 1209,
+    "startTime": "2026-12-01T20:13:33.749Z",
+    "retry": 0
+  },
+  "errors": []
+}

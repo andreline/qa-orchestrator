@@ -1,0 +1,11 @@
+{
+  "name": "qa-orchestrator-demo-qarena",
+  "private": true,
+  "description": "Demo: QA Orchestrator validating the Login lab of QARENA, a public QA training app with intentional bugs.",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1"
+  }
+}

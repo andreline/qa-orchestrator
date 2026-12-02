@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Área Administrativa › com administrador › [SCN-028] Estoque aceita apenas números",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 6935,
+    "startTime": "2026-12-01T20:16:47.172Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).not.toHaveValue(expected) failed\n\nLocator: getByTestId('admin-form-estoque')\nExpected pattern: not /[a-z]/i\nReceived string: \"abc\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"not toHaveValue\" with timeout 5000ms\n  - waiting for getByTestId('admin-form-estoque')\n    14 × locator resolved to <input id=\"_r_3_\" required=\"\" type=\"text\" value=\"abc\" inputmode=\"numeric\" data-testid=\"admin-form-estoque\" class=\"h-11 rounded-lg bg-base-800/80 border px-3.5 text-ink placeholder:text-ink-muted/60 outline-none transition-colors duration-200 focus:border-neon-cyan border-white/10\"/>\n       - unexpected value \"abc\"\n\n\n  343 |       await campo.fill('');\n  344 |       await campo.pressSequentially('abc');\n> 345 |       await expect(campo).not.toHaveValue(/[a-z]/i);\n      |                               ^\n  346 |     });\n  347 |\n  348 |     test('[SCN-029] URL de imagem inválida é validada ou o card usa imagem alternativa', async ({ page }) => {\n    at <project>\\tests\\compras-admin.spec.ts:345:31"
+  ]
+}

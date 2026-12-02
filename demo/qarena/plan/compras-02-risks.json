@@ -1,0 +1,69 @@
+{
+  "risks": [
+    {
+      "description": "Regras de validação do cadastro não impedem contas com dados inválidos (termos, CPF, senha), gerando contas irregulares e obrigações legais sem aceite",
+      "impact": "high",
+      "probability": "medium",
+      "requirementIds": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003",
+        "REQ-006"
+      ],
+      "mitigation": "Oráculo = conta realmente criada (login), não a mensagem exibida"
+    },
+    {
+      "description": "Cálculo de valores (subtotal, cupom, total, créditos) diverge do cobrado, causando prejuízo ou cobrança indevida",
+      "impact": "high",
+      "probability": "high",
+      "requirementIds": [
+        "REQ-009",
+        "REQ-013",
+        "REQ-017",
+        "REQ-018",
+        "REQ-022"
+      ],
+      "mitigation": "Recalcular no teste a partir dos valores exibidos; checar centavos"
+    },
+    {
+      "description": "Dados de uma conta aparecem para outra (carrinho, pedidos), expondo informações entre usuários",
+      "impact": "high",
+      "probability": "medium",
+      "requirementIds": [
+        "REQ-011",
+        "REQ-020"
+      ],
+      "mitigation": "Cenários com duas contas na mesma máquina"
+    },
+    {
+      "description": "Área administrativa acessível sem perfil de administrador, permitindo alterar catálogo e preços",
+      "impact": "high",
+      "probability": "medium",
+      "requirementIds": [
+        "REQ-024"
+      ],
+      "mitigation": "Acesso direto pela URL com perfis cliente e sem permissão"
+    },
+    {
+      "description": "Alterações do administrador não propagam para clientes (preço, estoque, carrinhos), causando vendas de itens indisponíveis ou com preço errado",
+      "impact": "medium",
+      "probability": "medium",
+      "requirementIds": [
+        "REQ-025",
+        "REQ-029",
+        "REQ-031"
+      ],
+      "mitigation": "Cenários admin → cliente na mesma sessão de navegador"
+    },
+    {
+      "description": "Ações destrutivas ou duplicadas sem proteção (excluir sem confirmar, pedido duplicado)",
+      "impact": "medium",
+      "probability": "medium",
+      "requirementIds": [
+        "REQ-019",
+        "REQ-030"
+      ],
+      "mitigation": "Duplo clique e exclusão pela listagem"
+    }
+  ]
+}

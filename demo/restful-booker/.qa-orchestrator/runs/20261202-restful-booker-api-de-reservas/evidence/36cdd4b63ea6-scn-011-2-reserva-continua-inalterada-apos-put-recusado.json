@@ -1,0 +1,58 @@
+{
+  "runner": "qa-api-runner",
+  "executedAt": "2026-12-02T19:12:15.387Z",
+  "environment": "restful-booker",
+  "scenario": "SCN-011",
+  "name": "reserva continua inalterada após PUT recusado",
+  "request": {
+    "method": "GET",
+    "url": "https://restful-booker.herokuapp.com/booking/640",
+    "headers": {
+      "accept": "application/json"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "194",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Wed, 02 Dec 2026 19:12:14 GMT",
+      "etag": "W/\"c2-XCq3kjccSpzvV2Ht/5DkYR799Y4\"",
+      "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+      "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=FKKDhkXu8Vs2HSPS4AKHZxemU2bit%2FUHdqkfjPXwWc0%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1796238734\"}],\"max_age\":3600}",
+      "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=FKKDhkXu8Vs2HSPS4AKHZxemU2bit%2FUHdqkfjPXwWc0%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796238734\"",
+      "server": "Heroku",
+      "via": "1.1 heroku-router",
+      "x-powered-by": "Express"
+    },
+    "body": {
+      "firstname": "QaOrchestrator",
+      "lastname": "Demo1796238731",
+      "totalprice": 321,
+      "depositpaid": true,
+      "bookingdates": {
+        "checkin": "2099-03-10",
+        "checkout": "2099-03-12"
+      },
+      "additionalneeds": "Café da manhã"
+    },
+    "elapsedMs": 172
+  },
+  "assertions": [
+    {
+      "name": "status",
+      "ok": true,
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "name": "jsonPath $.firstname",
+      "ok": true,
+      "expected": "QaOrchestrator",
+      "actual": "QaOrchestrator"
+    }
+  ],
+  "passed": true,
+  "captured": {}
+}

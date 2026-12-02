@@ -1,0 +1,94 @@
+{
+  "runner": "qa-api-runner",
+  "executedAt": "2026-12-02T19:24:50.870Z",
+  "environment": "restful-booker",
+  "scenario": "SCN-002",
+  "name": "reserva com tipos inválidos",
+  "request": {
+    "method": "POST",
+    "url": "https://restful-booker.herokuapp.com/booking",
+    "headers": {
+      "accept": "application/json",
+      "content-type": "application/json"
+    },
+    "body": {
+      "firstname": "QaOrchestrator",
+      "lastname": "Demo1796239489",
+      "totalprice": "muito",
+      "depositpaid": "talvez",
+      "bookingdates": {
+        "checkin": "ontem",
+        "checkout": "amanhã"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "188",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Wed, 02 Dec 2026 19:24:50 GMT",
+      "etag": "W/\"bc-cZLquSyoH1qp95kWZB5rb20V/PU\"",
+      "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+      "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=kXfEGViHeEI2U3%2B1ZwbGGrQwjGm8gL1xG%2B5ZJqSWFjs%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1796239490\"}],\"max_age\":3600}",
+      "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=kXfEGViHeEI2U3%2B1ZwbGGrQwjGm8gL1xG%2B5ZJqSWFjs%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796239490\"",
+      "server": "Heroku",
+      "via": "1.1 heroku-router",
+      "x-powered-by": "Express"
+    },
+    "body": {
+      "bookingid": 2004,
+      "booking": {
+        "firstname": "QaOrchestrator",
+        "lastname": "Demo1796239489",
+        "totalprice": null,
+        "depositpaid": true,
+        "bookingdates": {
+          "checkin": "0NaN-aN-aN",
+          "checkout": "0NaN-aN-aN"
+        }
+      }
+    },
+    "elapsedMs": 520
+  },
+  "assertions": [
+    {
+      "name": "status class",
+      "ok": false,
+      "expected": "4xx",
+      "actual": 200
+    },
+    {
+      "name": "body does not contain \"stack\"",
+      "ok": true,
+      "expected": "no \"stack\"",
+      "actual": "absent"
+    },
+    {
+      "name": "body does not contain \"at Object.\"",
+      "ok": true,
+      "expected": "no \"at Object.\"",
+      "actual": "absent"
+    },
+    {
+      "name": "body does not contain \"node_modules\"",
+      "ok": true,
+      "expected": "no \"node_modules\"",
+      "actual": "absent"
+    },
+    {
+      "name": "body does not contain \"TypeError\"",
+      "ok": true,
+      "expected": "no \"TypeError\"",
+      "actual": "absent"
+    },
+    {
+      "name": "body does not contain \"/app/\"",
+      "ok": true,
+      "expected": "no \"/app/\"",
+      "actual": "absent"
+    }
+  ],
+  "passed": false,
+  "captured": {}
+}

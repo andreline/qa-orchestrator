@@ -1,0 +1,64 @@
+{
+  "runner": "qa-api-runner",
+  "executedAt": "2026-12-01T20:15:38.655Z",
+  "environment": "local",
+  "scenario": "SCN-002",
+  "name": "list products",
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:4010/products",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "connection": "keep-alive",
+      "content-type": "application/json",
+      "date": "Tue, 01 Dec 2026 20:15:38 GMT",
+      "keep-alive": "timeout=5",
+      "transfer-encoding": "chunked"
+    },
+    "body": [
+      {
+        "sku": "BOOK-001",
+        "name": "Caderno de testes",
+        "price": 25
+      },
+      {
+        "sku": "MUG-002",
+        "name": "Caneca QA",
+        "price": 40
+      }
+    ],
+    "elapsedMs": 3
+  },
+  "assertions": [
+    {
+      "name": "status",
+      "ok": true,
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "name": "jsonPath $[0].sku exists",
+      "ok": true,
+      "expected": "present",
+      "actual": "BOOK-001"
+    },
+    {
+      "name": "jsonPath $[0].name exists",
+      "ok": true,
+      "expected": "present",
+      "actual": "Caderno de testes"
+    },
+    {
+      "name": "jsonPath $[0].price exists",
+      "ok": true,
+      "expected": "present",
+      "actual": 25
+    }
+  ],
+  "passed": true,
+  "captured": {}
+}

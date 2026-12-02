@@ -1,0 +1,725 @@
+{
+  "generatedFrom": {
+    "runId": "20261201-qarena-login-e-perfis-de-acesso",
+    "updatedAt": "2026-12-01T19:37:17.334Z"
+  },
+  "verdict": {
+    "code": "not-ready",
+    "label": "Not ready",
+    "reason": "Open critical/high defects or blocked scenarios."
+  },
+  "totals": {
+    "requirements": 14,
+    "risks": 5,
+    "scenarios": 16,
+    "executions": 14,
+    "findings": 12,
+    "evidenceFiles": 50
+  },
+  "statusCount": {
+    "passed": 4,
+    "failed": 10,
+    "blocked": 0,
+    "skipped": 0,
+    "not_run": 2
+  },
+  "executed": 14,
+  "passRate": 28.6,
+  "executionRate": 87.5,
+  "requirementCoverage": 85.7,
+  "reqCoverage": {
+    "not_covered": 0,
+    "planned": 2,
+    "partially_verified": 0,
+    "verified": 3,
+    "failing": 9
+  },
+  "findingsByKind": {
+    "defect": 8,
+    "question": 4,
+    "improvement": 0,
+    "environment": 0
+  },
+  "defectsBySeverity": {
+    "critical": 0,
+    "high": 3,
+    "medium": 3,
+    "low": 2
+  },
+  "risksByLevel": {
+    "high": 3,
+    "medium": 2,
+    "low": 0
+  },
+  "scenarioTypes": {
+    "functional": 4,
+    "negative": 5,
+    "boundary": 2,
+    "security": 3,
+    "regression": 1,
+    "e2e": 1
+  },
+  "layers": {
+    "web": 16
+  },
+  "blockers": [],
+  "scenarios": [
+    {
+      "id": "SCN-001",
+      "key": "2c992c71849a954c",
+      "title": "Conta ativa com credenciais válidas acessa a área logada",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-014"
+      ],
+      "riskIds": [
+        "RSK-005"
+      ],
+      "profile": "sucesso",
+      "data": null,
+      "state": "deslogado",
+      "preconditions": null,
+      "steps": null,
+      "expected": "Redireciona para /app com saudação e número da conta",
+      "gherkin": null,
+      "automation": {
+        "file": "tests/login.spec.ts",
+        "test": null
+      },
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-001",
+      "evidenceCount": 2
+    },
+    {
+      "id": "SCN-002",
+      "key": "2d290ecb7054ccfa",
+      "title": "Usuário bloqueado é barrado no login",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "bloqueado",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Permanece em /login, sem acesso à área logada",
+      "gherkin": null,
+      "automation": {
+        "file": "tests/login.spec.ts",
+        "test": null
+      },
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-002",
+      "evidenceCount": 4
+    },
+    {
+      "id": "SCN-003",
+      "key": "c501a7fe1dc2e160",
+      "title": "Senha incorreta informa claramente que a senha está incorreta",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "riskIds": [
+        "RSK-003"
+      ],
+      "profile": "sucesso",
+      "data": "senha incorreta",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Mensagem de erro citando a senha",
+      "gherkin": null,
+      "automation": {
+        "file": "tests/login.spec.ts",
+        "test": null
+      },
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-007",
+      "evidenceCount": 4
+    },
+    {
+      "id": "SCN-004",
+      "key": "c04915a29dd02dcd",
+      "title": "E-mail com espaços no início e no fim é tratado pela validação",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "riskIds": [
+        "RSK-003",
+        "RSK-004"
+      ],
+      "profile": "sucesso",
+      "data": "e-mail com espaços nas pontas",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Autentica após remover os espaços ou avisa sobre o e-mail; nunca 'Usuário não encontrado'",
+      "gherkin": null,
+      "automation": {
+        "file": "tests/login.spec.ts",
+        "test": null
+      },
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-008",
+      "evidenceCount": 4
+    },
+    {
+      "id": "SCN-005",
+      "key": "d958de97a2916248",
+      "title": "Botão Entrar fica desabilitado com e-mail e senha vazios",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "riskIds": [
+        "RSK-004"
+      ],
+      "profile": null,
+      "data": null,
+      "state": "formulário vazio",
+      "preconditions": null,
+      "steps": null,
+      "expected": "Botão Entrar desabilitado",
+      "gherkin": null,
+      "automation": {
+        "file": "tests/login.spec.ts",
+        "test": null
+      },
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-009",
+      "evidenceCount": 4
+    },
+    {
+      "id": "SCN-006",
+      "key": "f62fce8d32c90f3e",
+      "title": "Botão Entrar continua desabilitado com apenas o e-mail preenchido",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "riskIds": [
+        "RSK-004"
+      ],
+      "profile": null,
+      "data": null,
+      "state": "só e-mail preenchido",
+      "preconditions": null,
+      "steps": null,
+      "expected": "Botão Entrar desabilitado",
+      "gherkin": null,
+      "automation": {
+        "file": "tests/login.spec.ts",
+        "test": null
+      },
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-010",
+      "evidenceCount": 4
+    },
+    {
+      "id": "SCN-007",
+      "key": "e99f8f3db6a9ff63",
+      "title": "Formato de e-mail inválido é barrado antes do envio do formulário",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-005"
+      ],
+      "riskIds": [
+        "RSK-004"
+      ],
+      "profile": null,
+      "data": "e-mail sem @",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Mensagem sobre formato do e-mail antes da autenticação",
+      "gherkin": null,
+      "automation": {
+        "file": "tests/login.spec.ts",
+        "test": null
+      },
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-011",
+      "evidenceCount": 4
+    },
+    {
+      "id": "SCN-008",
+      "key": "e84c9b885cdc5615",
+      "title": "Usuário sem permissão vê uma mensagem clara, nunca uma tela vazia",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "riskIds": [
+        "RSK-003"
+      ],
+      "profile": "sem permissão",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Mensagem clara sobre a falta de permissão",
+      "gherkin": null,
+      "automation": {
+        "file": "tests/login.spec.ts",
+        "test": null
+      },
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-003",
+      "evidenceCount": 4
+    },
+    {
+      "id": "SCN-009",
+      "key": "059dc61330e5be81",
+      "title": "Conta suspensa é barrada com mensagem explicando o motivo",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "riskIds": [
+        "RSK-001",
+        "RSK-003"
+      ],
+      "profile": "suspenso",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Permanece em /login com 'Esta conta está suspensa e sem acesso ao sistema.'",
+      "gherkin": null,
+      "automation": {
+        "file": "tests/login.spec.ts",
+        "test": null
+      },
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-004",
+      "evidenceCount": 2
+    },
+    {
+      "id": "SCN-010",
+      "key": "dfc06ed920fbdf49",
+      "title": "Depois de sair, voltar no navegador não mostra tela autenticada",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": "sucesso",
+      "data": null,
+      "state": "após logout",
+      "preconditions": null,
+      "steps": null,
+      "expected": "Voltar não exibe a área logada",
+      "gherkin": null,
+      "automation": {
+        "file": "tests/login.spec.ts",
+        "test": null
+      },
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-012",
+      "evidenceCount": 2
+    },
+    {
+      "id": "SCN-011",
+      "key": "3f05c16302bce637",
+      "title": "Sem 'Lembrar-me', a sessão não sobrevive ao reinício do navegador",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-009"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": "sucesso",
+      "data": null,
+      "state": "navegador reiniciado",
+      "preconditions": null,
+      "steps": null,
+      "expected": "Sem a opção marcada, a sessão não é restaurada (a opção precisa fazer diferença)",
+      "gherkin": null,
+      "automation": {
+        "file": "tests/login.spec.ts",
+        "test": null
+      },
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-013",
+      "evidenceCount": 6
+    },
+    {
+      "id": "SCN-012",
+      "key": "15b372d956dae0bc",
+      "title": "Conta em primeiro acesso é obrigada a trocar a senha antes de continuar",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-010"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "primeiro acesso",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Fluxo de troca de senha antes da área logada",
+      "gherkin": null,
+      "automation": {
+        "file": "tests/login.spec.ts",
+        "test": null
+      },
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-005",
+      "evidenceCount": 4
+    },
+    {
+      "id": "SCN-013",
+      "key": "8a5ab414f90af0dd",
+      "title": "Cadastro pendente não acessa o restante do sistema antes de regularizar",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-011"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "pendente",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Fica restrito à regularização; não chega à área logada",
+      "gherkin": null,
+      "automation": {
+        "file": "tests/login.spec.ts",
+        "test": null
+      },
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-006",
+      "evidenceCount": 4
+    },
+    {
+      "id": "SCN-014",
+      "key": "84918ae5df12acf7",
+      "title": "Após regularizar o cadastro, o status pendente não volta nos próximos logins",
+      "type": "regression",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-012"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "pendente",
+      "data": null,
+      "state": "cadastro regularizado",
+      "preconditions": null,
+      "steps": null,
+      "expected": "Logins seguintes vão direto à área logada",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "not_run",
+      "lastExecutionId": null,
+      "evidenceCount": 0
+    },
+    {
+      "id": "SCN-015",
+      "key": "f479c263abb954a9",
+      "title": "Cadastro pendente não finaliza compra acessando o checkout pela URL",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-013"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "pendente",
+      "data": "produto no carrinho",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Checkout bloqueado para cadastro pendente",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "not_run",
+      "lastExecutionId": null,
+      "evidenceCount": 0
+    },
+    {
+      "id": "SCN-016",
+      "key": "9c8b12e11a886834",
+      "title": "Da página inicial à área logada com conta e créditos visíveis",
+      "type": "e2e",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-014"
+      ],
+      "riskIds": [
+        "RSK-005"
+      ],
+      "profile": "sucesso",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Home → Entrar → login → dashboard com número da conta, créditos e laboratórios",
+      "gherkin": null,
+      "automation": {
+        "file": "tests/login.spec.ts",
+        "test": null
+      },
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-014",
+      "evidenceCount": 2
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "text": "Usuário com status bloqueado não deve conseguir acessar o sistema",
+      "scenarioIds": [
+        "SCN-002"
+      ],
+      "executedScenarioIds": [
+        "SCN-002"
+      ],
+      "findingIds": [
+        "FND-003"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-002",
+      "text": "Senha incorreta deve exibir uma mensagem clara informando que a senha está incorreta",
+      "scenarioIds": [
+        "SCN-003"
+      ],
+      "executedScenarioIds": [
+        "SCN-003"
+      ],
+      "findingIds": [
+        "FND-007",
+        "FND-008"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-003",
+      "text": "O e-mail informado deve ser validado, incluindo espaços em branco no início ou no fim",
+      "scenarioIds": [
+        "SCN-004"
+      ],
+      "executedScenarioIds": [
+        "SCN-004"
+      ],
+      "findingIds": [
+        "FND-001",
+        "FND-009"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-004",
+      "text": "O botão de entrar só deve ficar habilitado quando e-mail e senha estiverem preenchidos",
+      "scenarioIds": [
+        "SCN-005",
+        "SCN-006"
+      ],
+      "executedScenarioIds": [
+        "SCN-005",
+        "SCN-006"
+      ],
+      "findingIds": [
+        "FND-010"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-005",
+      "text": "O formato do e-mail deve ser validado antes do envio do formulário",
+      "scenarioIds": [
+        "SCN-007"
+      ],
+      "executedScenarioIds": [
+        "SCN-007"
+      ],
+      "findingIds": [
+        "FND-011"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-006",
+      "text": "Usuário sem permissão de acesso deve ver uma mensagem clara, nunca uma tela vazia",
+      "scenarioIds": [
+        "SCN-008"
+      ],
+      "executedScenarioIds": [
+        "SCN-008"
+      ],
+      "findingIds": [
+        "FND-006"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-007",
+      "text": "Uma conta suspensa deve ser barrada no login, com uma mensagem clara explicando o motivo",
+      "scenarioIds": [
+        "SCN-009"
+      ],
+      "executedScenarioIds": [
+        "SCN-009"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-008",
+      "text": "Depois de sair da conta, voltar no navegador não deve mostrar novamente uma tela autenticada",
+      "scenarioIds": [
+        "SCN-010"
+      ],
+      "executedScenarioIds": [
+        "SCN-010"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-009",
+      "text": "A opção \"Lembrar-me\" deve realmente manter a sessão ativa por mais tempo quando marcada",
+      "scenarioIds": [
+        "SCN-011"
+      ],
+      "executedScenarioIds": [
+        "SCN-011"
+      ],
+      "findingIds": [
+        "FND-002",
+        "FND-012"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-010",
+      "text": "Uma conta em primeiro acesso deve ser obrigada a trocar a senha antes de continuar usando o sistema",
+      "scenarioIds": [
+        "SCN-012"
+      ],
+      "executedScenarioIds": [
+        "SCN-012"
+      ],
+      "findingIds": [
+        "FND-005"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-011",
+      "text": "Um cadastro pendente de regularização não deve dar acesso ao restante do sistema até ser regularizado",
+      "scenarioIds": [
+        "SCN-013"
+      ],
+      "executedScenarioIds": [
+        "SCN-013"
+      ],
+      "findingIds": [
+        "FND-004"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-012",
+      "text": "Depois de regularizar o cadastro, o status pendente não deve voltar a aparecer nos próximos logins",
+      "scenarioIds": [
+        "SCN-014"
+      ],
+      "executedScenarioIds": [],
+      "findingIds": [],
+      "coverage": "planned"
+    },
+    {
+      "id": "REQ-013",
+      "text": "Um cadastro pendente de regularização não deve conseguir finalizar compras acessando rotas diretamente pela URL",
+      "scenarioIds": [
+        "SCN-015"
+      ],
+      "executedScenarioIds": [],
+      "findingIds": [],
+      "coverage": "planned"
+    },
+    {
+      "id": "REQ-014",
+      "text": "Uma conta ativa com credenciais válidas acessa a área logada",
+      "scenarioIds": [
+        "SCN-001",
+        "SCN-016"
+      ],
+      "executedScenarioIds": [
+        "SCN-001",
+        "SCN-016"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    }
+  ],
+  "autoRecommendations": [
+    "2 requirement(s) have scenarios that were not executed: REQ-012, REQ-013.",
+    "3 critical/high defect(s) open: release is not recommended until they are fixed or formally accepted.",
+    "4 open question(s) need an answer from product/development: FND-001, FND-002, FND-007, FND-012."
+  ],
+  "runSha256": "2fd07b3e2c817a87b414a52547009127b34e38ab3a4541793608103a11a3613c"
+}

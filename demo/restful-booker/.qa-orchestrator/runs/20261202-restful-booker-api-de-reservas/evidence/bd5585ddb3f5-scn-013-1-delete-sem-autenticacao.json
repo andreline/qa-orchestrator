@@ -1,0 +1,43 @@
+{
+  "runner": "qa-api-runner",
+  "executedAt": "2026-12-02T19:12:15.387Z",
+  "environment": "restful-booker",
+  "scenario": "SCN-013",
+  "name": "DELETE sem autenticação",
+  "request": {
+    "method": "DELETE",
+    "url": "https://restful-booker.herokuapp.com/booking/640",
+    "headers": {},
+    "body": null
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-length": "9",
+      "content-type": "text/plain; charset=utf-8",
+      "date": "Wed, 02 Dec 2026 19:12:15 GMT",
+      "etag": "W/\"9-PatfYBLj4Um1qTm5zrukoLhNyPU\"",
+      "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+      "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=nkkAQsFT%2FBK6Jlixfc9epJrDWhU7qZjEEpPYih5Mar0%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1796238735\"}],\"max_age\":3600}",
+      "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=nkkAQsFT%2FBK6Jlixfc9epJrDWhU7qZjEEpPYih5Mar0%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796238735\"",
+      "server": "Heroku",
+      "via": "1.1 heroku-router",
+      "x-powered-by": "Express"
+    },
+    "body": "Forbidden",
+    "elapsedMs": 171
+  },
+  "assertions": [
+    {
+      "name": "status",
+      "ok": true,
+      "expected": [
+        401,
+        403
+      ],
+      "actual": 403
+    }
+  ],
+  "passed": true,
+  "captured": {}
+}

@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "login.spec.ts › Login · validações do formulário › [SCN-003] Senha incorreta informa claramente que a senha está incorreta",
+  "file": "login.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 5912,
+    "startTime": "2026-12-01T20:13:49.897Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByTestId('login-msg-erro-geral')\nExpected pattern: /senha/i\nReceived string:  \"Usuário não encontrado\"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toContainText\" with timeout 5000ms\n  - waiting for getByTestId('login-msg-erro-geral')\n    14 × locator resolved to <p class=\"text-sm text-danger\" data-testid=\"login-msg-erro-geral\">Usuário não encontrado</p>\n       - unexpected value \"Usuário não encontrado\"\n\n\n  67 |     await entrar(page, contas.sucesso, 'SenhaIncorreta#1');\n  68 |     await expect(mensagemErro(page)).toBeVisible();\n> 69 |     await expect(mensagemErro(page)).toContainText(/senha/i);\n     |                                      ^\n  70 |   });\n  71 |\n  72 |   test('[SCN-004] E-mail com espaços no início e no fim é tratado pela validação', async ({ page }) => {\n    at <project>\\tests\\login.spec.ts:69:38"
+  ]
+}

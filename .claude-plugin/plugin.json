@@ -1,0 +1,31 @@
+{
+  "name": "qa-orchestrator",
+  "displayName": "QA Orchestrator",
+  "version": "0.2.0",
+  "description": "AI-assisted software quality engineering for Claude Code: requirements analysis, risk, test strategy, execution with evidence, defect triage, independent audit, traceability and quality reports.",
+  "author": {
+    "name": "Andreline Lira",
+    "url": "https://github.com/andreline"
+  },
+  "homepage": "https://github.com/andreline/qa-orchestrator",
+  "repository": "https://github.com/andreline/qa-orchestrator",
+  "keywords": [
+    "qa",
+    "quality-engineering",
+    "testing",
+    "playwright",
+    "test-automation",
+    "traceability",
+    "evidence"
+  ],
+  "userConfig": {
+    "github_token": {
+      "type": "string",
+      "title": "GitHub token (optional)",
+      "description": "Read-only token used to fetch GitHub issues as requirement sources. Leave empty for public repositories.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "license": "MIT"
+}

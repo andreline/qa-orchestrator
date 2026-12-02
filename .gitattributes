@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.zip binary
+# evidence must stay byte-identical (SHA-256 is recorded in run.json)
+**/.qa-orchestrator/runs/*/evidence/** -text -diff

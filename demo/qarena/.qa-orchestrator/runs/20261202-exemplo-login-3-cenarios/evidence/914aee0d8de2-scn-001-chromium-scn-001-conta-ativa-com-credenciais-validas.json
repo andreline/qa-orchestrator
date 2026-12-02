@@ -1,0 +1,15 @@
+{
+  "runner": "playwright",
+  "test": "exemplo.spec.ts › [SCN-001] Conta ativa com credenciais válidas acessa a área logada",
+  "file": "exemplo.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "expected",
+  "result": {
+    "status": "passed",
+    "durationMs": 4217,
+    "startTime": "2026-12-02T19:23:53.879Z",
+    "retry": 0
+  },
+  "errors": []
+}

@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Cadastro › [SCN-007] A tecla Tab percorre os campos na ordem visual do formulário",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 1131,
+    "startTime": "2026-12-01T20:15:01.075Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 3\n+ Received  + 3\n\n  Array [\n    \"cadastro-input-nome\",\n+   \"cadastro-input-telefone\",\n    \"cadastro-input-email\",\n+   \"cadastro-input-confirmar-senha\",\n    \"cadastro-input-cpf\",\n-   \"cadastro-input-telefone\",\n    \"cadastro-input-senha\",\n-   \"cadastro-input-confirmar-senha\",\n-   \"cadastro-checkbox-termos\",\n+   \"header-logo\",\n  ]\n\n  106 |       percorrida.push(await page.evaluate(() => (document.activeElement as HTMLElement)?.dataset?.testid ?? '(outro)'));\n  107 |     }\n> 108 |     expect(percorrida).toEqual(visual);\n      |                        ^\n  109 |   });\n  110 | });\n  111 |\n    at <project>\\tests\\compras-admin.spec.ts:108:24"
+  ]
+}

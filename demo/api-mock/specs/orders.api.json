@@ -1,0 +1,13 @@
+{
+  "baseUrl": "http://127.0.0.1:4010",
+  "requests": [
+    { "scenario": "SCN-001", "name": "health check", "method": "GET", "path": "/health", "expect": { "status": 200, "jsonPath": { "$.status": "ok" }, "maxMs": 2000 } },
+    { "scenario": "SCN-002", "name": "list products", "method": "GET", "path": "/products", "expect": { "status": 200, "jsonPathExists": ["$[0].sku", "$[0].name", "$[0].price"] } },
+    { "scenario": "SCN-003", "name": "create order", "method": "POST", "path": "/orders", "json": { "sku": "BOOK-001", "quantity": 2 }, "expect": { "status": 201, "jsonPath": { "$.quantity": 2, "$.total": 50 }, "jsonPathExists": ["$.id"] }, "capture": { "orderId": "$.id" } },
+    { "scenario": "SCN-006", "name": "read created order", "method": "GET", "path": "/orders/{{orderId}}", "expect": { "status": 200, "jsonPath": { "$.sku": "BOOK-001" } } },
+    { "scenario": "SCN-006", "name": "unknown order is 404", "method": "GET", "path": "/orders/ord-999999", "expect": { "status": 404 } },
+    { "scenario": "SCN-004", "name": "unknown sku is rejected", "method": "POST", "path": "/orders", "json": { "sku": "NOPE-000", "quantity": 1 }, "expect": { "status": 422 } },
+    { "scenario": "SCN-005", "name": "quantity zero is rejected", "method": "POST", "path": "/orders", "json": { "sku": "BOOK-001", "quantity": 0 }, "expect": { "status": 422 } },
+    { "scenario": "SCN-005", "name": "negative quantity is rejected", "method": "POST", "path": "/orders", "json": { "sku": "BOOK-001", "quantity": -3 }, "expect": { "status": 422 } }
+  ]
+}

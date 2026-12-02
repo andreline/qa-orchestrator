@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Cadastro › [SCN-004] Senha e confirmação diferentes impedem o cadastro",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 4744,
+    "startTime": "2026-12-01T20:14:45.646Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: conta criada com senha e confirmação diferentes\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true\n\n  74 |     const criadaComSenha = await contaFoiCriada(page, d.email, d.senha);\n  75 |     const criadaComConfirmacao = await contaFoiCriada(page, d.email, 'Outra@123456');\n> 76 |     expect(criadaComSenha || criadaComConfirmacao, 'conta criada com senha e confirmação diferentes').toBe(false);\n     |                                                                                                       ^\n  77 |   });\n  78 |\n  79 |   test('[SCN-005] Telefone celular com nono dígito é aceito por completo', async ({ page }) => {\n    at <project>\\tests\\compras-admin.spec.ts:76:103"
+  ]
+}

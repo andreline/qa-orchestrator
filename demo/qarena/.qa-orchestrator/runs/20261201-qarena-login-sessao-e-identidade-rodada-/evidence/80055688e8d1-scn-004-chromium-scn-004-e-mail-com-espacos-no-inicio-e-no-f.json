@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "login.spec.ts › Login · validações do formulário › [SCN-004] E-mail com espaços no início e no fim é tratado pela validação",
+  "file": "login.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 6684,
+    "startTime": "2026-12-01T20:13:56.585Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).not.toHaveText(expected) failed\n\nLocator:  getByTestId('login-msg-erro-geral')\nExpected: not \"Usuário não encontrado\"\nReceived: \"Usuário não encontrado\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"not toHaveText\" with timeout 5000ms\n  - waiting for getByTestId('login-msg-erro-geral')\n    14 × locator resolved to <p class=\"text-sm text-danger\" data-testid=\"login-msg-erro-geral\">Usuário não encontrado</p>\n       - unexpected value \"Usuário não encontrado\"\n\n\n  76 |     // Inaceitável: tratar uma conta existente como \"não encontrada\".\n  77 |     const autenticou = /\\/app$/.test(page.url());\n> 78 |     if (!autenticou) await expect(mensagemErro(page)).not.toHaveText('Usuário não encontrado');\n     |                                                           ^\n  79 |   });\n  80 |\n  81 |   test('[SCN-005] Botão Entrar fica desabilitado com e-mail e senha vazios', async ({ page }) => {\n    at <project>\\tests\\login.spec.ts:78:59"
+  ]
+}

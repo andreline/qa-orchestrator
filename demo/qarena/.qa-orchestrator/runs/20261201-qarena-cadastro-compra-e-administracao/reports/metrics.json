@@ -1,0 +1,1638 @@
+{
+  "generatedFrom": {
+    "runId": "20261201-qarena-cadastro-compra-e-administracao",
+    "updatedAt": "2026-12-02T19:20:08.025Z"
+  },
+  "verdict": {
+    "code": "not-ready",
+    "label": "Não liberar",
+    "reason": "Há defeitos críticos/altos abertos ou cenários bloqueados."
+  },
+  "totals": {
+    "requirements": 31,
+    "risks": 6,
+    "scenarios": 32,
+    "executions": 32,
+    "findings": 27,
+    "evidenceFiles": 98
+  },
+  "statusCount": {
+    "passed": 4,
+    "failed": 28,
+    "blocked": 0,
+    "skipped": 0,
+    "not_run": 0
+  },
+  "executed": 32,
+  "passRate": 12.5,
+  "executionRate": 100,
+  "requirementCoverage": 96.8,
+  "reqCoverage": {
+    "not_covered": 1,
+    "planned": 0,
+    "partially_verified": 0,
+    "verified": 3,
+    "failing": 27
+  },
+  "findingsByKind": {
+    "defect": 27,
+    "risk": 0,
+    "question": 0,
+    "improvement": 0,
+    "environment": 0
+  },
+  "defectsBySeverity": {
+    "critical": 3,
+    "high": 8,
+    "medium": 8,
+    "low": 8
+  },
+  "defectsByPriority": {
+    "P1": 9,
+    "P2": 10,
+    "P3": 8
+  },
+  "automationCount": {
+    "automated": 0,
+    "manual": 32
+  },
+  "documentationCount": {
+    "documented": 0,
+    "undocumented": 32
+  },
+  "securityFindings": {
+    "question": 0,
+    "risk": 0,
+    "vulnerability": 3
+  },
+  "risksByLevel": {
+    "high": 4,
+    "medium": 2,
+    "low": 0
+  },
+  "scenarioTypes": {
+    "functional": 10,
+    "negative": 11,
+    "boundary": 4,
+    "accessibility": 1,
+    "security": 4,
+    "regression": 2
+  },
+  "layers": {
+    "web": 32
+  },
+  "blockers": [],
+  "scenarios": [
+    {
+      "id": "SCN-001",
+      "key": "89baa7770c4349ee",
+      "title": "Cadastro com dados válidos é concluído e a conta consegue entrar",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "novo usuário",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-001",
+      "evidenceCount": 2,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "passed",
+          "executionId": "EXE-001"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-002",
+      "key": "dc352de19edc56f1",
+      "title": "Cadastro sem aceite dos termos não é concluído",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-002",
+      "evidenceCount": 4,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-002"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-003",
+      "key": "29aa91c115bd2950",
+      "title": "CPF com dígito verificador inválido é recusado",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-003",
+      "evidenceCount": 4,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-003"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-004",
+      "key": "2e0cce2987bea544",
+      "title": "Senha e confirmação diferentes impedem o cadastro",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-004",
+      "evidenceCount": 4,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-004"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-005",
+      "key": "1214cccf9ee33885",
+      "title": "Telefone celular com nono dígito é aceito por completo",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-005",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-005"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-006",
+      "key": "6dc2f065d2299928",
+      "title": "Mensagem de sucesso não aparece quando o cadastro não é concluído",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-006",
+      "evidenceCount": 4,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-006"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-007",
+      "key": "527fcad334d9de59",
+      "title": "A tecla Tab percorre os campos na ordem visual do formulário",
+      "type": "accessibility",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-007",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-007"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-008",
+      "key": "137348f8eb6aebb6",
+      "title": "Diminuir a quantidade não deixa o item abaixo de 1",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-008",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-008"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-009",
+      "key": "a4ff690f0c1d05d3",
+      "title": "Total do carrinho é a soma de preço × quantidade de cada item",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-009"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-009",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-009"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-010",
+      "key": "7cd691e2ab0a8bc2",
+      "title": "Contador do carrinho acompanha a remoção de um item",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-010"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-010",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-010"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-011",
+      "key": "fa5f36e52119f199",
+      "title": "Carrinho é exclusivo de cada conta",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-011"
+      ],
+      "riskIds": [
+        "RSK-003"
+      ],
+      "profile": "duas contas",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-011",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-011"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-012",
+      "key": "0b5ecbcb084fb0c6",
+      "title": "Campo de quantidade aceita apenas números",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-012"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-012",
+      "evidenceCount": 2,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "passed",
+          "executionId": "EXE-012"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-013",
+      "key": "09af36ba0e0b07e3",
+      "title": "Cupom QA10 concede exatamente 10% sobre o subtotal",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-013"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-013",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-013"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-014",
+      "key": "e2e697928ef15f90",
+      "title": "Cupom fora da validade não é aceito",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-014"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-014",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-014"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-015",
+      "key": "5634e7fafe4c9488",
+      "title": "Código do cupom é reconhecido em letras minúsculas",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-015"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-015",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-015"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-016",
+      "key": "4b68eff747ee2ecf",
+      "title": "Cupom inexistente mostra mensagem clara de código não encontrado",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-016"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-016",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-016"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-017",
+      "key": "8795cd3794d0edb0",
+      "title": "Remover o cupom devolve o total ao valor sem desconto",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-017"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-017",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-017"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-018",
+      "key": "18d1440a7b61aa7a",
+      "title": "Compra não é concluída com saldo de créditos insuficiente",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-018"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-018",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-018"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-019",
+      "key": "930b4f18f78d5d30",
+      "title": "Duplo clique em finalizar cria apenas um pedido",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-019"
+      ],
+      "riskIds": [
+        "RSK-006"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-019",
+      "evidenceCount": 2,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "passed",
+          "executionId": "EXE-019"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-020",
+      "key": "12ffaa7654ae52e8",
+      "title": "Lista mostra apenas os pedidos do usuário logado",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-020"
+      ],
+      "riskIds": [
+        "RSK-003"
+      ],
+      "profile": "duas contas",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-020",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-020"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-021",
+      "key": "99e740f613ce3b72",
+      "title": "Pedidos aparecem do mais recente para o mais antigo",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-021"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-021",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-021"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-022",
+      "key": "9545ba56539cbbfb",
+      "title": "Valor do pedido é o total pago, já com o desconto do cupom",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-022"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-022",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-022"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-023",
+      "key": "1169ac5c54aa8fd1",
+      "title": "Filtro por status mostra apenas pedidos com aquele status",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-023"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-023",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-023"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-024",
+      "key": "f9e0aac369241b49",
+      "title": "Cliente não acessa a área administrativa pela URL",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-024"
+      ],
+      "riskIds": [
+        "RSK-004"
+      ],
+      "profile": "cliente",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-024",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-024"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-025",
+      "key": "d42684257a4aaefe",
+      "title": "Usuário sem permissão não acessa a área administrativa pela URL",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-024"
+      ],
+      "riskIds": [
+        "RSK-004"
+      ],
+      "profile": "sem permissão",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-025",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-025"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-026",
+      "key": "9369dd8d3c5f48fe",
+      "title": "Edição do administrador reflete para os clientes",
+      "type": "regression",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-025"
+      ],
+      "riskIds": [
+        "RSK-005"
+      ],
+      "profile": "admin → cliente",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-026",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-026"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-027",
+      "key": "cd1aafbef2333adb",
+      "title": "Preço negativo não é aceito",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-026"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-027",
+      "evidenceCount": 4,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-027"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-028",
+      "key": "2c9b910424a92888",
+      "title": "Estoque aceita apenas números",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-027"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-028",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-028"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-029",
+      "key": "c253d8dcabceb72f",
+      "title": "URL de imagem inválida é validada ou o card usa imagem alternativa",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-028"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-029",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "passed",
+          "executionId": "EXE-029"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-030",
+      "key": "43022f74944dbfab",
+      "title": "Marcar produto como fora de estoque remove o item do carrinho do cliente",
+      "type": "regression",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-029"
+      ],
+      "riskIds": [
+        "RSK-005"
+      ],
+      "profile": "admin → cliente",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-030",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-030"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-031",
+      "key": "b435b2e76e8a1a7e",
+      "title": "Excluir produto pede confirmação antes de excluir",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-030"
+      ],
+      "riskIds": [
+        "RSK-006"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-031",
+      "evidenceCount": 4,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-031"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    },
+    {
+      "id": "SCN-032",
+      "key": "9d04af909276878b",
+      "title": "Painel resumo atualiza imediatamente após uma edição",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-031"
+      ],
+      "riskIds": [
+        "RSK-005"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-032",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-032"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "text": "O cadastro só deve ser concluído quando o aceite dos termos estiver marcado",
+      "scenarioIds": [
+        "SCN-001",
+        "SCN-002"
+      ],
+      "executedScenarioIds": [
+        "SCN-001",
+        "SCN-002"
+      ],
+      "findingIds": [
+        "FND-001"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-002",
+      "text": "O CPF informado deve ser validado pelo dígito verificador",
+      "scenarioIds": [
+        "SCN-001",
+        "SCN-003"
+      ],
+      "executedScenarioIds": [
+        "SCN-001",
+        "SCN-003"
+      ],
+      "findingIds": [
+        "FND-002"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-003",
+      "text": "A senha e a confirmação de senha devem ser idênticas",
+      "scenarioIds": [
+        "SCN-001",
+        "SCN-004"
+      ],
+      "executedScenarioIds": [
+        "SCN-001",
+        "SCN-004"
+      ],
+      "findingIds": [
+        "FND-003"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-004",
+      "text": "O telefone deve aceitar corretamente números de celular com nono dígito",
+      "scenarioIds": [
+        "SCN-005"
+      ],
+      "executedScenarioIds": [
+        "SCN-005"
+      ],
+      "findingIds": [
+        "FND-004"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-005",
+      "text": "O sistema deve avisar quando o e-mail informado já estiver cadastrado",
+      "scenarioIds": [],
+      "executedScenarioIds": [],
+      "findingIds": [
+        "FND-005"
+      ],
+      "coverage": "not_covered"
+    },
+    {
+      "id": "REQ-006",
+      "text": "Mensagens de sucesso só devem aparecer quando o cadastro for realmente concluído",
+      "scenarioIds": [
+        "SCN-006"
+      ],
+      "executedScenarioIds": [
+        "SCN-006"
+      ],
+      "findingIds": [
+        "FND-005"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-007",
+      "text": "A navegação por Tab entre os campos deve seguir a ordem visual do formulário",
+      "scenarioIds": [
+        "SCN-007"
+      ],
+      "executedScenarioIds": [
+        "SCN-007"
+      ],
+      "findingIds": [
+        "FND-006"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-008",
+      "text": "A quantidade mínima de um item no carrinho deve ser 1, para remover use o botão de remover",
+      "scenarioIds": [
+        "SCN-008"
+      ],
+      "executedScenarioIds": [
+        "SCN-008"
+      ],
+      "findingIds": [
+        "FND-009"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-009",
+      "text": "O valor total do carrinho deve ser a soma de cada item multiplicado pela quantidade escolhida",
+      "scenarioIds": [
+        "SCN-009"
+      ],
+      "executedScenarioIds": [
+        "SCN-009"
+      ],
+      "findingIds": [
+        "FND-007"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-010",
+      "text": "O contador de itens do carrinho deve refletir corretamente o que está no carrinho, inclusive depois de remover um item",
+      "scenarioIds": [
+        "SCN-010"
+      ],
+      "executedScenarioIds": [
+        "SCN-010"
+      ],
+      "findingIds": [
+        "FND-010"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-011",
+      "text": "O carrinho deve ser exclusivo de cada conta logada",
+      "scenarioIds": [
+        "SCN-011"
+      ],
+      "executedScenarioIds": [
+        "SCN-011"
+      ],
+      "findingIds": [
+        "FND-008"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-012",
+      "text": "O campo de quantidade deve aceitar apenas números",
+      "scenarioIds": [
+        "SCN-012"
+      ],
+      "executedScenarioIds": [
+        "SCN-012"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-013",
+      "text": "O cupom QA10 deve conceder exatamente 10% de desconto sobre o subtotal",
+      "scenarioIds": [
+        "SCN-013"
+      ],
+      "executedScenarioIds": [
+        "SCN-013"
+      ],
+      "findingIds": [
+        "FND-012"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-014",
+      "text": "Cupons fora do prazo de validade não devem ser aceitos",
+      "scenarioIds": [
+        "SCN-014"
+      ],
+      "executedScenarioIds": [
+        "SCN-014"
+      ],
+      "findingIds": [
+        "FND-013"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-015",
+      "text": "O código do cupom deve ser reconhecido independente de estar em maiúsculas ou minúsculas",
+      "scenarioIds": [
+        "SCN-015"
+      ],
+      "executedScenarioIds": [
+        "SCN-015"
+      ],
+      "findingIds": [
+        "FND-015"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-016",
+      "text": "Um cupom inválido deve exibir uma mensagem clara informando que o código não foi encontrado",
+      "scenarioIds": [
+        "SCN-016"
+      ],
+      "executedScenarioIds": [
+        "SCN-016"
+      ],
+      "findingIds": [
+        "FND-016"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-017",
+      "text": "Remover o cupom aplicado deve retornar o total ao valor original, sem desconto",
+      "scenarioIds": [
+        "SCN-017"
+      ],
+      "executedScenarioIds": [
+        "SCN-017"
+      ],
+      "findingIds": [
+        "FND-014"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-018",
+      "text": "A compra não deve ser concluída se o saldo de créditos QA for insuficiente",
+      "scenarioIds": [
+        "SCN-018"
+      ],
+      "executedScenarioIds": [
+        "SCN-018"
+      ],
+      "findingIds": [
+        "FND-011"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-019",
+      "text": "O botão de finalizar compra deve impedir o envio duplicado do mesmo pedido",
+      "scenarioIds": [
+        "SCN-019"
+      ],
+      "executedScenarioIds": [
+        "SCN-019"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-020",
+      "text": "A lista de pedidos deve mostrar apenas os pedidos do usuário logado",
+      "scenarioIds": [
+        "SCN-020"
+      ],
+      "executedScenarioIds": [
+        "SCN-020"
+      ],
+      "findingIds": [
+        "FND-017"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-021",
+      "text": "Os pedidos devem aparecer do mais recente para o mais antigo",
+      "scenarioIds": [
+        "SCN-021"
+      ],
+      "executedScenarioIds": [
+        "SCN-021"
+      ],
+      "findingIds": [
+        "FND-019"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-022",
+      "text": "O valor exibido em cada pedido deve ser o total pago, já considerando o desconto do cupom",
+      "scenarioIds": [
+        "SCN-022"
+      ],
+      "executedScenarioIds": [
+        "SCN-022"
+      ],
+      "findingIds": [
+        "FND-018"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-023",
+      "text": "O filtro por status deve mostrar apenas pedidos com aquele status",
+      "scenarioIds": [
+        "SCN-023"
+      ],
+      "executedScenarioIds": [
+        "SCN-023"
+      ],
+      "findingIds": [
+        "FND-020"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-024",
+      "text": "Somente usuários com perfil de administrador devem conseguir acessar a área administrativa, inclusive por acesso direto pela URL",
+      "scenarioIds": [
+        "SCN-024",
+        "SCN-025"
+      ],
+      "executedScenarioIds": [
+        "SCN-024",
+        "SCN-025"
+      ],
+      "findingIds": [
+        "FND-021"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-025",
+      "text": "Uma edição feita pelo administrador deve refletir para todos os usuários do sistema",
+      "scenarioIds": [
+        "SCN-026"
+      ],
+      "executedScenarioIds": [
+        "SCN-026"
+      ],
+      "findingIds": [
+        "FND-022"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-026",
+      "text": "O campo de preço não deve aceitar valores negativos",
+      "scenarioIds": [
+        "SCN-027"
+      ],
+      "executedScenarioIds": [
+        "SCN-027"
+      ],
+      "findingIds": [
+        "FND-023"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-027",
+      "text": "O campo de estoque deve aceitar apenas números",
+      "scenarioIds": [
+        "SCN-028"
+      ],
+      "executedScenarioIds": [
+        "SCN-028"
+      ],
+      "findingIds": [
+        "FND-026"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-028",
+      "text": "Uma URL de imagem inválida deve ser validada, ou o card deve ter uma imagem alternativa quando a imagem falha",
+      "scenarioIds": [
+        "SCN-029"
+      ],
+      "executedScenarioIds": [
+        "SCN-029"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-029",
+      "text": "Marcar um produto como fora de estoque deve remover o item do carrinho de quem já tinha adicionado",
+      "scenarioIds": [
+        "SCN-030"
+      ],
+      "executedScenarioIds": [
+        "SCN-030"
+      ],
+      "findingIds": [
+        "FND-024"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-030",
+      "text": "Excluir um produto pela listagem deve pedir confirmação antes de excluir de verdade",
+      "scenarioIds": [
+        "SCN-031"
+      ],
+      "executedScenarioIds": [
+        "SCN-031"
+      ],
+      "findingIds": [
+        "FND-025"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-031",
+      "text": "O painel resumo do topo deve atualizar imediatamente depois de qualquer edição",
+      "scenarioIds": [
+        "SCN-032"
+      ],
+      "executedScenarioIds": [
+        "SCN-032"
+      ],
+      "findingIds": [
+        "FND-027"
+      ],
+      "coverage": "failing"
+    }
+  ],
+  "autoRecommendations": [
+    {
+      "code": "uncovered",
+      "n": 1,
+      "ids": "REQ-005"
+    },
+    {
+      "code": "severe-defects",
+      "n": 11
+    }
+  ],
+  "language": "pt-BR",
+  "autoRecommendationsText": [
+    "1 requisito(s) ainda sem cenário: REQ-005.",
+    "11 defeito(s) crítico(s)/alto(s) aberto(s): a liberação não é recomendada até a correção ou aceite formal."
+  ],
+  "runSha256": "d37abdd0136bef1d5ce3bfe1f6f0ceeb96e778f11be6e0da7b126c1b1ef1531f"
+}

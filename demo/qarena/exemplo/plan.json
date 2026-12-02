@@ -1,0 +1,13 @@
+{
+  "requirements": [
+    { "text": "Uma conta ativa com credenciais válidas acessa a área logada", "source": "requisitos/Login (implícito)" },
+    { "text": "Usuário com status bloqueado não deve conseguir acessar o sistema", "source": "requisitos/Login #1" },
+    { "text": "Uma conta suspensa deve ser barrada no login, com uma mensagem clara explicando o motivo", "source": "requisitos/Login #7" }
+  ],
+  "scenarios": [
+    { "title": "Conta ativa com credenciais válidas acessa a área logada", "type": "functional", "priority": "P1", "requirementIds": ["REQ-001"], "profile": "sucesso", "state": "deslogado", "expected": "Redireciona para /app com saudação e número da conta" },
+    { "title": "Conta bloqueada é barrada no login", "type": "negative", "priority": "P1", "requirementIds": ["REQ-002"], "profile": "bloqueado",
+      "steps": "1. Abrir /login\n2. Entrar com a conta pública 'bloqueado'\n3. Clicar em Entrar", "expected": "Acesso negado; permanece em /login" },
+    { "title": "Exploratório: mensagem de conta suspensa é clara para o usuário", "type": "exploratory", "priority": "P3", "requirementIds": ["REQ-003"], "profile": "suspenso" }
+  ]
+}

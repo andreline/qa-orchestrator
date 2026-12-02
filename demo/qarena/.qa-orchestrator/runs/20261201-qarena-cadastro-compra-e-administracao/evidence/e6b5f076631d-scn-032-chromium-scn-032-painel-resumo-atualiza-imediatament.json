@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Área Administrativa › com administrador › [SCN-032] Painel resumo atualiza imediatamente após uma edição",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 7321,
+    "startTime": "2026-12-01T20:17:13.842Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toHaveText(expected) failed\n\nLocator:  getByTestId('admin-resumo-sem-estoque')\nExpected: \"3\"\nReceived: \"2\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveText\" with timeout 5000ms\n  - waiting for getByTestId('admin-resumo-sem-estoque')\n    14 × locator resolved to <p data-testid=\"admin-resumo-sem-estoque\" class=\"mt-1 font-mono text-2xl text-danger\">2</p>\n       - unexpected value \"2\"\n\n\n  401 |       await page.getByTestId('admin-btn-alternar-estoque-mochila-qarena').click();\n  402 |       await page.waitForTimeout(400);\n> 403 |       await expect(page.getByTestId('admin-resumo-sem-estoque')).toHaveText(String(antes + 1));\n      |                                                                  ^\n  404 |     });\n  405 |   });\n  406 | });\n    at <project>\\tests\\compras-admin.spec.ts:403:66"
+  ]
+}

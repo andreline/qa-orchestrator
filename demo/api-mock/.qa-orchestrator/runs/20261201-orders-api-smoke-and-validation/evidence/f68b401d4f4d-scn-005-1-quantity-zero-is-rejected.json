@@ -1,0 +1,46 @@
+{
+  "runner": "qa-api-runner",
+  "executedAt": "2026-12-01T20:15:38.655Z",
+  "environment": "local",
+  "scenario": "SCN-005",
+  "name": "quantity zero is rejected",
+  "request": {
+    "method": "POST",
+    "url": "http://127.0.0.1:4010/orders",
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "sku": "BOOK-001",
+      "quantity": 0
+    }
+  },
+  "response": {
+    "status": 201,
+    "headers": {
+      "connection": "keep-alive",
+      "content-type": "application/json",
+      "date": "Tue, 01 Dec 2026 20:15:38 GMT",
+      "keep-alive": "timeout=5",
+      "transfer-encoding": "chunked"
+    },
+    "body": {
+      "id": "ord-2",
+      "sku": "BOOK-001",
+      "quantity": 0,
+      "total": 0,
+      "status": "created"
+    },
+    "elapsedMs": 5
+  },
+  "assertions": [
+    {
+      "name": "status",
+      "ok": false,
+      "expected": 422,
+      "actual": 201
+    }
+  ],
+  "passed": false,
+  "captured": {}
+}

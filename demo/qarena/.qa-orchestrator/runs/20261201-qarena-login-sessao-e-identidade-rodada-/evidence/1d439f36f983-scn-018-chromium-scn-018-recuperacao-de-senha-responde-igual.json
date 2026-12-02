@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "identidade-sessao.spec.ts › Identidade · enumeração de contas e normalização (OWASP WSTG-IDNT-04) › [SCN-018] Recuperação de senha responde igual para e-mail existente e inexistente",
+  "file": "identidade-sessao.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 4712,
+    "startTime": "2026-12-01T20:13:18.419Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"Esqueci minha senha Informe o e-mail da sua conta para receber um link de recuperação. Enviamos um link de recuperação para o seu e-mail. Confira sua caixa de entrada. Abrir caixa de entrada Voltar para o login\"\nReceived: \"Esqueci minha senha Informe o e-mail da sua conta para receber um link de recuperação. E-mail não cadastrado. Voltar para o login\"\n\n  33 |     const existente = await resposta(contas.sucesso, 'recuperacao-conta-existente');\n  34 |     const inexistente = await resposta('conta.que.nao.existe@qazero.com', 'recuperacao-conta-inexistente');\n> 35 |     expect(inexistente).toBe(existente);\n     |                         ^\n  36 |   });\n  37 |\n  38 |   test('[SCN-019] Cadastro com e-mail já existente avisa o usuário', async ({ page }) => {\n    at <project>\\tests\\identidade-sessao.spec.ts:35:25"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Cupom e Checkout › [SCN-016] Cupom inexistente mostra mensagem clara de código não encontrado",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 6968,
+    "startTime": "2026-12-01T20:15:47.738Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toBeVisible() failed\n\nLocator: locator('main, [data-testid^=\"toast\"]').getByText(/n[ãa]o encontrado|inv[áa]lido/i).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" with timeout 5000ms\n  - waiting for locator('main, [data-testid^=\"toast\"]').getByText(/n[ãa]o encontrado|inv[áa]lido/i).first()\n\n\n  212 |     await irParaCheckout(page);\n  213 |     await aplicarCupom(page, 'CUPOMQUENAOEXISTE');\n> 214 |     await expect(page.locator('main, [data-testid^=\"toast\"]').getByText(/n[ãa]o encontrado|inv[áa]lido/i).first()).toBeVisible();\n      |                                                                                                                    ^\n  215 |     await expect(page.getByTestId('checkout-cupom-aplicado')).toHaveCount(0);\n  216 |   });\n  217 |\n    at <project>\\tests\\compras-admin.spec.ts:214:116"
+  ]
+}

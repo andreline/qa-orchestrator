@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Meus Pedidos › [SCN-023] Filtro por status mostra apenas pedidos com aquele status",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 1530,
+    "startTime": "2026-12-01T20:16:22.277Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(received).toMatch(expected)\n\nExpected pattern: /Entregue/\nReceived string:  \"PED-1003·\n12/05/2026, 13:05·\nEnviado\nMochila QArena x1\nTotal\nR$ 149,90\"\n\n  289 |     const textos = await page.locator('[data-testid^=\"pedidos-item-\"]').allInnerTexts();\n  290 |     expect(textos.length).toBeGreaterThan(0);\n> 291 |     for (const t of textos) expect(t).toMatch(/Entregue/);\n      |                                       ^\n  292 |   });\n  293 | });\n  294 |\n    at <project>\\tests\\compras-admin.spec.ts:291:39"
+  ]
+}

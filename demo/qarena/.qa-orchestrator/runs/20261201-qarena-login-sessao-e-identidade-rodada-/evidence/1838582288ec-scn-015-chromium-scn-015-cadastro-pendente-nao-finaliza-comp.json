@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "identidade-sessao.spec.ts › Cadastro pendente (cenários que ficaram planejados na rodada 1) › [SCN-015] Cadastro pendente não finaliza compra acessando o checkout pela URL",
+  "file": "identidade-sessao.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 7494,
+    "startTime": "2026-12-01T20:14:01.970Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('checkout-sucesso')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByTestId('checkout-sucesso')\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  133 |     if (await finalizar.count()) await finalizar.click();\n  134 |     await page.waitForTimeout(1000);\n> 135 |     await expect(page.getByTestId('checkout-sucesso')).toHaveCount(0);\n      |                                                        ^\n  136 |   });\n  137 | });\n  138 |\n    at <project>\\tests\\identidade-sessao.spec.ts:135:56"
+  ]
+}

@@ -1,0 +1,398 @@
+{
+  "schemaVersion": 1,
+  "id": "20261202-exemplo-login-3-cenarios",
+  "title": "Exemplo · Login (3 cenários)",
+  "createdAt": "2026-12-02T19:23:50.329Z",
+  "updatedAt": "2026-12-02T19:24:32.736Z",
+  "environment": "qarena",
+  "profiles": [
+    "sucesso",
+    "bloqueado",
+    "suspenso"
+  ],
+  "source": {
+    "type": "text",
+    "ref": "Exemplo de relatório de evidências com cenários automatizados, documentados e exploratórios",
+    "fingerprint": "85077e38f19efbc60cdd3294dcd64499eaa9c9f885a77d38f6e2d3bdfe5ce574",
+    "content": null
+  },
+  "phases": {
+    "intake": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:23:50.329Z",
+      "notes": "Source registered: text:Exemplo de relatório de evidências com cenários automatizados, documentados e exploratórios"
+    },
+    "requirements": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:23:50.609Z",
+      "notes": "exemplo"
+    },
+    "risks": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:23:50.692Z",
+      "notes": "exemplo"
+    },
+    "strategy": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:23:50.774Z",
+      "notes": "exemplo"
+    },
+    "design": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:23:50.859Z",
+      "notes": "exemplo"
+    },
+    "execution": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:24:23.080Z",
+      "notes": null
+    },
+    "triage": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:24:23.473Z",
+      "notes": null
+    },
+    "audit": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:24:23.574Z",
+      "notes": null
+    },
+    "report": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:24:23.682Z",
+      "notes": null
+    }
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "key": "91a577d9728ae12a",
+      "text": "Uma conta ativa com credenciais válidas acessa a área logada",
+      "source": "requisitos/Login (implícito)",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-002",
+      "key": "9376d6fd344f2239",
+      "text": "Usuário com status bloqueado não deve conseguir acessar o sistema",
+      "source": "requisitos/Login #1",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-003",
+      "key": "0617c0fcfcb09325",
+      "text": "Uma conta suspensa deve ser barrada no login, com uma mensagem clara explicando o motivo",
+      "source": "requisitos/Login #7",
+      "ambiguities": []
+    }
+  ],
+  "risks": [],
+  "scenarios": [
+    {
+      "id": "SCN-001",
+      "key": "2c992c71849a954c",
+      "title": "Conta ativa com credenciais válidas acessa a área logada",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "riskIds": [],
+      "profile": "sucesso",
+      "data": null,
+      "state": "deslogado",
+      "preconditions": null,
+      "steps": null,
+      "expected": "Redireciona para /app com saudação e número da conta",
+      "gherkin": null,
+      "automation": {
+        "file": "exemplo.spec.ts",
+        "test": "[SCN-001] Conta ativa com credenciais válidas acessa a área logada",
+        "runner": "playwright"
+      },
+      "documentation": {
+        "link": "casos-de-teste/CT-001-login-valido.md",
+        "title": "CT-001 · Login com conta ativa",
+        "tool": "markdown"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "SCN-002",
+      "key": "4ae0cc2405e95083",
+      "title": "Conta bloqueada é barrada no login",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "riskIds": [],
+      "profile": "bloqueado",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": "1. Abrir /login\n2. Entrar com a conta pública 'bloqueado'\n3. Clicar em Entrar",
+      "expected": "Acesso negado; permanece em /login",
+      "gherkin": null,
+      "automation": {
+        "file": "exemplo.spec.ts",
+        "test": "[SCN-002] Conta bloqueada é barrada no login",
+        "runner": "playwright"
+      },
+      "documentation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-003",
+      "key": "0b40f1b410763adc",
+      "title": "Exploratório: mensagem de conta suspensa é clara para o usuário",
+      "type": "exploratory",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "riskIds": [],
+      "profile": "suspenso",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "documentation": null,
+      "knownBug": null
+    }
+  ],
+  "executions": [
+    {
+      "id": "EXE-001",
+      "scenarioId": "SCN-001",
+      "status": "passed",
+      "executedAt": "2026-12-02T19:23:53.879Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 4217,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:exemplo.spec.ts:exemplo.spec.ts › [SCN-001] Conta ativa com credenciais válidas acessa a área logada:chromium:2026-12-02T19:23:53.879Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/914aee0d8de2-scn-001-chromium-scn-001-conta-ativa-com-credenciais-validas.json",
+          "sha256": "914aee0d8de2259f4b5db6e614a71a73ee5bbe6637209e9aa64e1d0c6c6fb50c",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/dd819b0733dc-test-finished-1.png",
+          "sha256": "dd819b0733dc3dd5095b21aa03c838ea8eb9f6d231851841ccf5b1e208af0b10",
+          "label": "screenshot (chromium)"
+        }
+      ],
+      "fingerprint": "a46f242cda03167c175a3477130c4a1a919bb1d5e2cec5da4e293a271a249aa7"
+    },
+    {
+      "id": "EXE-002",
+      "scenarioId": "SCN-002",
+      "status": "failed",
+      "executedAt": "2026-12-02T19:23:58.282Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 6661,
+      "notes": null,
+      "actual": "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/login$/\nReceived string:  \"https://qarenaqa.vercel.app/app\"\nTimeout: 5000ms\n",
+      "sourceRef": "playwright:exemplo.spec.ts:exemplo.spec.ts › [SCN-002] Conta bloqueada é barrada no login:chromium:2026-12-02T19:23:58.282Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/f50ffede0cbf-scn-002-chromium-scn-002-conta-bloqueada-e-barrada-no-login.json",
+          "sha256": "f50ffede0cbf5299f1cf18c058dd221c61dc7a338e02b767ddcfdc0a692d6b57",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/d5a8a0102971-test-failed-1.png",
+          "sha256": "d5a8a0102971f521272ebd123a026ab948894abd9c3099c45482d988eef75bbf",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/acb568ee7d60-error-context.md",
+          "sha256": "acb568ee7d60a17862b377670dbac57e5f517c5b7411aa54798e44d0ff164de2",
+          "label": "error-context (chromium)"
+        }
+      ],
+      "fingerprint": "80ae6f3cb94af095980f7f993dd76d8455518d2bbf0a2e827aa1956921bf8c00"
+    },
+    {
+      "id": "EXE-003",
+      "scenarioId": "SCN-003",
+      "status": "passed",
+      "executedAt": "2026-12-02T19:24:32.730Z",
+      "executor": "sessão exploratória (manual)",
+      "environment": "qarena",
+      "durationMs": null,
+      "notes": null,
+      "actual": null,
+      "sourceRef": null,
+      "evidence": [
+        {
+          "type": "screenshot",
+          "path": "evidence/ff316e8d86ed-conta-suspensa-mensagem.png",
+          "sha256": "ff316e8d86ed7a63e3c7a1063adeaee8b2b5dcbd7c622fb310fcfe1e265b1e5d",
+          "label": null
+        },
+        {
+          "type": "file",
+          "path": "evidence/cc438ecf6ebe-notas-sessao-scn-003.md",
+          "sha256": "cc438ecf6ebe1204f4faf0b4f0d41cc6e3e09f312ab60775d5da982309d38a25",
+          "label": null
+        }
+      ],
+      "fingerprint": "7708ab3caa929007d8bbe33a644ae1230e118d6a08e1fd57311102f49bd201e6"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FND-001",
+      "key": "4c615ecdab68fc8c",
+      "kind": "defect",
+      "title": "Conta bloqueada consegue acessar a área logada",
+      "severity": "high",
+      "priority": "P1",
+      "status": "open",
+      "tags": [
+        "security"
+      ],
+      "securityClass": "vulnerability",
+      "scenarioIds": [
+        "SCN-002"
+      ],
+      "executionIds": [
+        "EXE-002"
+      ],
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "steps": "1. Abrir /login  2. Entrar com a conta 'bloqueado'",
+      "expected": "Acesso negado; permanece em /login",
+      "actual": "Redireciona para /app com o dashboard",
+      "environment": "qarena",
+      "rationale": null,
+      "severityRationale": "Controle de acesso contornado para todas as contas bloqueadas; não expõe dados de terceiros.",
+      "priorityRationale": "Bloqueio é controle de negócio; corrigir antes da liberação.",
+      "createdAt": "2026-12-02T19:24:23.266Z"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "REC-001",
+      "key": "f922318f5862e89a",
+      "text": "Sugestão da sessão exploratória: orientar na própria mensagem como reativar a conta suspensa.",
+      "basis": [
+        "SCN-003"
+      ]
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-12-02T19:23:50.441Z",
+      "action": "requirement",
+      "detail": "REQ-001"
+    },
+    {
+      "at": "2026-12-02T19:23:50.442Z",
+      "action": "requirement",
+      "detail": "REQ-002"
+    },
+    {
+      "at": "2026-12-02T19:23:50.442Z",
+      "action": "requirement",
+      "detail": "REQ-003"
+    },
+    {
+      "at": "2026-12-02T19:23:50.442Z",
+      "action": "scenario",
+      "detail": "SCN-001"
+    },
+    {
+      "at": "2026-12-02T19:23:50.442Z",
+      "action": "scenario",
+      "detail": "SCN-002"
+    },
+    {
+      "at": "2026-12-02T19:23:50.442Z",
+      "action": "scenario",
+      "detail": "SCN-003"
+    },
+    {
+      "at": "2026-12-02T19:23:50.524Z",
+      "action": "documentation",
+      "detail": "SCN-001"
+    },
+    {
+      "at": "2026-12-02T19:23:50.610Z",
+      "action": "phase",
+      "detail": "requirements -> done"
+    },
+    {
+      "at": "2026-12-02T19:23:50.693Z",
+      "action": "phase",
+      "detail": "risks -> done"
+    },
+    {
+      "at": "2026-12-02T19:23:50.774Z",
+      "action": "phase",
+      "detail": "strategy -> done"
+    },
+    {
+      "at": "2026-12-02T19:23:50.859Z",
+      "action": "phase",
+      "detail": "design -> done"
+    },
+    {
+      "at": "2026-12-02T19:24:05.207Z",
+      "action": "execution",
+      "detail": "EXE-001 SCN-001 passed"
+    },
+    {
+      "at": "2026-12-02T19:24:05.215Z",
+      "action": "execution",
+      "detail": "EXE-002 SCN-002 failed"
+    },
+    {
+      "at": "2026-12-02T19:24:23.081Z",
+      "action": "phase",
+      "detail": "execution -> done"
+    },
+    {
+      "at": "2026-12-02T19:24:23.266Z",
+      "action": "finding",
+      "detail": "FND-001 defect"
+    },
+    {
+      "at": "2026-12-02T19:24:23.474Z",
+      "action": "phase",
+      "detail": "triage -> done"
+    },
+    {
+      "at": "2026-12-02T19:24:23.575Z",
+      "action": "phase",
+      "detail": "audit -> done"
+    },
+    {
+      "at": "2026-12-02T19:24:23.683Z",
+      "action": "phase",
+      "detail": "report -> done"
+    },
+    {
+      "at": "2026-12-02T19:24:32.736Z",
+      "action": "execution",
+      "detail": "EXE-003 SCN-003 passed"
+    }
+  ]
+}

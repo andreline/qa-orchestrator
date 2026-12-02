@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Área Administrativa › com administrador › [SCN-030] Marcar produto como fora de estoque remove o item do carrinho do cliente",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 10177,
+    "startTime": "2026-12-01T20:16:59.927Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('carrinho-item-caneca-testado-em-producao')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByTestId('carrinho-item-caneca-testado-em-producao')\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  380 |       await page.goto('/app/carrinho');\n  381 |       await page.waitForTimeout(500);\n> 382 |       await expect(page.getByTestId('carrinho-item-caneca-testado-em-producao')).toHaveCount(0);\n      |                                                                                  ^\n  383 |     });\n  384 |\n  385 |     test('[SCN-031] Excluir produto pede confirmação antes de excluir', async ({ page }) => {\n    at <project>\\tests\\compras-admin.spec.ts:382:82"
+  ]
+}

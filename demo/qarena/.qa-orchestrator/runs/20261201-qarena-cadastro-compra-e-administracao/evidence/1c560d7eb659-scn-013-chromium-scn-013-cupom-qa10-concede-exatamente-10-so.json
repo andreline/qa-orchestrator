@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Cupom e Checkout › [SCN-013] Cupom QA10 concede exatamente 10% sobre o subtotal",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 1897,
+    "startTime": "2026-12-01T20:15:30.201Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(received).toBeCloseTo(expected, precision)\n\nExpected: 3.99\nReceived: 2\n\nExpected precision:    2\nExpected difference: < 0.005\nReceived difference:   1.9900000000000002\n\n  192 |     const subtotal = await valor(page, 'checkout-subtotal');\n  193 |     const desconto = Math.abs(await valor(page, 'checkout-desconto'));\n> 194 |     expect(desconto).toBeCloseTo(Math.round(subtotal * 10) / 100, 2);\n      |                      ^\n  195 |     expect(await valor(page, 'checkout-total')).toBeCloseTo(Math.round((subtotal - desconto) * 100) / 100, 2);\n  196 |   });\n  197 |\n    at <project>\\tests\\compras-admin.spec.ts:194:22"
+  ]
+}

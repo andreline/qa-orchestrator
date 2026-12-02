@@ -1,0 +1,249 @@
+{
+  "generatedFrom": {
+    "runId": "20261202-exemplo-login-3-cenarios",
+    "updatedAt": "2026-12-02T19:24:32.736Z"
+  },
+  "verdict": {
+    "code": "not-ready",
+    "label": "Não liberar",
+    "reason": "Há defeitos críticos/altos abertos ou cenários bloqueados."
+  },
+  "totals": {
+    "requirements": 3,
+    "risks": 0,
+    "scenarios": 3,
+    "executions": 3,
+    "findings": 1,
+    "evidenceFiles": 7
+  },
+  "statusCount": {
+    "passed": 2,
+    "failed": 1,
+    "blocked": 0,
+    "skipped": 0,
+    "not_run": 0
+  },
+  "executed": 3,
+  "passRate": 66.7,
+  "executionRate": 100,
+  "requirementCoverage": 100,
+  "reqCoverage": {
+    "not_covered": 0,
+    "planned": 0,
+    "partially_verified": 0,
+    "verified": 2,
+    "failing": 1
+  },
+  "findingsByKind": {
+    "defect": 1,
+    "risk": 0,
+    "question": 0,
+    "improvement": 0,
+    "environment": 0
+  },
+  "defectsBySeverity": {
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0
+  },
+  "defectsByPriority": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 0
+  },
+  "automationCount": {
+    "automated": 2,
+    "manual": 1
+  },
+  "documentationCount": {
+    "documented": 2,
+    "undocumented": 1
+  },
+  "securityFindings": {
+    "question": 0,
+    "risk": 0,
+    "vulnerability": 1
+  },
+  "risksByLevel": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "scenarioTypes": {
+    "functional": 1,
+    "negative": 1,
+    "exploratory": 1
+  },
+  "layers": {
+    "web": 3
+  },
+  "blockers": [],
+  "scenarios": [
+    {
+      "id": "SCN-001",
+      "key": "2c992c71849a954c",
+      "title": "Conta ativa com credenciais válidas acessa a área logada",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "riskIds": [],
+      "profile": "sucesso",
+      "data": null,
+      "state": "deslogado",
+      "preconditions": null,
+      "steps": null,
+      "expected": "Redireciona para /app com saudação e número da conta",
+      "gherkin": null,
+      "automation": {
+        "file": "exemplo.spec.ts",
+        "test": "[SCN-001] Conta ativa com credenciais válidas acessa a área logada",
+        "runner": "playwright"
+      },
+      "documentation": {
+        "link": "casos-de-teste/CT-001-login-valido.md",
+        "title": "CT-001 · Login com conta ativa",
+        "tool": "markdown"
+      },
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-001",
+      "evidenceCount": 2,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "passed",
+          "executionId": "EXE-001"
+        }
+      ],
+      "automated": true,
+      "documented": true
+    },
+    {
+      "id": "SCN-002",
+      "key": "4ae0cc2405e95083",
+      "title": "Conta bloqueada é barrada no login",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "riskIds": [],
+      "profile": "bloqueado",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": "1. Abrir /login\n2. Entrar com a conta pública 'bloqueado'\n3. Clicar em Entrar",
+      "expected": "Acesso negado; permanece em /login",
+      "gherkin": null,
+      "automation": {
+        "file": "exemplo.spec.ts",
+        "test": "[SCN-002] Conta bloqueada é barrada no login",
+        "runner": "playwright"
+      },
+      "documentation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-002",
+      "evidenceCount": 3,
+      "configurations": [
+        {
+          "executor": "playwright/chromium",
+          "status": "failed",
+          "executionId": "EXE-002"
+        }
+      ],
+      "automated": true,
+      "documented": true
+    },
+    {
+      "id": "SCN-003",
+      "key": "0b40f1b410763adc",
+      "title": "Exploratório: mensagem de conta suspensa é clara para o usuário",
+      "type": "exploratory",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "riskIds": [],
+      "profile": "suspenso",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "documentation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-003",
+      "evidenceCount": 2,
+      "configurations": [
+        {
+          "executor": "sessão exploratória (manual)",
+          "status": "passed",
+          "executionId": "EXE-003"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "text": "Uma conta ativa com credenciais válidas acessa a área logada",
+      "scenarioIds": [
+        "SCN-001"
+      ],
+      "executedScenarioIds": [
+        "SCN-001"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-002",
+      "text": "Usuário com status bloqueado não deve conseguir acessar o sistema",
+      "scenarioIds": [
+        "SCN-002"
+      ],
+      "executedScenarioIds": [
+        "SCN-002"
+      ],
+      "findingIds": [
+        "FND-001"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-003",
+      "text": "Uma conta suspensa deve ser barrada no login, com uma mensagem clara explicando o motivo",
+      "scenarioIds": [
+        "SCN-003"
+      ],
+      "executedScenarioIds": [
+        "SCN-003"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    }
+  ],
+  "autoRecommendations": [
+    {
+      "code": "severe-defects",
+      "n": 1
+    }
+  ],
+  "language": "pt-BR",
+  "autoRecommendationsText": [
+    "1 defeito(s) crítico(s)/alto(s) aberto(s): a liberação não é recomendada até a correção ou aceite formal."
+  ],
+  "runSha256": "10dd9adaee532694c8f324b8093ea29487a15f57c7787260ba6765b290b7d640"
+}

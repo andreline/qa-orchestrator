@@ -1,0 +1,65 @@
+{
+  "$comment": "Plugin defaults. A project overrides any key in .qa-orchestrator/config.json (created by `qa init`). Never put secrets here: use environment variables.",
+  "schemaVersion": 1,
+  "project": {
+    "name": "unnamed-project",
+    "language": "en"
+  },
+  "paths": {
+    "stateDir": ".qa-orchestrator",
+    "runsDir": ".qa-orchestrator/runs"
+  },
+  "environments": {
+    "local": {
+      "baseUrl": "http://localhost",
+      "kind": "test",
+      "allowed": true,
+      "description": "Any service on localhost / 127.0.0.1"
+    }
+  },
+  "security": {
+    "blockedHosts": [],
+    "requireApprovalFor": [
+      "git-push",
+      "remote-publication",
+      "destructive-filesystem",
+      "destructive-git",
+      "external-write-http",
+      "package-publish",
+      "issue-or-pr-creation",
+      "mcp-write"
+    ],
+    "protectedPathPatterns": [
+      "(^|/)\\.env($|\\.(?!example$|sample$|template$)[^/]*$)",
+      "(^|/)\\.npmrc$",
+      "(^|/)\\.netrc$",
+      "(^|/)id_(rsa|ecdsa|ed25519)(\\.pub)?$",
+      "\\.(pem|key|p12|pfx|jks|keystore)$",
+      "(^|/)(storage-?state|auth|session|cookies?)[^/]*\\.json$",
+      "(^|/)\\.auth/",
+      "(^|/)credentials?(\\.[a-z]+)?$",
+      "(^|/)secrets?(\\.[a-z]+)?$",
+      "(^|/)\\.aws/",
+      "(^|/)\\.ssh/",
+      "(^|/)\\.git-credentials$"
+    ],
+    "allowedPathExceptions": [
+      "(^|/)\\.env\\.(example|sample|template)$"
+    ]
+  },
+  "evidence": {
+    "requiredFor": ["passed", "failed"],
+    "hashAlgorithm": "sha256"
+  },
+  "integrations": {
+    "playwright": { "status": "implemented", "enabled": true },
+    "junit": { "status": "implemented", "enabled": true, "notes": "Generic JUnit XML import, the path used for Appium/WebdriverIO and Maestro reports." },
+    "api-runner": { "status": "implemented", "enabled": true, "notes": "Built-in declarative HTTP runner (JSON specs)." },
+    "github-issues": { "status": "implemented", "enabled": true, "mode": "read-only source; issue creation produces a draft only" },
+    "appium": { "status": "experimental", "enabled": false, "notes": "Results enter through JUnit import. Not demonstrated end to end in this repository." },
+    "maestro": { "status": "experimental", "enabled": false, "notes": "Results enter through JUnit import (maestro test --format junit). Not demonstrated end to end." },
+    "hurl": { "status": "planned", "enabled": false },
+    "jira": { "status": "planned", "enabled": false },
+    "notion": { "status": "planned", "enabled": false }
+  }
+}

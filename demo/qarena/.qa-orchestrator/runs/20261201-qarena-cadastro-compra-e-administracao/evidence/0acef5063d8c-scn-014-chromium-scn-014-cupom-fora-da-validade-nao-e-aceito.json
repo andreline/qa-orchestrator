@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Cupom e Checkout › [SCN-014] Cupom fora da validade não é aceito",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 7016,
+    "startTime": "2026-12-01T20:15:32.583Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('checkout-cupom-aplicado')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByTestId('checkout-cupom-aplicado')\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  199 |     await irParaCheckout(page);\n  200 |     await aplicarCupom(page, 'PROMOEXPIRADA');\n> 201 |     await expect(page.getByTestId('checkout-cupom-aplicado')).toHaveCount(0);\n      |                                                               ^\n  202 |     expect(await valor(page, 'checkout-total')).toBeCloseTo(await valor(page, 'checkout-subtotal'), 2);\n  203 |   });\n  204 |\n    at <project>\\tests\\compras-admin.spec.ts:201:63"
+  ]
+}

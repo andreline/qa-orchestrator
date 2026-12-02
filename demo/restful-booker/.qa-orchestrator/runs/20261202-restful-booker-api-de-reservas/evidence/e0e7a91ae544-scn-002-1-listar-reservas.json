@@ -1,0 +1,1405 @@
+{
+  "runner": "qa-api-runner",
+  "executedAt": "2026-12-02T19:12:15.387Z",
+  "environment": "restful-booker",
+  "scenario": "SCN-002",
+  "name": "listar reservas",
+  "request": {
+    "method": "GET",
+    "url": "https://restful-booker.herokuapp.com/booking",
+    "headers": {
+      "accept": "application/json"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-length": "8009",
+      "content-type": "application/json; charset=utf-8",
+      "date": "Wed, 02 Dec 2026 19:12:13 GMT",
+      "etag": "W/\"1f49-YfBXlLVO4/J8w+6GIxfw94ZfmOE\"",
+      "nel": "{\"report_to\":\"heroku-nel\",\"response_headers\":[\"Via\"],\"max_age\":3600,\"success_fraction\":0.01,\"failure_fraction\":0.1}",
+      "report-to": "{\"group\":\"heroku-nel\",\"endpoints\":[{\"url\":\"https://nel.heroku.com/reports?s=0Vnox%2Brto6uByEQA0Irj1y%2Bwj3JoffT29d4M%2B3piM3U%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1796238733\"}],\"max_age\":3600}",
+      "reporting-endpoints": "heroku-nel=\"https://nel.heroku.com/reports?s=0Vnox%2Brto6uByEQA0Irj1y%2Bwj3JoffT29d4M%2B3piM3U%3D&sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&ts=1796238733\"",
+      "server": "Heroku",
+      "via": "1.1 heroku-router",
+      "x-powered-by": "Express"
+    },
+    "body": [
+      {
+        "bookingid": 1
+      },
+      {
+        "bookingid": 2
+      },
+      {
+        "bookingid": 3
+      },
+      {
+        "bookingid": 4
+      },
+      {
+        "bookingid": 5
+      },
+      {
+        "bookingid": 6
+      },
+      {
+        "bookingid": 7
+      },
+      {
+        "bookingid": 8
+      },
+      {
+        "bookingid": 9
+      },
+      {
+        "bookingid": 10
+      },
+      {
+        "bookingid": 11
+      },
+      {
+        "bookingid": 12
+      },
+      {
+        "bookingid": 13
+      },
+      {
+        "bookingid": 14
+      },
+      {
+        "bookingid": 15
+      },
+      {
+        "bookingid": 16
+      },
+      {
+        "bookingid": 17
+      },
+      {
+        "bookingid": 18
+      },
+      {
+        "bookingid": 19
+      },
+      {
+        "bookingid": 20
+      },
+      {
+        "bookingid": 21
+      },
+      {
+        "bookingid": 22
+      },
+      {
+        "bookingid": 23
+      },
+      {
+        "bookingid": 25
+      },
+      {
+        "bookingid": 26
+      },
+      {
+        "bookingid": 30
+      },
+      {
+        "bookingid": 31
+      },
+      {
+        "bookingid": 32
+      },
+      {
+        "bookingid": 33
+      },
+      {
+        "bookingid": 35
+      },
+      {
+        "bookingid": 36
+      },
+      {
+        "bookingid": 37
+      },
+      {
+        "bookingid": 38
+      },
+      {
+        "bookingid": 39
+      },
+      {
+        "bookingid": 40
+      },
+      {
+        "bookingid": 41
+      },
+      {
+        "bookingid": 42
+      },
+      {
+        "bookingid": 43
+      },
+      {
+        "bookingid": 44
+      },
+      {
+        "bookingid": 45
+      },
+      {
+        "bookingid": 46
+      },
+      {
+        "bookingid": 47
+      },
+      {
+        "bookingid": 48
+      },
+      {
+        "bookingid": 49
+      },
+      {
+        "bookingid": 50
+      },
+      {
+        "bookingid": 51
+      },
+      {
+        "bookingid": 52
+      },
+      {
+        "bookingid": 53
+      },
+      {
+        "bookingid": 54
+      },
+      {
+        "bookingid": 55
+      },
+      {
+        "bookingid": 56
+      },
+      {
+        "bookingid": 57
+      },
+      {
+        "bookingid": 58
+      },
+      {
+        "bookingid": 60
+      },
+      {
+        "bookingid": 61
+      },
+      {
+        "bookingid": 62
+      },
+      {
+        "bookingid": 63
+      },
+      {
+        "bookingid": 64
+      },
+      {
+        "bookingid": 65
+      },
+      {
+        "bookingid": 66
+      },
+      {
+        "bookingid": 69
+      },
+      {
+        "bookingid": 70
+      },
+      {
+        "bookingid": 72
+      },
+      {
+        "bookingid": 73
+      },
+      {
+        "bookingid": 75
+      },
+      {
+        "bookingid": 76
+      },
+      {
+        "bookingid": 77
+      },
+      {
+        "bookingid": 78
+      },
+      {
+        "bookingid": 79
+      },
+      {
+        "bookingid": 80
+      },
+      {
+        "bookingid": 83
+      },
+      {
+        "bookingid": 84
+      },
+      {
+        "bookingid": 85
+      },
+      {
+        "bookingid": 86
+      },
+      {
+        "bookingid": 88
+      },
+      {
+        "bookingid": 89
+      },
+      {
+        "bookingid": 90
+      },
+      {
+        "bookingid": 93
+      },
+      {
+        "bookingid": 94
+      },
+      {
+        "bookingid": 96
+      },
+      {
+        "bookingid": 97
+      },
+      {
+        "bookingid": 98
+      },
+      {
+        "bookingid": 99
+      },
+      {
+        "bookingid": 100
+      },
+      {
+        "bookingid": 101
+      },
+      {
+        "bookingid": 105
+      },
+      {
+        "bookingid": 106
+      },
+      {
+        "bookingid": 108
+      },
+      {
+        "bookingid": 109
+      },
+      {
+        "bookingid": 110
+      },
+      {
+        "bookingid": 112
+      },
+      {
+        "bookingid": 113
+      },
+      {
+        "bookingid": 115
+      },
+      {
+        "bookingid": 116
+      },
+      {
+        "bookingid": 117
+      },
+      {
+        "bookingid": 118
+      },
+      {
+        "bookingid": 119
+      },
+      {
+        "bookingid": 120
+      },
+      {
+        "bookingid": 124
+      },
+      {
+        "bookingid": 125
+      },
+      {
+        "bookingid": 126
+      },
+      {
+        "bookingid": 127
+      },
+      {
+        "bookingid": 128
+      },
+      {
+        "bookingid": 129
+      },
+      {
+        "bookingid": 133
+      },
+      {
+        "bookingid": 134
+      },
+      {
+        "bookingid": 135
+      },
+      {
+        "bookingid": 136
+      },
+      {
+        "bookingid": 139
+      },
+      {
+        "bookingid": 140
+      },
+      {
+        "bookingid": 141
+      },
+      {
+        "bookingid": 142
+      },
+      {
+        "bookingid": 145
+      },
+      {
+        "bookingid": 146
+      },
+      {
+        "bookingid": 147
+      },
+      {
+        "bookingid": 148
+      },
+      {
+        "bookingid": 150
+      },
+      {
+        "bookingid": 151
+      },
+      {
+        "bookingid": 153
+      },
+      {
+        "bookingid": 155
+      },
+      {
+        "bookingid": 156
+      },
+      {
+        "bookingid": 157
+      },
+      {
+        "bookingid": 159
+      },
+      {
+        "bookingid": 160
+      },
+      {
+        "bookingid": 162
+      },
+      {
+        "bookingid": 163
+      },
+      {
+        "bookingid": 164
+      },
+      {
+        "bookingid": 165
+      },
+      {
+        "bookingid": 166
+      },
+      {
+        "bookingid": 167
+      },
+      {
+        "bookingid": 169
+      },
+      {
+        "bookingid": 171
+      },
+      {
+        "bookingid": 172
+      },
+      {
+        "bookingid": 174
+      },
+      {
+        "bookingid": 176
+      },
+      {
+        "bookingid": 177
+      },
+      {
+        "bookingid": 178
+      },
+      {
+        "bookingid": 179
+      },
+      {
+        "bookingid": 181
+      },
+      {
+        "bookingid": 182
+      },
+      {
+        "bookingid": 183
+      },
+      {
+        "bookingid": 186
+      },
+      {
+        "bookingid": 187
+      },
+      {
+        "bookingid": 188
+      },
+      {
+        "bookingid": 190
+      },
+      {
+        "bookingid": 191
+      },
+      {
+        "bookingid": 192
+      },
+      {
+        "bookingid": 193
+      },
+      {
+        "bookingid": 194
+      },
+      {
+        "bookingid": 197
+      },
+      {
+        "bookingid": 200
+      },
+      {
+        "bookingid": 201
+      },
+      {
+        "bookingid": 203
+      },
+      {
+        "bookingid": 204
+      },
+      {
+        "bookingid": 206
+      },
+      {
+        "bookingid": 207
+      },
+      {
+        "bookingid": 209
+      },
+      {
+        "bookingid": 210
+      },
+      {
+        "bookingid": 211
+      },
+      {
+        "bookingid": 212
+      },
+      {
+        "bookingid": 215
+      },
+      {
+        "bookingid": 216
+      },
+      {
+        "bookingid": 218
+      },
+      {
+        "bookingid": 219
+      },
+      {
+        "bookingid": 220
+      },
+      {
+        "bookingid": 221
+      },
+      {
+        "bookingid": 223
+      },
+      {
+        "bookingid": 225
+      },
+      {
+        "bookingid": 226
+      },
+      {
+        "bookingid": 228
+      },
+      {
+        "bookingid": 230
+      },
+      {
+        "bookingid": 231
+      },
+      {
+        "bookingid": 232
+      },
+      {
+        "bookingid": 233
+      },
+      {
+        "bookingid": 236
+      },
+      {
+        "bookingid": 237
+      },
+      {
+        "bookingid": 238
+      },
+      {
+        "bookingid": 239
+      },
+      {
+        "bookingid": 240
+      },
+      {
+        "bookingid": 243
+      },
+      {
+        "bookingid": 244
+      },
+      {
+        "bookingid": 245
+      },
+      {
+        "bookingid": 246
+      },
+      {
+        "bookingid": 249
+      },
+      {
+        "bookingid": 250
+      },
+      {
+        "bookingid": 251
+      },
+      {
+        "bookingid": 252
+      },
+      {
+        "bookingid": 253
+      },
+      {
+        "bookingid": 255
+      },
+      {
+        "bookingid": 256
+      },
+      {
+        "bookingid": 258
+      },
+      {
+        "bookingid": 260
+      },
+      {
+        "bookingid": 261
+      },
+      {
+        "bookingid": 262
+      },
+      {
+        "bookingid": 263
+      },
+      {
+        "bookingid": 264
+      },
+      {
+        "bookingid": 267
+      },
+      {
+        "bookingid": 268
+      },
+      {
+        "bookingid": 270
+      },
+      {
+        "bookingid": 271
+      },
+      {
+        "bookingid": 272
+      },
+      {
+        "bookingid": 273
+      },
+      {
+        "bookingid": 276
+      },
+      {
+        "bookingid": 277
+      },
+      {
+        "bookingid": 278
+      },
+      {
+        "bookingid": 279
+      },
+      {
+        "bookingid": 280
+      },
+      {
+        "bookingid": 281
+      },
+      {
+        "bookingid": 284
+      },
+      {
+        "bookingid": 285
+      },
+      {
+        "bookingid": 286
+      },
+      {
+        "bookingid": 287
+      },
+      {
+        "bookingid": 290
+      },
+      {
+        "bookingid": 292
+      },
+      {
+        "bookingid": 294
+      },
+      {
+        "bookingid": 295
+      },
+      {
+        "bookingid": 296
+      },
+      {
+        "bookingid": 298
+      },
+      {
+        "bookingid": 299
+      },
+      {
+        "bookingid": 300
+      },
+      {
+        "bookingid": 302
+      },
+      {
+        "bookingid": 303
+      },
+      {
+        "bookingid": 305
+      },
+      {
+        "bookingid": 307
+      },
+      {
+        "bookingid": 308
+      },
+      {
+        "bookingid": 309
+      },
+      {
+        "bookingid": 312
+      },
+      {
+        "bookingid": 313
+      },
+      {
+        "bookingid": 314
+      },
+      {
+        "bookingid": 315
+      },
+      {
+        "bookingid": 318
+      },
+      {
+        "bookingid": 319
+      },
+      {
+        "bookingid": 320
+      },
+      {
+        "bookingid": 321
+      },
+      {
+        "bookingid": 323
+      },
+      {
+        "bookingid": 325
+      },
+      {
+        "bookingid": 326
+      },
+      {
+        "bookingid": 327
+      },
+      {
+        "bookingid": 328
+      },
+      {
+        "bookingid": 331
+      },
+      {
+        "bookingid": 332
+      },
+      {
+        "bookingid": 333
+      },
+      {
+        "bookingid": 334
+      },
+      {
+        "bookingid": 335
+      },
+      {
+        "bookingid": 336
+      },
+      {
+        "bookingid": 340
+      },
+      {
+        "bookingid": 341
+      },
+      {
+        "bookingid": 342
+      },
+      {
+        "bookingid": 343
+      },
+      {
+        "bookingid": 344
+      },
+      {
+        "bookingid": 345
+      },
+      {
+        "bookingid": 346
+      },
+      {
+        "bookingid": 347
+      },
+      {
+        "bookingid": 352
+      },
+      {
+        "bookingid": 353
+      },
+      {
+        "bookingid": 354
+      },
+      {
+        "bookingid": 355
+      },
+      {
+        "bookingid": 356
+      },
+      {
+        "bookingid": 359
+      },
+      {
+        "bookingid": 360
+      },
+      {
+        "bookingid": 361
+      },
+      {
+        "bookingid": 362
+      },
+      {
+        "bookingid": 363
+      },
+      {
+        "bookingid": 364
+      },
+      {
+        "bookingid": 367
+      },
+      {
+        "bookingid": 369
+      },
+      {
+        "bookingid": 370
+      },
+      {
+        "bookingid": 371
+      },
+      {
+        "bookingid": 373
+      },
+      {
+        "bookingid": 374
+      },
+      {
+        "bookingid": 376
+      },
+      {
+        "bookingid": 377
+      },
+      {
+        "bookingid": 378
+      },
+      {
+        "bookingid": 380
+      },
+      {
+        "bookingid": 381
+      },
+      {
+        "bookingid": 383
+      },
+      {
+        "bookingid": 384
+      },
+      {
+        "bookingid": 385
+      },
+      {
+        "bookingid": 386
+      },
+      {
+        "bookingid": 388
+      },
+      {
+        "bookingid": 391
+      },
+      {
+        "bookingid": 392
+      },
+      {
+        "bookingid": 393
+      },
+      {
+        "bookingid": 394
+      },
+      {
+        "bookingid": 395
+      },
+      {
+        "bookingid": 396
+      },
+      {
+        "bookingid": 400
+      },
+      {
+        "bookingid": 401
+      },
+      {
+        "bookingid": 402
+      },
+      {
+        "bookingid": 403
+      },
+      {
+        "bookingid": 406
+      },
+      {
+        "bookingid": 407
+      },
+      {
+        "bookingid": 408
+      },
+      {
+        "bookingid": 410
+      },
+      {
+        "bookingid": 411
+      },
+      {
+        "bookingid": 413
+      },
+      {
+        "bookingid": 414
+      },
+      {
+        "bookingid": 416
+      },
+      {
+        "bookingid": 417
+      },
+      {
+        "bookingid": 418
+      },
+      {
+        "bookingid": 420
+      },
+      {
+        "bookingid": 421
+      },
+      {
+        "bookingid": 423
+      },
+      {
+        "bookingid": 425
+      },
+      {
+        "bookingid": 426
+      },
+      {
+        "bookingid": 427
+      },
+      {
+        "bookingid": 428
+      },
+      {
+        "bookingid": 429
+      },
+      {
+        "bookingid": 431
+      },
+      {
+        "bookingid": 433
+      },
+      {
+        "bookingid": 434
+      },
+      {
+        "bookingid": 435
+      },
+      {
+        "bookingid": 436
+      },
+      {
+        "bookingid": 437
+      },
+      {
+        "bookingid": 438
+      },
+      {
+        "bookingid": 440
+      },
+      {
+        "bookingid": 441
+      },
+      {
+        "bookingid": 442
+      },
+      {
+        "bookingid": 443
+      },
+      {
+        "bookingid": 448
+      },
+      {
+        "bookingid": 449
+      },
+      {
+        "bookingid": 450
+      },
+      {
+        "bookingid": 451
+      },
+      {
+        "bookingid": 452
+      },
+      {
+        "bookingid": 455
+      },
+      {
+        "bookingid": 456
+      },
+      {
+        "bookingid": 457
+      },
+      {
+        "bookingid": 458
+      },
+      {
+        "bookingid": 459
+      },
+      {
+        "bookingid": 460
+      },
+      {
+        "bookingid": 464
+      },
+      {
+        "bookingid": 465
+      },
+      {
+        "bookingid": 467
+      },
+      {
+        "bookingid": 468
+      },
+      {
+        "bookingid": 470
+      },
+      {
+        "bookingid": 471
+      },
+      {
+        "bookingid": 473
+      },
+      {
+        "bookingid": 474
+      },
+      {
+        "bookingid": 475
+      },
+      {
+        "bookingid": 476
+      },
+      {
+        "bookingid": 479
+      },
+      {
+        "bookingid": 480
+      },
+      {
+        "bookingid": 481
+      },
+      {
+        "bookingid": 482
+      },
+      {
+        "bookingid": 484
+      },
+      {
+        "bookingid": 485
+      },
+      {
+        "bookingid": 487
+      },
+      {
+        "bookingid": 488
+      },
+      {
+        "bookingid": 489
+      },
+      {
+        "bookingid": 492
+      },
+      {
+        "bookingid": 493
+      },
+      {
+        "bookingid": 495
+      },
+      {
+        "bookingid": 496
+      },
+      {
+        "bookingid": 498
+      },
+      {
+        "bookingid": 499
+      },
+      {
+        "bookingid": 501
+      },
+      {
+        "bookingid": 502
+      },
+      {
+        "bookingid": 504
+      },
+      {
+        "bookingid": 505
+      },
+      {
+        "bookingid": 507
+      },
+      {
+        "bookingid": 508
+      },
+      {
+        "bookingid": 510
+      },
+      {
+        "bookingid": 512
+      },
+      {
+        "bookingid": 514
+      },
+      {
+        "bookingid": 515
+      },
+      {
+        "bookingid": 516
+      },
+      {
+        "bookingid": 517
+      },
+      {
+        "bookingid": 520
+      },
+      {
+        "bookingid": 521
+      },
+      {
+        "bookingid": 522
+      },
+      {
+        "bookingid": 523
+      },
+      {
+        "bookingid": 525
+      },
+      {
+        "bookingid": 526
+      },
+      {
+        "bookingid": 527
+      },
+      {
+        "bookingid": 528
+      },
+      {
+        "bookingid": 529
+      },
+      {
+        "bookingid": 530
+      },
+      {
+        "bookingid": 532
+      },
+      {
+        "bookingid": 535
+      },
+      {
+        "bookingid": 536
+      },
+      {
+        "bookingid": 537
+      },
+      {
+        "bookingid": 538
+      },
+      {
+        "bookingid": 541
+      },
+      {
+        "bookingid": 542
+      },
+      {
+        "bookingid": 544
+      },
+      {
+        "bookingid": 545
+      },
+      {
+        "bookingid": 546
+      },
+      {
+        "bookingid": 547
+      },
+      {
+        "bookingid": 550
+      },
+      {
+        "bookingid": 551
+      },
+      {
+        "bookingid": 552
+      },
+      {
+        "bookingid": 554
+      },
+      {
+        "bookingid": 555
+      },
+      {
+        "bookingid": 556
+      },
+      {
+        "bookingid": 559
+      },
+      {
+        "bookingid": 560
+      },
+      {
+        "bookingid": 562
+      },
+      {
+        "bookingid": 563
+      },
+      {
+        "bookingid": 564
+      },
+      {
+        "bookingid": 565
+      },
+      {
+        "bookingid": 566
+      },
+      {
+        "bookingid": 568
+      },
+      {
+        "bookingid": 571
+      },
+      {
+        "bookingid": 572
+      },
+      {
+        "bookingid": 573
+      },
+      {
+        "bookingid": 575
+      },
+      {
+        "bookingid": 577
+      },
+      {
+        "bookingid": 578
+      },
+      {
+        "bookingid": 579
+      },
+      {
+        "bookingid": 581
+      },
+      {
+        "bookingid": 583
+      },
+      {
+        "bookingid": 584
+      },
+      {
+        "bookingid": 585
+      },
+      {
+        "bookingid": 586
+      },
+      {
+        "bookingid": 588
+      },
+      {
+        "bookingid": 590
+      },
+      {
+        "bookingid": 591
+      },
+      {
+        "bookingid": 592
+      },
+      {
+        "bookingid": 594
+      },
+      {
+        "bookingid": 596
+      },
+      {
+        "bookingid": 597
+      },
+      {
+        "bookingid": 598
+      },
+      {
+        "bookingid": 599
+      },
+      {
+        "bookingid": 601
+      },
+      {
+        "bookingid": 602
+      },
+      {
+        "bookingid": 603
+      },
+      {
+        "bookingid": 605
+      },
+      {
+        "bookingid": 607
+      },
+      {
+        "bookingid": 609
+      },
+      {
+        "bookingid": 610
+      },
+      {
+        "bookingid": 611
+      },
+      {
+        "bookingid": 612
+      },
+      {
+        "bookingid": 615
+      },
+      {
+        "bookingid": 616
+      },
+      {
+        "bookingid": 617
+      },
+      {
+        "bookingid": 618
+      },
+      {
+        "bookingid": 619
+      },
+      {
+        "bookingid": 620
+      },
+      {
+        "bookingid": 623
+      },
+      {
+        "bookingid": 624
+      },
+      {
+        "bookingid": 625
+      },
+      {
+        "bookingid": 627
+      },
+      {
+        "bookingid": 628
+      },
+      {
+        "bookingid": 630
+      },
+      {
+        "bookingid": 631
+      },
+      {
+        "bookingid": 633
+      },
+      {
+        "bookingid": 634
+      },
+      {
+        "bookingid": 636
+      },
+      {
+        "bookingid": 637
+      },
+      {
+        "bookingid": 638
+      }
+    ],
+    "elapsedMs": 516
+  },
+  "assertions": [
+    {
+      "name": "status",
+      "ok": true,
+      "expected": 200,
+      "actual": 200
+    },
+    {
+      "name": "jsonPath $[0].bookingid exists",
+      "ok": true,
+      "expected": "present",
+      "actual": 1
+    },
+    {
+      "name": "response time",
+      "ok": true,
+      "expected": "<= 3000 ms",
+      "actual": "516 ms"
+    }
+  ],
+  "passed": true,
+  "captured": {}
+}

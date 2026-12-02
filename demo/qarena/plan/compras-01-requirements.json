@@ -1,0 +1,128 @@
+{
+  "requirements": [
+    {
+      "text": "O cadastro só deve ser concluído quando o aceite dos termos estiver marcado",
+      "source": "requisitos/Cadastro #1"
+    },
+    {
+      "text": "O CPF informado deve ser validado pelo dígito verificador",
+      "source": "requisitos/Cadastro #2"
+    },
+    {
+      "text": "A senha e a confirmação de senha devem ser idênticas",
+      "source": "requisitos/Cadastro #3"
+    },
+    {
+      "text": "O telefone deve aceitar corretamente números de celular com nono dígito",
+      "source": "requisitos/Cadastro #4"
+    },
+    {
+      "text": "O sistema deve avisar quando o e-mail informado já estiver cadastrado",
+      "source": "requisitos/Cadastro #5"
+    },
+    {
+      "text": "Mensagens de sucesso só devem aparecer quando o cadastro for realmente concluído",
+      "source": "requisitos/Cadastro #6"
+    },
+    {
+      "text": "A navegação por Tab entre os campos deve seguir a ordem visual do formulário",
+      "source": "requisitos/Cadastro #7"
+    },
+    {
+      "text": "A quantidade mínima de um item no carrinho deve ser 1, para remover use o botão de remover",
+      "source": "requisitos/Carrinho #8"
+    },
+    {
+      "text": "O valor total do carrinho deve ser a soma de cada item multiplicado pela quantidade escolhida",
+      "source": "requisitos/Carrinho #9"
+    },
+    {
+      "text": "O contador de itens do carrinho deve refletir corretamente o que está no carrinho, inclusive depois de remover um item",
+      "source": "requisitos/Carrinho #10"
+    },
+    {
+      "text": "O carrinho deve ser exclusivo de cada conta logada",
+      "source": "requisitos/Carrinho #11"
+    },
+    {
+      "text": "O campo de quantidade deve aceitar apenas números",
+      "source": "requisitos/Carrinho #12"
+    },
+    {
+      "text": "O cupom QA10 deve conceder exatamente 10% de desconto sobre o subtotal",
+      "source": "requisitos/Cupom e Checkout #13"
+    },
+    {
+      "text": "Cupons fora do prazo de validade não devem ser aceitos",
+      "source": "requisitos/Cupom e Checkout #14"
+    },
+    {
+      "text": "O código do cupom deve ser reconhecido independente de estar em maiúsculas ou minúsculas",
+      "source": "requisitos/Cupom e Checkout #15"
+    },
+    {
+      "text": "Um cupom inválido deve exibir uma mensagem clara informando que o código não foi encontrado",
+      "source": "requisitos/Cupom e Checkout #16"
+    },
+    {
+      "text": "Remover o cupom aplicado deve retornar o total ao valor original, sem desconto",
+      "source": "requisitos/Cupom e Checkout #17"
+    },
+    {
+      "text": "A compra não deve ser concluída se o saldo de créditos QA for insuficiente",
+      "source": "requisitos/Cupom e Checkout #18"
+    },
+    {
+      "text": "O botão de finalizar compra deve impedir o envio duplicado do mesmo pedido",
+      "source": "requisitos/Cupom e Checkout #19"
+    },
+    {
+      "text": "A lista de pedidos deve mostrar apenas os pedidos do usuário logado",
+      "source": "requisitos/Meus Pedidos #20"
+    },
+    {
+      "text": "Os pedidos devem aparecer do mais recente para o mais antigo",
+      "source": "requisitos/Meus Pedidos #21"
+    },
+    {
+      "text": "O valor exibido em cada pedido deve ser o total pago, já considerando o desconto do cupom",
+      "source": "requisitos/Meus Pedidos #22"
+    },
+    {
+      "text": "O filtro por status deve mostrar apenas pedidos com aquele status",
+      "source": "requisitos/Meus Pedidos #23"
+    },
+    {
+      "text": "Somente usuários com perfil de administrador devem conseguir acessar a área administrativa, inclusive por acesso direto pela URL",
+      "source": "requisitos/Área Administrativa #24"
+    },
+    {
+      "text": "Uma edição feita pelo administrador deve refletir para todos os usuários do sistema",
+      "source": "requisitos/Área Administrativa #25"
+    },
+    {
+      "text": "O campo de preço não deve aceitar valores negativos",
+      "source": "requisitos/Área Administrativa #26"
+    },
+    {
+      "text": "O campo de estoque deve aceitar apenas números",
+      "source": "requisitos/Área Administrativa #27"
+    },
+    {
+      "text": "Uma URL de imagem inválida deve ser validada, ou o card deve ter uma imagem alternativa quando a imagem falha",
+      "source": "requisitos/Área Administrativa #28"
+    },
+    {
+      "text": "Marcar um produto como fora de estoque deve remover o item do carrinho de quem já tinha adicionado",
+      "source": "requisitos/Área Administrativa #29"
+    },
+    {
+      "text": "Excluir um produto pela listagem deve pedir confirmação antes de excluir de verdade",
+      "source": "requisitos/Área Administrativa #30"
+    },
+    {
+      "text": "O painel resumo do topo deve atualizar imediatamente depois de qualquer edição",
+      "source": "requisitos/Área Administrativa #31"
+    }
+  ]
+}

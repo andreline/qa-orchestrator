@@ -1,0 +1,248 @@
+{
+  "generatedFrom": {
+    "runId": "20261202-exemplo-api-de-reservas-3-cenarios",
+    "updatedAt": "2026-12-02T19:25:39.717Z"
+  },
+  "verdict": {
+    "code": "not-ready",
+    "label": "Não liberar",
+    "reason": "Há defeitos críticos/altos abertos ou cenários bloqueados."
+  },
+  "totals": {
+    "requirements": 3,
+    "risks": 0,
+    "scenarios": 3,
+    "executions": 3,
+    "findings": 1,
+    "evidenceFiles": 3
+  },
+  "statusCount": {
+    "passed": 2,
+    "failed": 1,
+    "blocked": 0,
+    "skipped": 0,
+    "not_run": 0
+  },
+  "executed": 3,
+  "passRate": 66.7,
+  "executionRate": 100,
+  "requirementCoverage": 100,
+  "reqCoverage": {
+    "not_covered": 0,
+    "planned": 0,
+    "partially_verified": 0,
+    "verified": 2,
+    "failing": 1
+  },
+  "findingsByKind": {
+    "defect": 1,
+    "risk": 0,
+    "question": 0,
+    "improvement": 0,
+    "environment": 0
+  },
+  "defectsBySeverity": {
+    "critical": 0,
+    "high": 1,
+    "medium": 0,
+    "low": 0
+  },
+  "defectsByPriority": {
+    "P1": 1,
+    "P2": 0,
+    "P3": 0
+  },
+  "automationCount": {
+    "automated": 2,
+    "manual": 1
+  },
+  "documentationCount": {
+    "documented": 2,
+    "undocumented": 1
+  },
+  "securityFindings": {
+    "question": 0,
+    "risk": 0,
+    "vulnerability": 0
+  },
+  "risksByLevel": {
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "scenarioTypes": {
+    "functional": 2,
+    "negative": 1
+  },
+  "layers": {
+    "api": 3
+  },
+  "blockers": [],
+  "scenarios": [
+    {
+      "id": "SCN-001",
+      "key": "500ae98a40de5d1a",
+      "title": "Criar reserva válida devolve bookingid e os dados enviados",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": "reserva fictícia com sobrenome único",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "200 com bookingid e booking igual ao enviado",
+      "gherkin": null,
+      "automation": {
+        "file": "exemplo.api.json",
+        "test": "criar reserva válida",
+        "runner": "qa-api-runner"
+      },
+      "documentation": {
+        "link": "casos-de-teste/CT-001-criar-reserva.md",
+        "title": "CT-001 · Criar reserva válida",
+        "tool": "markdown"
+      },
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-001",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "passed",
+          "executionId": "EXE-001"
+        }
+      ],
+      "automated": true,
+      "documented": true
+    },
+    {
+      "id": "SCN-002",
+      "key": "feda62e04628613b",
+      "title": "Reserva com tipos inválidos é recusada com 4xx",
+      "type": "negative",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": "totalprice e datas como texto",
+      "state": null,
+      "preconditions": null,
+      "steps": "1. POST /booking com totalprice \"muito\", depositpaid \"talvez\" e datas \"ontem\"/\"amanhã\"\n2. Conferir o status e o corpo",
+      "expected": "4xx, sem detalhes internos",
+      "gherkin": null,
+      "automation": {
+        "file": "exemplo.api.json",
+        "test": "reserva com tipos inválidos",
+        "runner": "qa-api-runner"
+      },
+      "documentation": null,
+      "knownBug": null,
+      "status": "failed",
+      "lastExecutionId": "EXE-002",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "qa-api-runner",
+          "status": "failed",
+          "executionId": "EXE-002"
+        }
+      ],
+      "automated": true,
+      "documented": true
+    },
+    {
+      "id": "SCN-003",
+      "key": "5ab8e880ee574e6d",
+      "title": "Verificação manual do health check",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "documentation": null,
+      "knownBug": null,
+      "status": "passed",
+      "lastExecutionId": "EXE-003",
+      "evidenceCount": 1,
+      "configurations": [
+        {
+          "executor": "manual (curl)",
+          "status": "passed",
+          "executionId": "EXE-003"
+        }
+      ],
+      "automated": false,
+      "documented": false
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "text": "POST /booking com uma reserva válida responde 200 com bookingid e a reserva enviada",
+      "scenarioIds": [
+        "SCN-001"
+      ],
+      "executedScenarioIds": [
+        "SCN-001"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    },
+    {
+      "id": "REQ-002",
+      "text": "Dados inválidos são recusados com erro do cliente (4xx), nunca 5xx",
+      "scenarioIds": [
+        "SCN-002"
+      ],
+      "executedScenarioIds": [
+        "SCN-002"
+      ],
+      "findingIds": [
+        "FND-001"
+      ],
+      "coverage": "failing"
+    },
+    {
+      "id": "REQ-003",
+      "text": "GET /ping responde 201 (verificação de saúde)",
+      "scenarioIds": [
+        "SCN-003"
+      ],
+      "executedScenarioIds": [
+        "SCN-003"
+      ],
+      "findingIds": [],
+      "coverage": "verified"
+    }
+  ],
+  "autoRecommendations": [
+    {
+      "code": "severe-defects",
+      "n": 1
+    }
+  ],
+  "language": "pt-BR",
+  "autoRecommendationsText": [
+    "1 defeito(s) crítico(s)/alto(s) aberto(s): a liberação não é recomendada até a correção ou aceite formal."
+  ],
+  "runSha256": "a93f312e61a745c99421b2878631554b252f0abeb9bdf4a5502cf84ecd010aea"
+}

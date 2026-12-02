@@ -1,0 +1,54 @@
+{
+  "baseUrl": "https://restful-booker.herokuapp.com",
+  "variables": { "nome": "QaOrchestrator", "sobrenome": "Demo{{env.QA_DEMO_SUFFIX}}" },
+  "requests": [
+    { "scenario": "SCN-001", "name": "health check", "method": "GET", "path": "/ping", "expect": { "status": 201 } },
+    { "scenario": "SCN-002", "name": "listar reservas", "method": "GET", "path": "/booking", "headers": { "accept": "application/json" },
+      "expect": { "status": 200, "jsonPathExists": ["$[0].bookingid"], "maxMs": 3000 } },
+
+    { "scenario": "SCN-003", "name": "criar reserva válida", "method": "POST", "path": "/booking",
+      "headers": { "accept": "application/json" },
+      "json": { "firstname": "{{nome}}", "lastname": "{{sobrenome}}", "totalprice": 321, "depositpaid": true,
+                "bookingdates": { "checkin": "2099-03-10", "checkout": "2099-03-12" }, "additionalneeds": "Café da manhã" },
+      "expect": { "status": 200, "jsonPathExists": ["$.bookingid"],
+                  "jsonPath": { "$.booking.firstname": "{{nome}}", "$.booking.lastname": "{{sobrenome}}", "$.booking.totalprice": 321, "$.booking.depositpaid": true, "$.booking.bookingdates.checkin": "2099-03-10" } },
+      "capture": { "id": "$.bookingid" } },
+
+    { "scenario": "SCN-004", "name": "ler reserva criada", "method": "GET", "path": "/booking/{{id}}", "headers": { "accept": "application/json" },
+      "expect": { "status": 200, "maxMs": 3000,
+                  "jsonPath": { "$.firstname": "{{nome}}", "$.lastname": "{{sobrenome}}", "$.totalprice": 321, "$.depositpaid": true, "$.bookingdates.checkin": "2099-03-10", "$.bookingdates.checkout": "2099-03-12", "$.additionalneeds": "Café da manhã" } } },
+
+    { "scenario": "SCN-005", "name": "filtrar por nome", "method": "GET", "path": "/booking?firstname={{nome}}&lastname={{sobrenome}}", "headers": { "accept": "application/json" },
+      "expect": { "status": 200, "bodyContains": "\"bookingid\":{{id}}" } },
+    { "scenario": "SCN-006", "name": "filtrar por check-in na própria data", "method": "GET", "path": "/booking?checkin=2099-03-10&firstname={{nome}}", "headers": { "accept": "application/json" },
+      "expect": { "status": 200, "bodyContains": "\"bookingid\":{{id}}" } },
+
+    { "scenario": "SCN-007", "name": "reserva inexistente", "method": "GET", "path": "/booking/999999999", "headers": { "accept": "application/json" },
+      "expect": { "status": 404 } },
+
+    { "scenario": "SCN-008", "name": "reserva sem campos obrigatórios", "method": "POST", "path": "/booking", "headers": { "accept": "application/json" },
+      "json": { "firstname": "{{nome}}" },
+      "expect": { "statusClass": "4xx", "bodyNotContains": ["stack", "at Object.", "node_modules", "TypeError", "/app/"] } },
+    { "scenario": "SCN-009", "name": "reserva com tipos inválidos", "method": "POST", "path": "/booking", "headers": { "accept": "application/json" },
+      "json": { "firstname": "{{nome}}", "lastname": "{{sobrenome}}", "totalprice": "muito", "depositpaid": "talvez",
+                "bookingdates": { "checkin": "ontem", "checkout": "amanhã" } },
+      "expect": { "statusClass": "4xx", "bodyNotContains": ["stack", "at Object.", "node_modules", "TypeError", "/app/"] } },
+    { "scenario": "SCN-010", "name": "reserva com valor negativo", "method": "POST", "path": "/booking", "headers": { "accept": "application/json" },
+      "json": { "firstname": "{{nome}}", "lastname": "{{sobrenome}}", "totalprice": -100, "depositpaid": false,
+                "bookingdates": { "checkin": "2099-04-01", "checkout": "2099-04-02" } },
+      "expect": { "statusClass": "4xx" } },
+
+    { "scenario": "SCN-011", "name": "PUT sem autenticação", "method": "PUT", "path": "/booking/{{id}}", "headers": { "accept": "application/json" },
+      "json": { "firstname": "Alterado", "lastname": "SemToken", "totalprice": 1, "depositpaid": false,
+                "bookingdates": { "checkin": "2099-03-10", "checkout": "2099-03-12" } },
+      "expect": { "status": [401, 403] } },
+    { "scenario": "SCN-011", "name": "reserva continua inalterada após PUT recusado", "method": "GET", "path": "/booking/{{id}}", "headers": { "accept": "application/json" },
+      "expect": { "status": 200, "jsonPath": { "$.firstname": "{{nome}}" } } },
+    { "scenario": "SCN-012", "name": "PATCH sem autenticação", "method": "PATCH", "path": "/booking/{{id}}", "headers": { "accept": "application/json" },
+      "json": { "firstname": "Alterado" }, "expect": { "status": [401, 403] } },
+    { "scenario": "SCN-013", "name": "DELETE sem autenticação", "method": "DELETE", "path": "/booking/{{id}}",
+      "expect": { "status": [401, 403] } },
+    { "scenario": "SCN-013", "name": "reserva continua existindo após DELETE recusado", "method": "GET", "path": "/booking/{{id}}", "headers": { "accept": "application/json" },
+      "expect": { "status": 200 } }
+  ]
+}

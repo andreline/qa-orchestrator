@@ -1,0 +1,15 @@
+{
+  "runner": "playwright",
+  "test": "identidade-sessao.spec.ts › Identidade · enumeração de contas e normalização (OWASP WSTG-IDNT-04) › [SCN-017] Falha de login responde igual para conta existente e inexistente",
+  "file": "identidade-sessao.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "expected",
+  "result": {
+    "status": "passed",
+    "durationMs": 10656,
+    "startTime": "2026-12-01T20:13:06.993Z",
+    "retry": 0
+  },
+  "errors": []
+}

@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "login.spec.ts › Login · validações do formulário › [SCN-007] Formato de e-mail inválido é barrado antes do envio do formulário",
+  "file": "login.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 5879,
+    "startTime": "2026-12-01T20:14:16.475Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText(/e-?mail (inválido|válido)|formato/i)\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" with timeout 5000ms\n  - waiting for getByText(/e-?mail (inválido|válido)|formato/i)\n\n\n  93 |     await entrar(page, 'usuario.sucesso.qazero.com');\n  94 |     // Validação antes do envio: mensagem sobre o formato do e-mail, não o resultado da autenticação.\n> 95 |     await expect(page.getByText(/e-?mail (inválido|válido)|formato/i)).toBeVisible();\n     |                                                                        ^\n  96 |     await expect(mensagemErro(page)).not.toHaveText('Usuário não encontrado');\n  97 |   });\n  98 | });\n    at <project>\\tests\\login.spec.ts:95:72"
+  ]
+}

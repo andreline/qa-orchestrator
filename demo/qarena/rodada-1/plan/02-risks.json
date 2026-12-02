@@ -1,0 +1,7 @@
+{ "risks": [
+  { "description": "Controle de acesso por status de conta falha (bloqueado, suspenso, pendente, primeiro acesso) e usuários sem direito entram no sistema", "impact": "high", "probability": "medium", "requirementIds": ["REQ-001","REQ-007","REQ-010","REQ-011","REQ-013"], "mitigation": "Um cenário negativo por perfil de status, P1" },
+  { "description": "Sessão continua exposta após logout ou além do esperado, permitindo acesso indevido em computador compartilhado", "impact": "high", "probability": "medium", "requirementIds": ["REQ-008","REQ-009"], "mitigation": "Cenários de sessão: logout + voltar; reinício do navegador sem 'Lembrar-me'" },
+  { "description": "Mensagens de erro genéricas ou enganosas confundem o usuário e geram chamados de suporte", "impact": "medium", "probability": "high", "requirementIds": ["REQ-002","REQ-003","REQ-006","REQ-007"], "mitigation": "Verificar texto exibido em cada falha de login" },
+  { "description": "Validações do formulário ausentes enviam dados inválidos e escondem a causa do erro", "impact": "low", "probability": "high", "requirementIds": ["REQ-003","REQ-004","REQ-005"], "mitigation": "Cenários de borda do formulário (vazio, só e-mail, formato, espaços)" },
+  { "description": "Regressão na jornada principal (home → login → dashboard) impede o uso de todos os laboratórios", "impact": "high", "probability": "low", "requirementIds": ["REQ-014"], "mitigation": "Cenário E2E da jornada principal" }
+]}

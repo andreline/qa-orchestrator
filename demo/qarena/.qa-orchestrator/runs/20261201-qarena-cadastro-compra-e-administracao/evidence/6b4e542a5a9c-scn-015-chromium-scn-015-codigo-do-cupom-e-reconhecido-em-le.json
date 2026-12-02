@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Cupom e Checkout › [SCN-015] Código do cupom é reconhecido em letras minúsculas",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 6977,
+    "startTime": "2026-12-01T20:15:40.186Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toBeVisible() failed\n\nLocator: getByTestId('checkout-cupom-aplicado')\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" with timeout 5000ms\n  - waiting for getByTestId('checkout-cupom-aplicado')\n\n\n  206 |     await irParaCheckout(page);\n  207 |     await aplicarCupom(page, 'qa10');\n> 208 |     await expect(page.getByTestId('checkout-cupom-aplicado')).toBeVisible();\n      |                                                               ^\n  209 |   });\n  210 |\n  211 |   test('[SCN-016] Cupom inexistente mostra mensagem clara de código não encontrado', async ({ page }) => {\n    at <project>\\tests\\compras-admin.spec.ts:208:63"
+  ]
+}

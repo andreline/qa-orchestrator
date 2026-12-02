@@ -1,0 +1,401 @@
+{
+  "scenarios": [
+    {
+      "title": "Cadastro com dados válidos é concluído e a conta consegue entrar",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-001",
+        "REQ-002",
+        "REQ-003"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "novo usuário"
+    },
+    {
+      "title": "Cadastro sem aceite dos termos não é concluído",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null
+    },
+    {
+      "title": "CPF com dígito verificador inválido é recusado",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null
+    },
+    {
+      "title": "Senha e confirmação diferentes impedem o cadastro",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null
+    },
+    {
+      "title": "Telefone celular com nono dígito é aceito por completo",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "riskIds": [],
+      "profile": null
+    },
+    {
+      "title": "Mensagem de sucesso não aparece quando o cadastro não é concluído",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-005",
+        "REQ-006"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": null
+    },
+    {
+      "title": "A tecla Tab percorre os campos na ordem visual do formulário",
+      "type": "accessibility",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "riskIds": [],
+      "profile": null
+    },
+    {
+      "title": "Diminuir a quantidade não deixa o item abaixo de 1",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "riskIds": [],
+      "profile": null
+    },
+    {
+      "title": "Total do carrinho é a soma de preço × quantidade de cada item",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-009"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null
+    },
+    {
+      "title": "Contador do carrinho acompanha a remoção de um item",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-010"
+      ],
+      "riskIds": [],
+      "profile": null
+    },
+    {
+      "title": "Carrinho é exclusivo de cada conta",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-011"
+      ],
+      "riskIds": [
+        "RSK-003"
+      ],
+      "profile": "duas contas"
+    },
+    {
+      "title": "Campo de quantidade aceita apenas números",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-012"
+      ],
+      "riskIds": [],
+      "profile": null
+    },
+    {
+      "title": "Cupom QA10 concede exatamente 10% sobre o subtotal",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-013"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null
+    },
+    {
+      "title": "Cupom fora da validade não é aceito",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-014"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null
+    },
+    {
+      "title": "Código do cupom é reconhecido em letras minúsculas",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-015"
+      ],
+      "riskIds": [],
+      "profile": null
+    },
+    {
+      "title": "Cupom inexistente mostra mensagem clara de código não encontrado",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-016"
+      ],
+      "riskIds": [],
+      "profile": null
+    },
+    {
+      "title": "Remover o cupom devolve o total ao valor sem desconto",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-017"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null
+    },
+    {
+      "title": "Compra não é concluída com saldo de créditos insuficiente",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-018"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null
+    },
+    {
+      "title": "Duplo clique em finalizar cria apenas um pedido",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-019"
+      ],
+      "riskIds": [
+        "RSK-006"
+      ],
+      "profile": null
+    },
+    {
+      "title": "Lista mostra apenas os pedidos do usuário logado",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-020"
+      ],
+      "riskIds": [
+        "RSK-003"
+      ],
+      "profile": "duas contas"
+    },
+    {
+      "title": "Pedidos aparecem do mais recente para o mais antigo",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-021"
+      ],
+      "riskIds": [],
+      "profile": null
+    },
+    {
+      "title": "Valor do pedido é o total pago, já com o desconto do cupom",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-022"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null
+    },
+    {
+      "title": "Filtro por status mostra apenas pedidos com aquele status",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-023"
+      ],
+      "riskIds": [],
+      "profile": null
+    },
+    {
+      "title": "Cliente não acessa a área administrativa pela URL",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-024"
+      ],
+      "riskIds": [
+        "RSK-004"
+      ],
+      "profile": "cliente"
+    },
+    {
+      "title": "Usuário sem permissão não acessa a área administrativa pela URL",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-024"
+      ],
+      "riskIds": [
+        "RSK-004"
+      ],
+      "profile": "sem permissão"
+    },
+    {
+      "title": "Edição do administrador reflete para os clientes",
+      "type": "regression",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-025"
+      ],
+      "riskIds": [
+        "RSK-005"
+      ],
+      "profile": "admin → cliente"
+    },
+    {
+      "title": "Preço negativo não é aceito",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-026"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null
+    },
+    {
+      "title": "Estoque aceita apenas números",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-027"
+      ],
+      "riskIds": [],
+      "profile": null
+    },
+    {
+      "title": "URL de imagem inválida é validada ou o card usa imagem alternativa",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-028"
+      ],
+      "riskIds": [],
+      "profile": null
+    },
+    {
+      "title": "Marcar produto como fora de estoque remove o item do carrinho do cliente",
+      "type": "regression",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-029"
+      ],
+      "riskIds": [
+        "RSK-005"
+      ],
+      "profile": "admin → cliente"
+    },
+    {
+      "title": "Excluir produto pede confirmação antes de excluir",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-030"
+      ],
+      "riskIds": [
+        "RSK-006"
+      ],
+      "profile": null
+    },
+    {
+      "title": "Painel resumo atualiza imediatamente após uma edição",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-031"
+      ],
+      "riskIds": [
+        "RSK-005"
+      ],
+      "profile": null
+    }
+  ]
+}

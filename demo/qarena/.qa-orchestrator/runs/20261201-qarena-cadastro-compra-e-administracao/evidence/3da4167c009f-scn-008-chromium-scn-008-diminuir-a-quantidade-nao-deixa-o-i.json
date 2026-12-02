@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Carrinho › [SCN-008] Diminuir a quantidade não deixa o item abaixo de 1",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 6779,
+    "startTime": "2026-12-01T20:15:02.749Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toHaveValue(expected) failed\n\nLocator:  getByTestId('carrinho-quantidade-caneca-bug-hunter')\nExpected: \"1\"\nReceived: \"0\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveValue\" with timeout 5000ms\n  - waiting for getByTestId('carrinho-quantidade-caneca-bug-hunter')\n    14 × locator resolved to <input value=\"0\" type=\"text\" inputmode=\"numeric\" data-testid=\"carrinho-quantidade-caneca-bug-hunter\" class=\"w-10 bg-transparent text-center font-mono text-sm text-ink outline-none\"/>\n       - unexpected value \"0\"\n\n\n  119 |     await page.waitForTimeout(400);\n  120 |     await expect(page.getByTestId('carrinho-item-caneca-bug-hunter')).toBeVisible();\n> 121 |     await expect(page.getByTestId('carrinho-quantidade-caneca-bug-hunter')).toHaveValue('1');\n      |                                                                             ^\n  122 |   });\n  123 |\n  124 |   test('[SCN-009] Total do carrinho é a soma de preço × quantidade de cada item', async ({ page }) => {\n    at <project>\\tests\\compras-admin.spec.ts:121:77"
+  ]
+}

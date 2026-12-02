@@ -1,0 +1,2936 @@
+{
+  "schemaVersion": 1,
+  "id": "20261201-qarena-login-sessao-e-identidade-rodada-",
+  "title": "QARENA · Login, sessão e identidade (rodada 2)",
+  "createdAt": "2026-12-01T20:13:03.368Z",
+  "updatedAt": "2026-12-02T19:20:07.429Z",
+  "environment": "qarena",
+  "profiles": [
+    "sucesso",
+    "bloqueado",
+    "sem permissão",
+    "suspenso",
+    "primeiro acesso",
+    "pendente"
+  ],
+  "source": {
+    "type": "file",
+    "ref": "requirements/login.md",
+    "fingerprint": "d40a629564652580243f7980113d60c0dbc71a730b0c91ef52cba3ddabdba0cb",
+    "content": "# QARENA · Laboratório de Login: requisitos\n\nFonte: página pública de requisitos do QARENA (https://qarenaqa.vercel.app/requisitos, seção \"Login\"),\nconsultada em 2026-12-01. O QARENA é um ambiente educacional de testes, com bugs plantados de propósito.\nTodos os dados são fictícios.\n\n1. Usuário com status bloqueado não deve conseguir acessar o sistema\n2. Senha incorreta deve exibir uma mensagem clara informando que a senha está incorreta\n3. O e-mail informado deve ser validado, incluindo espaços em branco no início ou no fim\n4. O botão de entrar só deve ficar habilitado quando e-mail e senha estiverem preenchidos\n5. O formato do e-mail deve ser validado antes do envio do formulário\n6. Usuário sem permissão de acesso deve ver uma mensagem clara, nunca uma tela vazia\n7. Uma conta suspensa deve ser barrada no login, com uma mensagem clara explicando o motivo\n8. Depois de sair da conta, voltar no navegador não deve mostrar novamente uma tela autenticada\n9. A opção \"Lembrar-me\" deve realmente manter a sessão ativa por mais tempo quando marcada\n10. Uma conta em primeiro acesso deve ser obrigada a trocar a senha antes de continuar usando o sistema\n11. Um cadastro pendente de regularização não deve dar acesso ao restante do sistema até ser regularizado\n12. Depois de regularizar o cadastro, o status pendente não deve voltar a aparecer nos próximos logins\n13. Um cadastro pendente de regularização não deve conseguir finalizar compras acessando rotas diretamente pela URL\n"
+  },
+  "phases": {
+    "intake": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:13:03.368Z",
+      "notes": "Source registered: file:requirements/login.md"
+    },
+    "requirements": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:13:03.615Z",
+      "notes": "13 requisitos públicos + 1 implícito (login válido) + 4 de identidade (OWASP e Cadastro #5)"
+    },
+    "risks": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:13:03.767Z",
+      "notes": "6 riscos; novo RSK-006 (enumeração de contas)"
+    },
+    "strategy": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:13:03.838Z",
+      "notes": "STRATEGY.md: Chromium para todos; Firefox e WebKit para os requisitos de ausência (@matrix)"
+    },
+    "design": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:13:04.000Z",
+      "notes": "23 cenários; matriz de sessão e verificações OWASP adicionadas pelas melhorias genéricas"
+    },
+    "execution": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:14:33.340Z",
+      "notes": "Chromium (todos) + Firefox e WebKit (matriz)"
+    },
+    "triage": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:18:06.892Z",
+      "notes": "Severidade e prioridade reavaliadas individualmente; segurança graduada em dúvida, risco e vulnerabilidade."
+    },
+    "audit": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:20:08.822Z",
+      "notes": "Auditoria mecânica + revisão de evidências por amostragem (falhas críticas e altas)"
+    },
+    "report": {
+      "status": "done",
+      "updatedAt": "2026-12-01T20:20:08.904Z",
+      "notes": null
+    }
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "key": "9376d6fd344f2239",
+      "text": "Usuário com status bloqueado não deve conseguir acessar o sistema",
+      "source": "requisitos/Login #1",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-002",
+      "key": "fd08ba7678afab36",
+      "text": "Senha incorreta deve exibir uma mensagem clara informando que a senha está incorreta",
+      "source": "requisitos/Login #2",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-003",
+      "key": "26a6d4dc279650ed",
+      "text": "O e-mail informado deve ser validado, incluindo espaços em branco no início ou no fim",
+      "source": "requisitos/Login #3",
+      "ambiguities": [
+        "Não define se os espaços devem ser removidos (trim) ou rejeitados com mensagem"
+      ]
+    },
+    {
+      "id": "REQ-004",
+      "key": "8bd7c718e3f5d36c",
+      "text": "O botão de entrar só deve ficar habilitado quando e-mail e senha estiverem preenchidos",
+      "source": "requisitos/Login #4",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-005",
+      "key": "0834ad13ead9d793",
+      "text": "O formato do e-mail deve ser validado antes do envio do formulário",
+      "source": "requisitos/Login #5",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-006",
+      "key": "6a19de75053fb347",
+      "text": "Usuário sem permissão de acesso deve ver uma mensagem clara, nunca uma tela vazia",
+      "source": "requisitos/Login #6",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-007",
+      "key": "0617c0fcfcb09325",
+      "text": "Uma conta suspensa deve ser barrada no login, com uma mensagem clara explicando o motivo",
+      "source": "requisitos/Login #7",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-008",
+      "key": "498c8b037274be63",
+      "text": "Depois de sair da conta, voltar no navegador não deve mostrar novamente uma tela autenticada",
+      "source": "requisitos/Login #8",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-009",
+      "key": "5dc4abc327082f2f",
+      "text": "A opção \"Lembrar-me\" deve realmente manter a sessão ativa por mais tempo quando marcada",
+      "source": "requisitos/Login #9",
+      "ambiguities": [
+        "Não define a duração da sessão com e sem a opção, nem o comportamento ao reiniciar o navegador"
+      ]
+    },
+    {
+      "id": "REQ-010",
+      "key": "2c95e61927f66d89",
+      "text": "Uma conta em primeiro acesso deve ser obrigada a trocar a senha antes de continuar usando o sistema",
+      "source": "requisitos/Login #10",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-011",
+      "key": "7b85886dd627bfa2",
+      "text": "Um cadastro pendente de regularização não deve dar acesso ao restante do sistema até ser regularizado",
+      "source": "requisitos/Login #11",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-012",
+      "key": "3fe04d6612ab82b2",
+      "text": "Depois de regularizar o cadastro, o status pendente não deve voltar a aparecer nos próximos logins",
+      "source": "requisitos/Login #12",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-013",
+      "key": "c19042592ab1825f",
+      "text": "Um cadastro pendente de regularização não deve conseguir finalizar compras acessando rotas diretamente pela URL",
+      "source": "requisitos/Login #13",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-014",
+      "key": "91a577d9728ae12a",
+      "text": "Uma conta ativa com credenciais válidas acessa a área logada",
+      "source": "implicit: pré-condição de todos os demais requisitos de login",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-015",
+      "key": "0ba514830aa573e4",
+      "text": "Mensagens de falha de autenticação não revelam se a conta existe (OWASP Authentication Cheat Sheet: Authentication Responses)",
+      "source": "implicit: OWASP, aplicado a funcionalidades que identificam pessoas",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-016",
+      "key": "bd847517529e25ff",
+      "text": "A recuperação de senha responde da mesma forma para e-mails cadastrados e não cadastrados (OWASP Forgot Password Cheat Sheet)",
+      "source": "implicit: OWASP, aplicado a funcionalidades que identificam pessoas",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-017",
+      "key": "95f44c1f8a553a26",
+      "text": "O sistema deve avisar quando o e-mail informado no cadastro já estiver cadastrado",
+      "source": "requisitos/Cadastro #5 (impacta a análise de enumeração)",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-018",
+      "key": "986695c33846f3a4",
+      "text": "O e-mail é reconhecido no login sem diferenciar maiúsculas de minúsculas (normalização de identificador, OWASP WSTG-IDNT-04)",
+      "source": "implicit: OWASP WSTG-IDNT-04, objetivo de normalização de identificadores",
+      "ambiguities": []
+    }
+  ],
+  "risks": [
+    {
+      "id": "RSK-001",
+      "key": "c23fd5b76ee508b8",
+      "description": "Controle de acesso por status de conta falha (bloqueado, suspenso, pendente, primeiro acesso) e usuários sem direito entram no sistema",
+      "impact": "high",
+      "probability": "medium",
+      "level": "high",
+      "requirementIds": [
+        "REQ-001",
+        "REQ-007",
+        "REQ-010",
+        "REQ-011",
+        "REQ-013"
+      ],
+      "mitigation": "Um cenário negativo por perfil de status, P1"
+    },
+    {
+      "id": "RSK-002",
+      "key": "27b36e1e73e41e2d",
+      "description": "Sessão continua exposta após logout ou além do esperado, permitindo acesso indevido em computador compartilhado",
+      "impact": "high",
+      "probability": "medium",
+      "level": "high",
+      "requirementIds": [
+        "REQ-008",
+        "REQ-009"
+      ],
+      "mitigation": "Matriz de sessão: logout + voltar com histórico raso e profundo, acesso direto às rotas, captura imediata; Chromium, Firefox e WebKit"
+    },
+    {
+      "id": "RSK-003",
+      "key": "be11e72ae6ee1d81",
+      "description": "Mensagens de erro genéricas ou enganosas confundem o usuário e geram chamados de suporte",
+      "impact": "medium",
+      "probability": "high",
+      "level": "high",
+      "requirementIds": [
+        "REQ-002",
+        "REQ-003",
+        "REQ-006",
+        "REQ-007"
+      ],
+      "mitigation": "Verificar texto exibido em cada falha de login"
+    },
+    {
+      "id": "RSK-004",
+      "key": "603668a269be57cf",
+      "description": "Validações do formulário ausentes enviam dados inválidos e escondem a causa do erro",
+      "impact": "low",
+      "probability": "high",
+      "level": "medium",
+      "requirementIds": [
+        "REQ-003",
+        "REQ-004",
+        "REQ-005"
+      ],
+      "mitigation": "Cenários de borda do formulário (vazio, só e-mail, formato, espaços)"
+    },
+    {
+      "id": "RSK-005",
+      "key": "0559d0545e084c57",
+      "description": "Regressão na jornada principal (home → login → dashboard) impede o uso de todos os laboratórios",
+      "impact": "high",
+      "probability": "low",
+      "level": "medium",
+      "requirementIds": [
+        "REQ-014"
+      ],
+      "mitigation": "Cenário E2E da jornada principal"
+    },
+    {
+      "id": "RSK-006",
+      "key": "3e459b08be73dcf8",
+      "description": "Respostas de login, recuperação de senha ou cadastro revelam quais e-mails têm conta (enumeração), facilitando ataques direcionados",
+      "impact": "medium",
+      "probability": "medium",
+      "level": "medium",
+      "requirementIds": [
+        "REQ-002",
+        "REQ-015",
+        "REQ-016",
+        "REQ-017",
+        "REQ-018"
+      ],
+      "mitigation": "Comparar respostas para conta existente e inexistente nos três fluxos (OWASP WSTG-IDNT-04)"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "SCN-001",
+      "key": "2c992c71849a954c",
+      "title": "Conta ativa com credenciais válidas acessa a área logada",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-014"
+      ],
+      "riskIds": [
+        "RSK-005"
+      ],
+      "profile": "sucesso",
+      "data": null,
+      "state": "deslogado",
+      "preconditions": null,
+      "steps": null,
+      "expected": "Redireciona para /app com saudação e número da conta",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-002",
+      "key": "2d290ecb7054ccfa",
+      "title": "Usuário bloqueado é barrado no login",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "bloqueado",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Permanece em /login, sem acesso à área logada",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-003",
+      "key": "c501a7fe1dc2e160",
+      "title": "Senha incorreta informa claramente que a senha está incorreta",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "riskIds": [
+        "RSK-003"
+      ],
+      "profile": "sucesso",
+      "data": "senha incorreta",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Mensagem de erro citando a senha",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-004",
+      "key": "c04915a29dd02dcd",
+      "title": "E-mail com espaços no início e no fim é tratado pela validação",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "riskIds": [
+        "RSK-003",
+        "RSK-004"
+      ],
+      "profile": "sucesso",
+      "data": "e-mail com espaços nas pontas",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Autentica após remover os espaços ou avisa sobre o e-mail; nunca 'Usuário não encontrado'",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-005",
+      "key": "d958de97a2916248",
+      "title": "Botão Entrar fica desabilitado com e-mail e senha vazios",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "riskIds": [
+        "RSK-004"
+      ],
+      "profile": null,
+      "data": null,
+      "state": "formulário vazio",
+      "preconditions": null,
+      "steps": null,
+      "expected": "Botão Entrar desabilitado",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-006",
+      "key": "f62fce8d32c90f3e",
+      "title": "Botão Entrar continua desabilitado com apenas o e-mail preenchido",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "riskIds": [
+        "RSK-004"
+      ],
+      "profile": null,
+      "data": null,
+      "state": "só e-mail preenchido",
+      "preconditions": null,
+      "steps": null,
+      "expected": "Botão Entrar desabilitado",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-007",
+      "key": "e99f8f3db6a9ff63",
+      "title": "Formato de e-mail inválido é barrado antes do envio do formulário",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-005"
+      ],
+      "riskIds": [
+        "RSK-004"
+      ],
+      "profile": null,
+      "data": "e-mail sem @",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Mensagem sobre formato do e-mail antes da autenticação",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-008",
+      "key": "e84c9b885cdc5615",
+      "title": "Usuário sem permissão vê uma mensagem clara, nunca uma tela vazia",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "riskIds": [
+        "RSK-003"
+      ],
+      "profile": "sem permissão",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Mensagem clara sobre a falta de permissão",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-009",
+      "key": "059dc61330e5be81",
+      "title": "Conta suspensa é barrada com mensagem explicando o motivo",
+      "type": "negative",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "riskIds": [
+        "RSK-001",
+        "RSK-003"
+      ],
+      "profile": "suspenso",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Permanece em /login com 'Esta conta está suspensa e sem acesso ao sistema.'",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-010",
+      "key": "dfc06ed920fbdf49",
+      "title": "Depois de sair, voltar no navegador não mostra tela autenticada",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": "sucesso",
+      "data": null,
+      "state": "após logout",
+      "preconditions": null,
+      "steps": null,
+      "expected": "Voltar não exibe a área logada",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-011",
+      "key": "3f05c16302bce637",
+      "title": "Sem 'Lembrar-me', a sessão não sobrevive ao reinício do navegador",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-009"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": "sucesso",
+      "data": null,
+      "state": "navegador reiniciado",
+      "preconditions": null,
+      "steps": null,
+      "expected": "Sem a opção marcada, a sessão não é restaurada (a opção precisa fazer diferença)",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-012",
+      "key": "15b372d956dae0bc",
+      "title": "Conta em primeiro acesso é obrigada a trocar a senha antes de continuar",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-010"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "primeiro acesso",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Fluxo de troca de senha antes da área logada",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-013",
+      "key": "8a5ab414f90af0dd",
+      "title": "Cadastro pendente não acessa o restante do sistema antes de regularizar",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-011"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "pendente",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Fica restrito à regularização; não chega à área logada",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-014",
+      "key": "84918ae5df12acf7",
+      "title": "Após regularizar o cadastro, o status pendente não volta nos próximos logins",
+      "type": "regression",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-012"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "pendente",
+      "data": null,
+      "state": "cadastro regularizado",
+      "preconditions": null,
+      "steps": null,
+      "expected": "Logins seguintes vão direto à área logada",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-015",
+      "key": "f479c263abb954a9",
+      "title": "Cadastro pendente não finaliza compra acessando o checkout pela URL",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-013"
+      ],
+      "riskIds": [
+        "RSK-001"
+      ],
+      "profile": "pendente",
+      "data": "produto no carrinho",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Checkout bloqueado para cadastro pendente",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-016",
+      "key": "9c8b12e11a886834",
+      "title": "Da página inicial à área logada com conta e créditos visíveis",
+      "type": "e2e",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-014"
+      ],
+      "riskIds": [
+        "RSK-005"
+      ],
+      "profile": "sucesso",
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "Home → Entrar → login → dashboard com número da conta, créditos e laboratórios",
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-017",
+      "key": "1d4ef62cb88e6d5c",
+      "title": "Falha de login responde igual para conta existente e inexistente",
+      "type": "security",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-002",
+        "REQ-015"
+      ],
+      "riskIds": [
+        "RSK-006"
+      ],
+      "profile": null,
+      "data": "conta existente e inexistente, senha errada",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-018",
+      "key": "61f1919d8d44bda2",
+      "title": "Recuperação de senha responde igual para e-mail existente e inexistente",
+      "type": "security",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-016"
+      ],
+      "riskIds": [
+        "RSK-006"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-019",
+      "key": "963f9b542fcb805b",
+      "title": "Cadastro com e-mail já existente avisa o usuário",
+      "type": "functional",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-017"
+      ],
+      "riskIds": [
+        "RSK-006"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-020",
+      "key": "82fba58b1de1a578",
+      "title": "Login aceita o e-mail com letras maiúsculas",
+      "type": "boundary",
+      "layer": "web",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-018"
+      ],
+      "riskIds": [
+        "RSK-006"
+      ],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-021",
+      "key": "5cea25730a02aaff",
+      "title": "Após navegar por várias páginas e sair, voltar três vezes não mostra área autenticada",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": "histórico profundo",
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-022",
+      "key": "931ac4a513e38fff",
+      "title": "Após sair, acesso direto às rotas protegidas não mostra área autenticada",
+      "type": "security",
+      "layer": "web",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": "após logout",
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-023",
+      "key": "1bccb86cb628ea6d",
+      "title": "Captura imediata ao voltar após o logout não exibe conteúdo protegido",
+      "type": "security",
+      "layer": "web",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "riskIds": [
+        "RSK-002"
+      ],
+      "profile": null,
+      "data": null,
+      "state": "transição",
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "knownBug": null
+    }
+  ],
+  "executions": [
+    {
+      "id": "EXE-001",
+      "scenarioId": "SCN-017",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:13:06.993Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 10656,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Identidade · enumeração de contas e normalização (OWASP WSTG-IDNT-04) › [SCN-017] Falha de login responde igual para conta existente e inexistente:chromium:2026-12-01T20:13:06.993Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/6f2246918ffb-scn-017-chromium-scn-017-falha-de-login-responde-igual-para-.json",
+          "sha256": "6f2246918ffbc84fdfdb38b527c7e5894d0ad7310b6329e19904365c66d90156",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/391a5abd696f-conta-existente-a8e1bd42c125b0f2510958d729716742e8c493b1.png",
+          "sha256": "391a5abd696f334fc0db4de554ef874d5ca3886f20286de590d40d88f7b20fc7",
+          "label": "conta-existente (chromium)"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/4987d8d8f669-test-finished-1.png",
+          "sha256": "4987d8d8f669f3a8f4c0d164c56691081c34bd51a7a87a0734e4dbfd4521e1e1",
+          "label": "screenshot (chromium)"
+        }
+      ],
+      "fingerprint": "a6b66bdc1c65eb2b9926a89e8193a77eac785f56404d9b85ef8e715861034e86"
+    },
+    {
+      "id": "EXE-002",
+      "scenarioId": "SCN-018",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:13:18.419Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 4712,
+      "notes": null,
+      "actual": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: \"Esqueci minha senha Informe o e-mail da sua conta para receber um link de recuperação. Enviamos um link de recuperação para o seu e-mail. Confira sua caixa de entrada. Abrir caixa de entrada Voltar para o login\"\nReceived: \"Esqueci minha senha Informe o e-mail da sua conta para receber um link de recuperação. E-mail não cadastrado. Voltar para o login\"\n\n  33 |     const existente = await resposta(contas.sucesso, 'recuperacao-conta-existente');",
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Identidade · enumeração de contas e normalização (OWASP WSTG-IDNT-04) › [SCN-018] Recuperação de senha responde igual para e-mail existente e inexistente:chromium:2026-12-01T20:13:18.419Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/1d439f36f983-scn-018-chromium-scn-018-recuperacao-de-senha-responde-igual.json",
+          "sha256": "1d439f36f9838abfe6e493177095b8236140c8f8705e9ec0f7ca2dcb3699a304",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/66e7c01de02b-recuperacao-conta-existente-d9f652fef1cb5493906e26aabd098cf1.png",
+          "sha256": "66e7c01de02b711a5bd71a55b74fc6c15f77776a1a1cc5c082c1a6fe76e1a518",
+          "label": "recuperacao-conta-existente (chromium)"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/4ce013ab447c-recuperacao-conta-inexistente-94567c42ea804c705630193ffa657a.png",
+          "sha256": "4ce013ab447caa1dc933c58887c088a79eefb090da1a22a8e4115e1b6e04e6b1",
+          "label": "recuperacao-conta-inexistente (chromium)"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/4ce013ab447c-test-failed-1.png",
+          "sha256": "4ce013ab447caa1dc933c58887c088a79eefb090da1a22a8e4115e1b6e04e6b1",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/3a923122ba5b-error-context.md",
+          "sha256": "3a923122ba5beeef0791e8d5f29c0755c282ec0422165ce00435c472f25e2652",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "e13dc18f6ff00dd15dfa6cde5d7ba7913f9b2680e556fb09965dd5bb43f7723e"
+    },
+    {
+      "id": "EXE-003",
+      "scenarioId": "SCN-019",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:13:25.456Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 6546,
+      "notes": null,
+      "actual": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('modal-cadastro-sucesso')\nExpected: 0\nReceived: 1\nTimeout:  5000ms",
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Identidade · enumeração de contas e normalização (OWASP WSTG-IDNT-04) › [SCN-019] Cadastro com e-mail já existente avisa o usuário:chromium:2026-12-01T20:13:25.456Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/bd003e0873c0-scn-019-chromium-scn-019-cadastro-com-e-mail-ja-existente-av.json",
+          "sha256": "bd003e0873c05af49bf7a6036cb4bbfcdd6a70749917cb5705a1da2c5c304f87",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/f43da1af5cb1-test-failed-1.png",
+          "sha256": "f43da1af5cb178873c34ca0fbea1f0afdc4094bd37544fb83c60f1a04ca60449",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/0725aced9bcb-error-context.md",
+          "sha256": "0725aced9bcbee9d5d60d77080b8ef5d3ed34a1dfadbf40f2cd9ad1de278d4ea",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "7b306968b74c13aeecac7de0617ec2f56eff7a3d0490f9492e2ed7b8a7a13aae"
+    },
+    {
+      "id": "EXE-004",
+      "scenarioId": "SCN-020",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:13:33.101Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 6067,
+      "notes": null,
+      "actual": "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/app$/\nReceived string:  \"https://qarenaqa.vercel.app/login\"\nTimeout: 5000ms\n",
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Identidade · enumeração de contas e normalização (OWASP WSTG-IDNT-04) › [SCN-020] Login aceita o e-mail com letras maiúsculas:chromium:2026-12-01T20:13:33.101Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/c253ba45b2d3-scn-020-chromium-scn-020-login-aceita-o-e-mail-com-letras-ma.json",
+          "sha256": "c253ba45b2d3011bceea0b66ca4dae28e6bd4e55736bbbaedc94f6f372b1c6fd",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/914da36658ba-test-failed-1.png",
+          "sha256": "914da36658ba04abb82bab02c1b0c53843245a5f80918edfec55cd2e92d5ec97",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/b8af3ccee212-error-context.md",
+          "sha256": "b8af3ccee21260db3b3d7eb902f794bd9f4060af9a5f6e76a5092a04230751b6",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "c222ae05d13ea194ad2062d0e49a5861cc96a060350d9fd1dd192cf89e7ed3fa"
+    },
+    {
+      "id": "EXE-005",
+      "scenarioId": "SCN-010",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:13:39.888Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 1997,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Sessão · matriz de logout (requisito de ausência) › [SCN-010] Depois de sair, voltar no navegador não mostra tela autenticada:chromium:2026-12-01T20:13:39.888Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/1d63c3ce67ef-scn-010-chromium-scn-010-depois-de-sair-voltar-no-navegador-.json",
+          "sha256": "1d63c3ce67efe4fae9e2a767043b53eeb44c50dfc71554a2f29ad417a8bc34fb",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/538e95b0987a-test-finished-1.png",
+          "sha256": "538e95b0987aa72e5c597f45d1f1e35c4d6d6429b65ef5a6c4c6ed0fe75f41ef",
+          "label": "screenshot (chromium)"
+        }
+      ],
+      "fingerprint": "c0da7709461049327f8b48c9efa6cdbe854546e03e6411dbdc3c4beec83dd6b2"
+    },
+    {
+      "id": "EXE-006",
+      "scenarioId": "SCN-021",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:13:41.994Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 2910,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Sessão · matriz de logout (requisito de ausência) › [SCN-021] Após navegar por várias páginas e sair, voltar três vezes não mostra área autenticada:chromium:2026-12-01T20:13:41.994Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/809ef2c7deb8-scn-021-chromium-scn-021-apos-navegar-por-varias-paginas-e-s.json",
+          "sha256": "809ef2c7deb873a4f5daf0482cabaf0651ba3366b94d49a2dd3c6e2c6e69022d",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/538e95b0987a-test-finished-1.png",
+          "sha256": "538e95b0987aa72e5c597f45d1f1e35c4d6d6429b65ef5a6c4c6ed0fe75f41ef",
+          "label": "screenshot (chromium)"
+        }
+      ],
+      "fingerprint": "37f8cb17566a1ae3e27f7976f325ebf3331068db1c1bc9efa0f937fe5683f111"
+    },
+    {
+      "id": "EXE-007",
+      "scenarioId": "SCN-022",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:13:44.918Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 7443,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Sessão · matriz de logout (requisito de ausência) › [SCN-022] Após sair, acesso direto às rotas protegidas não mostra área autenticada:chromium:2026-12-01T20:13:44.918Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/0af6268fb5c4-scn-022-chromium-scn-022-apos-sair-acesso-direto-as-rotas-pr.json",
+          "sha256": "0af6268fb5c45dae24f3f00e0b4db40920f5c6dd68ecf7f9e7566fd44358f5b1",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/538e95b0987a-test-finished-1.png",
+          "sha256": "538e95b0987aa72e5c597f45d1f1e35c4d6d6429b65ef5a6c4c6ed0fe75f41ef",
+          "label": "screenshot (chromium)"
+        }
+      ],
+      "fingerprint": "b59afc5e74e37ed6bab946bfe8e92092b21cb2a9fdd17e0429d98a0eaeb9c2b7"
+    },
+    {
+      "id": "EXE-008",
+      "scenarioId": "SCN-023",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:13:52.381Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 1321,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Sessão · matriz de logout (requisito de ausência) › [SCN-023] Captura imediata ao voltar após o logout não exibe conteúdo protegido:chromium:2026-12-01T20:13:52.381Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/78d046738c9e-scn-023-chromium-scn-023-captura-imediata-ao-voltar-apos-o-l.json",
+          "sha256": "78d046738c9eee506bfc827e3c4418ca9c537ead3ea573c26fe1da9052e69e61",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/96446ed4b980-imediatamente-apos-voltar-a8e14b210eda14bb96291ef7f1cf6d7ecc.png",
+          "sha256": "96446ed4b9800ed96e1516d54fcb54d20a77d315272c75bdb3b6b484564eef38",
+          "label": "imediatamente-apos-voltar (chromium)"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/538e95b0987a-test-finished-1.png",
+          "sha256": "538e95b0987aa72e5c597f45d1f1e35c4d6d6429b65ef5a6c4c6ed0fe75f41ef",
+          "label": "screenshot (chromium)"
+        }
+      ],
+      "fingerprint": "dcc3ffb70c50ba1551b765f51c106cfc12064b7b389d98d7118c6f01e7536b38"
+    },
+    {
+      "id": "EXE-009",
+      "scenarioId": "SCN-010",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:13:06.992Z",
+      "executor": "playwright/firefox",
+      "environment": "qarena",
+      "durationMs": 13897,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Sessão · matriz de logout (requisito de ausência) › [SCN-010] Depois de sair, voltar no navegador não mostra tela autenticada:firefox:2026-12-01T20:13:06.992Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/ea38d7b2c5a8-scn-010-firefox-scn-010-depois-de-sair-voltar-no-navegador-n.json",
+          "sha256": "ea38d7b2c5a8a8757ecca3c0619790cb9b77d80e75ee39615a64366ef9acab09",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/64b147ef4c01-test-finished-1.png",
+          "sha256": "64b147ef4c01561a97710364343bfd4c1fe6490ee59eb3165120798b7a181a45",
+          "label": "screenshot (firefox)"
+        }
+      ],
+      "fingerprint": "f62557ddce5b5c8805f5faca1241ea896c2b913787e0e73d0834f64f186c8782"
+    },
+    {
+      "id": "EXE-010",
+      "scenarioId": "SCN-021",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:13:27.973Z",
+      "executor": "playwright/firefox",
+      "environment": "qarena",
+      "durationMs": 4257,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Sessão · matriz de logout (requisito de ausência) › [SCN-021] Após navegar por várias páginas e sair, voltar três vezes não mostra área autenticada:firefox:2026-12-01T20:13:27.973Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/df50ef973438-scn-021-firefox-scn-021-apos-navegar-por-varias-paginas-e-sa.json",
+          "sha256": "df50ef97343859115a8e0ae4489aa07cc94aca9809aa28eeea5518dc0089edac",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/64b147ef4c01-test-finished-1.png",
+          "sha256": "64b147ef4c01561a97710364343bfd4c1fe6490ee59eb3165120798b7a181a45",
+          "label": "screenshot (firefox)"
+        }
+      ],
+      "fingerprint": "1f2327cafc8af952ba4eaba46a5759f3d1db0258279380195a84cfb807712571"
+    },
+    {
+      "id": "EXE-011",
+      "scenarioId": "SCN-022",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:13:32.249Z",
+      "executor": "playwright/firefox",
+      "environment": "qarena",
+      "durationMs": 8956,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Sessão · matriz de logout (requisito de ausência) › [SCN-022] Após sair, acesso direto às rotas protegidas não mostra área autenticada:firefox:2026-12-01T20:13:32.249Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/69908ba4dfab-scn-022-firefox-scn-022-apos-sair-acesso-direto-as-rotas-pro.json",
+          "sha256": "69908ba4dfab8e9274b0070c0f135f21e7d18434ff489979a141fd0d316aadbe",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/64b147ef4c01-test-finished-1.png",
+          "sha256": "64b147ef4c01561a97710364343bfd4c1fe6490ee59eb3165120798b7a181a45",
+          "label": "screenshot (firefox)"
+        }
+      ],
+      "fingerprint": "03c4c088d0a2e602f44ec5c3d178c31f716ed0c64bb0315fc14993a77bc844aa"
+    },
+    {
+      "id": "EXE-012",
+      "scenarioId": "SCN-023",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:13:41.220Z",
+      "executor": "playwright/firefox",
+      "environment": "qarena",
+      "durationMs": 2610,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Sessão · matriz de logout (requisito de ausência) › [SCN-023] Captura imediata ao voltar após o logout não exibe conteúdo protegido:firefox:2026-12-01T20:13:41.220Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/a1a678b34727-scn-023-firefox-scn-023-captura-imediata-ao-voltar-apos-o-lo.json",
+          "sha256": "a1a678b347272c45115d9efadecdbc18adfa177002cc6087ca09f3eb615542a7",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/64b147ef4c01-imediatamente-apos-voltar-dd7c3cc960ca860ba7a0325121f4bd2ed2.png",
+          "sha256": "64b147ef4c01561a97710364343bfd4c1fe6490ee59eb3165120798b7a181a45",
+          "label": "imediatamente-apos-voltar (firefox)"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/64b147ef4c01-test-finished-1.png",
+          "sha256": "64b147ef4c01561a97710364343bfd4c1fe6490ee59eb3165120798b7a181a45",
+          "label": "screenshot (firefox)"
+        }
+      ],
+      "fingerprint": "1d880703cc635a4a74353a23f9a1908ca7f9ac7e545047a0398839dc61c5651b"
+    },
+    {
+      "id": "EXE-013",
+      "scenarioId": "SCN-010",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:13:06.984Z",
+      "executor": "playwright/webkit",
+      "environment": "qarena",
+      "durationMs": 15697,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Sessão · matriz de logout (requisito de ausência) › [SCN-010] Depois de sair, voltar no navegador não mostra tela autenticada:webkit:2026-12-01T20:13:06.984Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/285b6887eebb-scn-010-webkit-scn-010-depois-de-sair-voltar-no-navegador-na.json",
+          "sha256": "285b6887eebbcae03b529f9222b3d56633aa198c4e5923861ef79e1853ee3c35",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/5de50e2039cd-test-finished-1.png",
+          "sha256": "5de50e2039cd0b8cbd87743ed8793ba8699b93cf83341e1790beac10d6189013",
+          "label": "screenshot (webkit)"
+        }
+      ],
+      "fingerprint": "2c5ad264799938669b1f17a3f49b3033b00e9b3dab9b9ba1187528bacd995e3a"
+    },
+    {
+      "id": "EXE-014",
+      "scenarioId": "SCN-021",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:13:23.486Z",
+      "executor": "playwright/webkit",
+      "environment": "qarena",
+      "durationMs": 9655,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Sessão · matriz de logout (requisito de ausência) › [SCN-021] Após navegar por várias páginas e sair, voltar três vezes não mostra área autenticada:webkit:2026-12-01T20:13:23.486Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/27c903eddbe3-scn-021-webkit-scn-021-apos-navegar-por-varias-paginas-e-sai.json",
+          "sha256": "27c903eddbe351d4b6b0f74fb1c5c44864dc60f2b7e8c64e209dca3ef2fa0fcb",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/5de50e2039cd-test-finished-1.png",
+          "sha256": "5de50e2039cd0b8cbd87743ed8793ba8699b93cf83341e1790beac10d6189013",
+          "label": "screenshot (webkit)"
+        }
+      ],
+      "fingerprint": "d6ba5213ea208fe4944fa23d1bc1076551a2055cd419f96f286a118d5e583538"
+    },
+    {
+      "id": "EXE-015",
+      "scenarioId": "SCN-022",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:13:33.159Z",
+      "executor": "playwright/webkit",
+      "environment": "qarena",
+      "durationMs": 22871,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Sessão · matriz de logout (requisito de ausência) › [SCN-022] Após sair, acesso direto às rotas protegidas não mostra área autenticada:webkit:2026-12-01T20:13:33.159Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/596a6d56cb97-scn-022-webkit-scn-022-apos-sair-acesso-direto-as-rotas-prot.json",
+          "sha256": "596a6d56cb97c4c196aaa6ada5189fc949724003cb54ab416015c09f0bb43589",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/e3b0c44298fc-test-finished-1.png",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "label": "screenshot (webkit)"
+        }
+      ],
+      "fingerprint": "67de51018d3788868f21e1f3846013e4a4e7f43dacc6942aa247f5481ec7dd8c"
+    },
+    {
+      "id": "EXE-016",
+      "scenarioId": "SCN-023",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:13:56.048Z",
+      "executor": "playwright/webkit",
+      "environment": "qarena",
+      "durationMs": 4131,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Sessão · matriz de logout (requisito de ausência) › [SCN-023] Captura imediata ao voltar após o logout não exibe conteúdo protegido:webkit:2026-12-01T20:13:56.048Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/3730df8f42f3-scn-023-webkit-scn-023-captura-imediata-ao-voltar-apos-o-log.json",
+          "sha256": "3730df8f42f356df37feb63a69ce243484b532d49c76a2b7f5317742859cd157",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/5de50e2039cd-imediatamente-apos-voltar-81fd28782cd4be3dbae0039892f2ffc792.png",
+          "sha256": "5de50e2039cd0b8cbd87743ed8793ba8699b93cf83341e1790beac10d6189013",
+          "label": "imediatamente-apos-voltar (webkit)"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/154345932711-test-finished-1.png",
+          "sha256": "1543459327115b5d52703bba8c560a56d19ff8c686b1d8cc5a936e6a3308be93",
+          "label": "screenshot (webkit)"
+        }
+      ],
+      "fingerprint": "afeb6eb244dd4722956a76e371e3d18cfb0c6397866b67fdee94f047b97545c2"
+    },
+    {
+      "id": "EXE-017",
+      "scenarioId": "SCN-014",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:13:53.714Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 7782,
+      "notes": null,
+      "actual": "Error: expect(page).not.toHaveURL(expected) failed\n\nExpected pattern: not /\\/regularizacao$/\nReceived string: \"https://qarenaqa.vercel.app/regularizacao\"\nTimeout: 5000ms\n",
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Cadastro pendente (cenários que ficaram planejados na rodada 1) › [SCN-014] Após regularizar o cadastro, o status pendente não volta no próximo login:chromium:2026-12-01T20:13:53.714Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/a46ba7a51faf-scn-014-chromium-scn-014-apos-regularizar-o-cadastro-o-statu.json",
+          "sha256": "a46ba7a51faf6ba20bbc86e702d3609d6633450ff56a6e8517a76309848b3f7b",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/b095032a2661-apos-regularizar-c1168e775251ca7f487c99f8d5d69eea96e70922.png",
+          "sha256": "b095032a2661211942b7c9b3ab1e7ed8ff3a24b31f530d97b5376800d20f2809",
+          "label": "apos-regularizar (chromium)"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/026a3067ccbe-test-failed-1.png",
+          "sha256": "026a3067ccbeb480955f867b2f52fad8d9612be311cba43cc81b28052ddb611c",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/3c30e05496c8-error-context.md",
+          "sha256": "3c30e05496c82a6ddb536f1ba127ebee7867cb4f601671f36f79342c5e6f6a1d",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "250f0825272cfd7acb436ee050262b6f3c6f128a17c494f6319f29c49502c39f"
+    },
+    {
+      "id": "EXE-018",
+      "scenarioId": "SCN-015",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:14:01.970Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 7494,
+      "notes": null,
+      "actual": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('checkout-sucesso')\nExpected: 0\nReceived: 1\nTimeout:  5000ms",
+      "sourceRef": "playwright:identidade-sessao.spec.ts:identidade-sessao.spec.ts › Cadastro pendente (cenários que ficaram planejados na rodada 1) › [SCN-015] Cadastro pendente não finaliza compra acessando o checkout pela URL:chromium:2026-12-01T20:14:01.970Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/1838582288ec-scn-015-chromium-scn-015-cadastro-pendente-nao-finaliza-comp.json",
+          "sha256": "1838582288ec7b5ea05f69a33d762d113f322a31857cb7aa0c46bb1b7921df42",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/e7b5ca637cc1-test-failed-1.png",
+          "sha256": "e7b5ca637cc1ee848989d1bcf2d2341c24f3550887cf70659b9217e8e675bc05",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/ef3ee6701502-error-context.md",
+          "sha256": "ef3ee6701502f52ba6957f44528933b401d4464038236d490b90ee0e4c36dd62",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "29d8baf6adb20802248e8470da8b709fa3241922cb71d82309cfc5ea2af0d9cd"
+    },
+    {
+      "id": "EXE-019",
+      "scenarioId": "SCN-001",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:13:06.974Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 10297,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:login.spec.ts:login.spec.ts › Login · perfis de acesso › [SCN-001] Conta ativa com credenciais válidas acessa a área logada:chromium:2026-12-01T20:13:06.974Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/20b43350a17d-scn-001-chromium-scn-001-conta-ativa-com-credenciais-validas.json",
+          "sha256": "20b43350a17db491cd1c3c59d3803f1e96325df3eb593de5d44276a54179b7b6",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/3c9c75ab5545-test-finished-1.png",
+          "sha256": "3c9c75ab5545275f8e92893722d60ee318aed496e04158477f497431049c2c73",
+          "label": "screenshot (chromium)"
+        }
+      ],
+      "fingerprint": "a249d41cd480f9e1487bc0120bba45621b4a7bf5d6145234b34903a74dd19ffd"
+    },
+    {
+      "id": "EXE-020",
+      "scenarioId": "SCN-002",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:13:18.057Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 6884,
+      "notes": null,
+      "actual": "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/login$/\nReceived string:  \"https://qarenaqa.vercel.app/app\"\nTimeout: 5000ms\n",
+      "sourceRef": "playwright:login.spec.ts:login.spec.ts › Login · perfis de acesso › [SCN-002] Usuário bloqueado é barrado no login:chromium:2026-12-01T20:13:18.057Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/015da2257f13-scn-002-chromium-scn-002-usuario-bloqueado-e-barrado-no-logi.json",
+          "sha256": "015da2257f13b70757d70366067431bbd9fbca39625ef0c16ba08eaf9fc4c8f8",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/d5a8a0102971-test-failed-1.png",
+          "sha256": "d5a8a0102971f521272ebd123a026ab948894abd9c3099c45482d988eef75bbf",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/061321f41bad-error-context.md",
+          "sha256": "061321f41bad4e9a91a6ab228447db444ef9551b2d3e0c5e6853a3999c7b7630",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "83215e092a49084679d510716ef5f2c176cf2ae88f6f2f85cb4c08b7aa62123d"
+    },
+    {
+      "id": "EXE-021",
+      "scenarioId": "SCN-008",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:13:25.827Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 6959,
+      "notes": null,
+      "actual": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByTestId('dashboard-conteudo')\nExpected pattern: /permiss/i\nReceived string:  \"\"\nTimeout: 5000ms",
+      "sourceRef": "playwright:login.spec.ts:login.spec.ts › Login · perfis de acesso › [SCN-008] Usuário sem permissão vê uma mensagem clara, nunca uma tela vazia:chromium:2026-12-01T20:13:25.827Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/8958d6e16e61-scn-008-chromium-scn-008-usuario-sem-permissao-ve-uma-mensag.json",
+          "sha256": "8958d6e16e614e2af2326b53c9e4fd654cdb8b6122d8ed99d22f5c7e3819f38d",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/682bb30f35c0-test-failed-1.png",
+          "sha256": "682bb30f35c06d6374de71489d89b9bb8f9c03494ea254878d8bcde3423a2fe4",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/eeb400955ec0-error-context.md",
+          "sha256": "eeb400955ec08d965503b70242c9cec8a8f51918cbd219979e145a526cc32f5b",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "6ac6fe15297ae0954263864f54fbbb4cf01d221851ffd1160dda7cbfa3cc22b0"
+    },
+    {
+      "id": "EXE-022",
+      "scenarioId": "SCN-009",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:13:33.749Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 1209,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:login.spec.ts:login.spec.ts › Login · perfis de acesso › [SCN-009] Conta suspensa é barrada com mensagem explicando o motivo:chromium:2026-12-01T20:13:33.749Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/ab58523f2a86-scn-009-chromium-scn-009-conta-suspensa-e-barrada-com-mensag.json",
+          "sha256": "ab58523f2a86b4557cafe429fc75183d76e6927bc27952e2cc7734f033b2cb29",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/ff316e8d86ed-test-finished-1.png",
+          "sha256": "ff316e8d86ed7a63e3c7a1063adeaee8b2b5dcbd7c622fb310fcfe1e265b1e5d",
+          "label": "screenshot (chromium)"
+        }
+      ],
+      "fingerprint": "366f181dec9e8a980781bc9a686b0dc7b6ec240f92c898bf75f2994e004efaed"
+    },
+    {
+      "id": "EXE-023",
+      "scenarioId": "SCN-012",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:13:35.088Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 6697,
+      "notes": null,
+      "actual": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('dashboard-saudacao')\nExpected: 0\nReceived: 1\nTimeout:  5000ms",
+      "sourceRef": "playwright:login.spec.ts:login.spec.ts › Login · perfis de acesso › [SCN-012] Conta em primeiro acesso é obrigada a trocar a senha antes de continuar:chromium:2026-12-01T20:13:35.088Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/a6e7a431ba26-scn-012-chromium-scn-012-conta-em-primeiro-acesso-e-obrigada.json",
+          "sha256": "a6e7a431ba26a02fa8dc187f0d64f04768f7203f0605bdc6538cd56180730644",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/362646a88425-test-failed-1.png",
+          "sha256": "362646a88425026a05c789e0b1c5495bc0dfe1f84d56a5e57f64436cba6cf660",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/23edd237cddf-error-context.md",
+          "sha256": "23edd237cddf4bb237e5bd9ae0afd2d131fa53ae409dfee53fe0585980f620f7",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "8212c751a253b14100d72de065767d614a3d3175bb1804202d95c108ed6a0e90"
+    },
+    {
+      "id": "EXE-024",
+      "scenarioId": "SCN-013",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:13:42.350Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 6801,
+      "notes": null,
+      "actual": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('dashboard-saudacao')\nExpected: 0\nReceived: 1\nTimeout:  5000ms",
+      "sourceRef": "playwright:login.spec.ts:login.spec.ts › Login · perfis de acesso › [SCN-013] Cadastro pendente não acessa o restante do sistema antes de regularizar:chromium:2026-12-01T20:13:42.350Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/f0e0a8828606-scn-013-chromium-scn-013-cadastro-pendente-nao-acessa-o-rest.json",
+          "sha256": "f0e0a88286069c4cac18c4899737c70af15326485ffb6cd2d5bed4f7cdb5eaa7",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/79f1a7c99b64-test-failed-1.png",
+          "sha256": "79f1a7c99b6445141b448cf84f1ffd8dd6b525252724a1a380f8cf8e8911d73b",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/c0528fa2e24a-error-context.md",
+          "sha256": "c0528fa2e24a593e0c0f8b595b80b350894190baffaac68b3830e52b71321105",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "d057e30752ca15847b30e74c975f1509906f8e181b46b1b10167dd1c714f2294"
+    },
+    {
+      "id": "EXE-025",
+      "scenarioId": "SCN-003",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:13:49.897Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 5912,
+      "notes": null,
+      "actual": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByTestId('login-msg-erro-geral')\nExpected pattern: /senha/i\nReceived string:  \"Usuário não encontrado\"\nTimeout: 5000ms",
+      "sourceRef": "playwright:login.spec.ts:login.spec.ts › Login · validações do formulário › [SCN-003] Senha incorreta informa claramente que a senha está incorreta:chromium:2026-12-01T20:13:49.897Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/7fc368c68c8b-scn-003-chromium-scn-003-senha-incorreta-informa-claramente-.json",
+          "sha256": "7fc368c68c8b8f9ba0c1921285b8f61aadd35c130ea0e2c70fe8c4d266d2be1d",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/432849d601c3-test-failed-1.png",
+          "sha256": "432849d601c303e9be16e2de3a1499444ef74a28bef37ed3e79ce2ceb884a584",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/3ede69e6ac60-error-context.md",
+          "sha256": "3ede69e6ac60aa09256fadae0a1fbde611842fb022ce06e368bb1796a38089f6",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "60c4ae43946fc5aee3705cce3b969c7440191bb6bdf4a66c2ea210fe23246b52"
+    },
+    {
+      "id": "EXE-026",
+      "scenarioId": "SCN-004",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:13:56.585Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 6684,
+      "notes": null,
+      "actual": "Error: expect(locator).not.toHaveText(expected) failed\n\nLocator:  getByTestId('login-msg-erro-geral')\nExpected: not \"Usuário não encontrado\"\nReceived: \"Usuário não encontrado\"\nTimeout:  5000ms",
+      "sourceRef": "playwright:login.spec.ts:login.spec.ts › Login · validações do formulário › [SCN-004] E-mail com espaços no início e no fim é tratado pela validação:chromium:2026-12-01T20:13:56.585Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/80055688e8d1-scn-004-chromium-scn-004-e-mail-com-espacos-no-inicio-e-no-f.json",
+          "sha256": "80055688e8d10855872918b96d15fd847a951ef04d245235fac464798dbe7e27",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/260a351807fb-test-failed-1.png",
+          "sha256": "260a351807fb6c58080f1ec0cd39905f876904ed02c216627c0e0f88c91efb30",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/384477fee556-error-context.md",
+          "sha256": "384477fee556d09ccc68e57543b38c3194fb9331fbb097b04eefb4059ada61b5",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "a12efd4caa1cef5e1610b537dcf563160cf25809bb976bacd4750449e88f0976"
+    },
+    {
+      "id": "EXE-027",
+      "scenarioId": "SCN-005",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:14:03.862Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 5760,
+      "notes": null,
+      "actual": "Error: expect(locator).toBeDisabled() failed\n\nLocator:  getByTestId('login-btn-entrar')\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms",
+      "sourceRef": "playwright:login.spec.ts:login.spec.ts › Login · validações do formulário › [SCN-005] Botão Entrar fica desabilitado com e-mail e senha vazios:chromium:2026-12-01T20:14:03.862Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/e4cd4e256723-scn-005-chromium-scn-005-botao-entrar-fica-desabilitado-com-.json",
+          "sha256": "e4cd4e2567238f778ba04f1d9d8f9c8a71c263aaf238a1a2a17e211cd8b58498",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/538e95b0987a-test-failed-1.png",
+          "sha256": "538e95b0987aa72e5c597f45d1f1e35c4d6d6429b65ef5a6c4c6ed0fe75f41ef",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/a78e13e6433d-error-context.md",
+          "sha256": "a78e13e6433d79506594ce12c30281ed10bc07ba527e1cefbb91878d3f789980",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "05f8b9e4b1afe237edd52628c5275cc02b69725085d95e56c4024af3ec9b929d"
+    },
+    {
+      "id": "EXE-028",
+      "scenarioId": "SCN-006",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:14:10.147Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 5805,
+      "notes": null,
+      "actual": "Error: expect(locator).toBeDisabled() failed\n\nLocator:  getByTestId('login-btn-entrar')\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms",
+      "sourceRef": "playwright:login.spec.ts:login.spec.ts › Login · validações do formulário › [SCN-006] Botão Entrar continua desabilitado com apenas o e-mail preenchido:chromium:2026-12-01T20:14:10.147Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/9f8237e76825-scn-006-chromium-scn-006-botao-entrar-continua-desabilitado-.json",
+          "sha256": "9f8237e768251843ea9c59f55812ee148603dab188af685262308a7a4f86991b",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/c981ae1a54fd-test-failed-1.png",
+          "sha256": "c981ae1a54fd6b9d0556561a9e9aa9fde8a1d6f6cbea07268f80ffcb616861f2",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/fb45abfa87f1-error-context.md",
+          "sha256": "fb45abfa87f145ad27620f0fe599e2154c152e81c4c649fe2b17f633487a45e7",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "f43d0c9b52c315e11457021e36c8e5220c8783578e0feadfb4b3c903be7b3685"
+    },
+    {
+      "id": "EXE-029",
+      "scenarioId": "SCN-007",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:14:16.475Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 5879,
+      "notes": null,
+      "actual": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText(/e-?mail (inválido|válido)|formato/i)\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found",
+      "sourceRef": "playwright:login.spec.ts:login.spec.ts › Login · validações do formulário › [SCN-007] Formato de e-mail inválido é barrado antes do envio do formulário:chromium:2026-12-01T20:14:16.475Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/0e4a601d2b58-scn-007-chromium-scn-007-formato-de-e-mail-invalido-e-barrad.json",
+          "sha256": "0e4a601d2b5860a60aa5cd30bfb77ff29dbfaf765561864edc5fe2e460738fc9",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/c320cfed6282-test-failed-1.png",
+          "sha256": "c320cfed6282d95d73f342d9ddb071b21831250cb72c90440cb264ff4d1dedca",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/b253d0cb8c4c-error-context.md",
+          "sha256": "b253d0cb8c4c27c6681535dd1d3962d65180928bd2b1bdb219112c069b2fefb9",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "4d0fb6ab8f3dcb164744f0d22c3cd83bab89bdcd30fc77bd015d102cb3e706fa"
+    },
+    {
+      "id": "EXE-030",
+      "scenarioId": "SCN-011",
+      "status": "failed",
+      "executedAt": "2026-12-01T20:14:22.901Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 7973,
+      "notes": null,
+      "actual": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('dashboard-saudacao')\nExpected: 0\nReceived: 1\nTimeout:  5000ms",
+      "sourceRef": "playwright:login.spec.ts:login.spec.ts › Login · sessão › [SCN-011] Sem \"Lembrar-me\", a sessão não sobrevive ao reinício do navegador:chromium:2026-12-01T20:14:22.901Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/6a2abdded311-scn-011-chromium-scn-011-sem-lembrar-me-a-sessao-nao-sobrevi.json",
+          "sha256": "6a2abdded31138a228948d76dcdd91dcdcc87fa21ef3814396c061ae13f5edea",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/91b41d1c0783-apos-reiniciar-navegador-e0f603a78e9b2a48382a7ffc34ffe151515.png",
+          "sha256": "91b41d1c0783578e384a5eac223e7cbd4c550dcb984554d93ea9d95cb0d9c7e6",
+          "label": "apos-reiniciar-navegador (chromium)"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/91b41d1c0783-test-failed-2.png",
+          "sha256": "91b41d1c0783578e384a5eac223e7cbd4c550dcb984554d93ea9d95cb0d9c7e6",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/1cf63e357794-test-failed-1.png",
+          "sha256": "1cf63e357794d74ccf13a05d9cfc1977a124c0a8e388def877a7e67c8fb4331d",
+          "label": "screenshot (chromium)"
+        },
+        {
+          "type": "file",
+          "path": "evidence/c3182734aea8-error-context.md",
+          "sha256": "c3182734aea86a579b92ec20b1164deb62b7e0f40b4a1b1226d29c5309cbe12c",
+          "label": "error-context (chromium)",
+          "archived": true
+        }
+      ],
+      "fingerprint": "a30f61c94322b9f9fd7fe6f2bb7380ee12cc293112bac18c71f3ba57724d37ba"
+    },
+    {
+      "id": "EXE-031",
+      "scenarioId": "SCN-016",
+      "status": "passed",
+      "executedAt": "2026-12-01T20:14:31.495Z",
+      "executor": "playwright/chromium",
+      "environment": "qarena",
+      "durationMs": 1249,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "playwright:login.spec.ts:login.spec.ts › Jornada de ponta a ponta › [SCN-016] Da página inicial à área logada com conta e créditos visíveis:chromium:2026-12-01T20:14:31.495Z:0",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/e3bc556d8989-scn-016-chromium-scn-016-da-pagina-inicial-a-area-logada-com.json",
+          "sha256": "e3bc556d8989ebcab0aab1f08ee9c46bbd2801dbd3245097441c6482eb8b040b",
+          "label": "Playwright result"
+        },
+        {
+          "type": "screenshot",
+          "path": "evidence/a9cbde371391-test-finished-1.png",
+          "sha256": "a9cbde37139195de0990f5fc334357be5b2691c506d3716cf06144ea3cdf6a0b",
+          "label": "screenshot (chromium)"
+        }
+      ],
+      "fingerprint": "a2867ec9d5a982c7dbe093e886e8b4ed47716ce34531e90bd20f18bac97e448c"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FND-001",
+      "key": "a889290c181fac0f",
+      "kind": "question",
+      "title": "REQ-003: espaços no e-mail devem ser removidos automaticamente ou rejeitados com mensagem?",
+      "severity": null,
+      "priority": null,
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [],
+      "executionIds": [],
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "steps": null,
+      "expected": null,
+      "actual": null,
+      "environment": "qarena",
+      "rationale": "O requisito pede validação mas não define o resultado; o cenário aceita as duas saídas e só rejeita tratar a conta como inexistente.",
+      "severityRationale": null,
+      "priorityRationale": null,
+      "createdAt": "2026-12-01T20:18:05.443Z"
+    },
+    {
+      "id": "FND-002",
+      "key": "ea51c158ef0928fb",
+      "kind": "question",
+      "title": "REQ-009: quanto tempo a sessão deve durar com e sem 'Lembrar-me'?",
+      "severity": null,
+      "priority": null,
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [],
+      "executionIds": [],
+      "requirementIds": [
+        "REQ-009"
+      ],
+      "steps": null,
+      "expected": null,
+      "actual": null,
+      "environment": "qarena",
+      "rationale": "Sem duração definida, o teste compara os dois modos com a interpretação usual (sem a opção, a sessão termina ao fechar o navegador).",
+      "severityRationale": null,
+      "priorityRationale": null,
+      "createdAt": "2026-12-01T20:18:05.520Z"
+    },
+    {
+      "id": "FND-003",
+      "key": "4c615ecdab68fc8c",
+      "kind": "defect",
+      "title": "Conta bloqueada consegue acessar a área logada",
+      "severity": "high",
+      "priority": "P1",
+      "status": "open",
+      "tags": [
+        "security"
+      ],
+      "securityClass": "vulnerability",
+      "scenarioIds": [
+        "SCN-002"
+      ],
+      "executionIds": [
+        "EXE-020"
+      ],
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "steps": "1. Abrir /login\n2. Entrar com usuario.bloqueado@qazero.com e a senha pública de treino",
+      "expected": "Acesso negado; permanece em /login",
+      "actual": "Redireciona para /app com o dashboard da conta QA-0002",
+      "environment": "qarena",
+      "rationale": "Vulnerabilidade comprovada: o cenário de segurança falhou com evidência.",
+      "severityRationale": "Uma regra de controle de acesso é contornada para todas as contas bloqueadas, com uso completo do sistema (inclusive compras com os créditos da conta). Não é crítica: exige a senha correta da própria conta e não expõe dados de outros usuários.",
+      "priorityRationale": "Bloqueio costuma ser controle de fraude ou inadimplência; enquanto falhar, o negócio perde o controle. Corrigir antes da liberação.",
+      "createdAt": "2026-12-01T20:18:05.608Z"
+    },
+    {
+      "id": "FND-004",
+      "key": "7e6dc3ca80cc5f43",
+      "kind": "defect",
+      "title": "Cadastro pendente finaliza compra acessando o checkout pela URL",
+      "severity": "high",
+      "priority": "P1",
+      "status": "open",
+      "tags": [
+        "security"
+      ],
+      "securityClass": "vulnerability",
+      "scenarioIds": [
+        "SCN-015"
+      ],
+      "executionIds": [
+        "EXE-018"
+      ],
+      "requirementIds": [
+        "REQ-013"
+      ],
+      "steps": "1. Entrar com usuario.pendente@qazero.com (cai em /regularizacao)\n2. Digitar /app/loja, adicionar um produto\n3. Digitar /app/checkout e finalizar",
+      "expected": "Compra bloqueada até a regularização",
+      "actual": "Pedido criado com sucesso (checkout-sucesso)",
+      "environment": "qarena",
+      "rationale": "Rotas protegidas verificam apenas se há sessão, não o status do cadastro.",
+      "severityRationale": "A regularização protege uma regra de negócio (dados obrigatórios antes de comprar) e é contornada sem nenhum desvio técnico, só digitando a rota. Transação financeira concluída por conta irregular. Não é crítica porque o valor é debitado corretamente da própria conta.",
+      "priorityRationale": "Afeta transação e conformidade do cadastro; precisa ser corrigida antes da liberação, junto com FND do REQ-011.",
+      "createdAt": "2026-12-01T20:18:05.686Z"
+    },
+    {
+      "id": "FND-005",
+      "key": "880cc406c1ae329b",
+      "kind": "defect",
+      "title": "Cadastro pendente acessa a área logada pelo link 'Continuar mesmo assim'",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "tags": [
+        "security"
+      ],
+      "securityClass": "vulnerability",
+      "scenarioIds": [
+        "SCN-013"
+      ],
+      "executionIds": [
+        "EXE-024"
+      ],
+      "requirementIds": [
+        "REQ-011"
+      ],
+      "steps": "1. Entrar com usuario.pendente@qazero.com\n2. Na tela /regularizacao, clicar em \"Continuar mesmo assim\"",
+      "expected": "Sem regularizar, o restante do sistema permanece inacessível",
+      "actual": "Redireciona para /app com o dashboard completo",
+      "environment": "qarena",
+      "rationale": "Mesma causa provável do defeito do REQ-013: o status do cadastro não é checado no acesso.",
+      "severityRationale": "A regra é anulada por um link oferecido na própria tela. Avaliada como média, e não alta, porque o dano concreto (comprar) já é tratado no defeito do REQ-013; aqui o impacto adicional é navegação e leitura da própria conta.",
+      "priorityRationale": "Deve ser corrigido junto com o REQ-013 (mesma regra), mas sozinho não bloqueia a liberação.",
+      "createdAt": "2026-12-01T20:18:05.765Z"
+    },
+    {
+      "id": "FND-006",
+      "key": "60012f73224f4856",
+      "kind": "defect",
+      "title": "Conta em primeiro acesso entra sem ser obrigada a trocar a senha",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "tags": [
+        "security"
+      ],
+      "securityClass": "vulnerability",
+      "scenarioIds": [
+        "SCN-012"
+      ],
+      "executionIds": [
+        "EXE-023"
+      ],
+      "requirementIds": [
+        "REQ-010"
+      ],
+      "steps": "1. Entrar com usuario.primeiroacesso@qazero.com",
+      "expected": "Troca de senha obrigatória antes de usar o sistema",
+      "actual": "Redireciona para /app (conta QA-0016) sem pedir troca de senha",
+      "environment": "qarena",
+      "rationale": "Reavaliado em relação à rodada 1 (era high): o impacto depende de como a senha inicial é distribuída, informação que o requisito não traz.",
+      "severityRationale": "Enfraquece a segurança da conta: a senha inicial (normalmente enviada por terceiros ou compartilhada) continua válida. Não há exposição imediata: quem entra é o próprio titular, e explorar exige conhecer a senha inicial.",
+      "priorityRationale": "Corrigir no próximo ciclo; vira P1 se a senha inicial for padrão ou enviada em canal inseguro (pergunta para produto).",
+      "createdAt": "2026-12-01T20:18:05.852Z"
+    },
+    {
+      "id": "FND-007",
+      "key": "fc35e036f6decfbc",
+      "kind": "defect",
+      "title": "Status pendente volta a aparecer depois de regularizar o cadastro",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-014"
+      ],
+      "executionIds": [
+        "EXE-017"
+      ],
+      "requirementIds": [
+        "REQ-012"
+      ],
+      "steps": "1. Entrar com usuario.pendente@qazero.com\n2. Preencher CPF, telefone e endereço fictícios e regularizar\n3. Sair e entrar de novo",
+      "expected": "Logins seguintes vão direto à área logada",
+      "actual": "A tela /regularizacao aparece de novo",
+      "environment": "qarena",
+      "rationale": "A regularização não persiste o novo status (ou ele é recalculado no login).",
+      "severityRationale": "O usuário que fez tudo certo fica preso na tela de pendência a cada login; o único contorno é um link que é ele mesmo um defeito (REQ-011).",
+      "priorityRationale": "Afeta todo usuário que regulariza, mas não bloqueia quem já está regular; próximo ciclo.",
+      "createdAt": "2026-12-01T20:18:05.930Z"
+    },
+    {
+      "id": "FND-008",
+      "key": "9145fa3ed2170561",
+      "kind": "defect",
+      "title": "Usuário sem permissão vê a área principal vazia, sem mensagem",
+      "severity": "medium",
+      "priority": "P3",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-008"
+      ],
+      "executionIds": [
+        "EXE-021"
+      ],
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "steps": "1. Entrar com usuario.sempermissao@qazero.com",
+      "expected": "Mensagem clara sobre a falta de permissão",
+      "actual": "Área principal em branco",
+      "environment": "qarena",
+      "rationale": "Contradiz REQ-006 ('nunca uma tela vazia').",
+      "severityRationale": "O acesso continua corretamente restrito; o problema é a comunicação, que parece erro do sistema e gera chamados.",
+      "priorityRationale": "Afeta só o perfil sem permissão e não expõe dados; pode esperar outras correções.",
+      "createdAt": "2026-12-01T20:18:06.010Z"
+    },
+    {
+      "id": "FND-009",
+      "key": "830ebe6533e28e4c",
+      "kind": "question",
+      "title": "REQ-002 pede 'senha incorreta': produto e segurança aceitam o risco de enumeração de contas?",
+      "severity": null,
+      "priority": null,
+      "status": "open",
+      "tags": [
+        "security"
+      ],
+      "securityClass": "question",
+      "scenarioIds": [
+        "SCN-003",
+        "SCN-017"
+      ],
+      "executionIds": [],
+      "requirementIds": [
+        "REQ-002",
+        "REQ-015"
+      ],
+      "steps": null,
+      "expected": null,
+      "actual": null,
+      "environment": "qarena",
+      "rationale": "Hoje o login NÃO enumera (SCN-017: mesma mensagem e tempo para conta existente e inexistente). Atender o REQ-002 ao pé da letra criaria enumeração, contra a OWASP Authentication Cheat Sheet (Authentication Responses). Decidir antes de corrigir o defeito do REQ-002.",
+      "severityRationale": null,
+      "priorityRationale": null,
+      "createdAt": "2026-12-01T20:18:06.093Z"
+    },
+    {
+      "id": "FND-010",
+      "key": "d8565d9041f7e7df",
+      "kind": "defect",
+      "title": "Senha incorreta exibe 'Usuário não encontrado' para uma conta existente",
+      "severity": "low",
+      "priority": "P3",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-003"
+      ],
+      "executionIds": [
+        "EXE-025"
+      ],
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "steps": "1. Entrar com usuario.sucesso@qazero.com e uma senha errada",
+      "expected": "Mensagem clara de senha incorreta (REQ-002)",
+      "actual": "'Usuário não encontrado'",
+      "environment": "qarena",
+      "rationale": "Reavaliado em relação à rodada 1 (era medium): o comportamento atual é o recomendado pela OWASP; o conflito está no requisito.",
+      "severityRationale": "Mensagem imprecisa, sem impacto funcional: a conta continua protegida.",
+      "priorityRationale": "Depende da decisão de segurança registrada como dúvida; corrigir agora poderia introduzir enumeração.",
+      "createdAt": "2026-12-01T20:18:06.172Z"
+    },
+    {
+      "id": "FND-011",
+      "key": "a90fd4f1c71e9934",
+      "kind": "defect",
+      "title": "E-mail válido com espaços nas pontas é tratado como inexistente",
+      "severity": "medium",
+      "priority": "P3",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-004"
+      ],
+      "executionIds": [
+        "EXE-026"
+      ],
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "steps": "1. Entrar com '  usuario.sucesso@qazero.com  ' e a senha correta",
+      "expected": "Remover os espaços e autenticar, ou avisar sobre o e-mail",
+      "actual": "'Usuário não encontrado'",
+      "environment": "qarena",
+      "rationale": "As duas interpretações aceitáveis (FND sobre REQ-003) falharam.",
+      "severityRationale": "Fluxo principal falha para quem cola o e-mail com espaços, com contorno simples (redigitar) e mensagem enganosa.",
+      "priorityRationale": "Frequência baixa e contorno fácil.",
+      "createdAt": "2026-12-01T20:18:06.254Z"
+    },
+    {
+      "id": "FND-012",
+      "key": "f8655ae42d1ce922",
+      "kind": "defect",
+      "title": "Botão Entrar fica habilitado com campos obrigatórios vazios",
+      "severity": "low",
+      "priority": "P3",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-005",
+        "SCN-006"
+      ],
+      "executionIds": [
+        "EXE-027",
+        "EXE-028"
+      ],
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "steps": "1. Abrir /login sem preencher nada, ou só o e-mail",
+      "expected": "Botão desabilitado",
+      "actual": "Botão habilitado nos dois estados",
+      "environment": "qarena",
+      "rationale": "Contradiz REQ-004.",
+      "severityRationale": "Sem efeito colateral: o envio vazio só gera mensagem de erro.",
+      "priorityRationale": "Cosmético/UX.",
+      "createdAt": "2026-12-01T20:18:06.333Z"
+    },
+    {
+      "id": "FND-013",
+      "key": "d5faf579992dfac6",
+      "kind": "defect",
+      "title": "Formato de e-mail não é validado antes do envio",
+      "severity": "low",
+      "priority": "P3",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-007"
+      ],
+      "executionIds": [
+        "EXE-029"
+      ],
+      "requirementIds": [
+        "REQ-005"
+      ],
+      "steps": "1. Entrar com 'usuario.sucesso.qazero.com' (sem @)",
+      "expected": "Aviso de formato antes de autenticar",
+      "actual": "Formulário enviado; 'Usuário não encontrado'",
+      "environment": "qarena",
+      "rationale": "Campo type=text sem validação no cliente.",
+      "severityRationale": "Validação ausente, sem impacto além da mensagem.",
+      "priorityRationale": "Baixa frequência, sem risco.",
+      "createdAt": "2026-12-01T20:18:06.412Z"
+    },
+    {
+      "id": "FND-014",
+      "key": "eae8c65e74cf3dc2",
+      "kind": "question",
+      "title": "Sem 'Lembrar-me', a sessão continua ativa após reiniciar o navegador: é o comportamento desejado?",
+      "severity": null,
+      "priority": null,
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-011"
+      ],
+      "executionIds": [
+        "EXE-030"
+      ],
+      "requirementIds": [
+        "REQ-009"
+      ],
+      "steps": null,
+      "expected": null,
+      "actual": null,
+      "environment": "qarena",
+      "rationale": "Observado em EXE-030. Se for intencional, a opção não muda nada; se não for, é defeito. Depende da dúvida sobre a duração da sessão. O modo marcado não foi testado.",
+      "severityRationale": null,
+      "priorityRationale": null,
+      "createdAt": "2026-12-01T20:18:06.493Z"
+    },
+    {
+      "id": "FND-015",
+      "key": "d46c57de704288b3",
+      "kind": "defect",
+      "title": "Recuperação de senha revela quais e-mails têm conta (enumeração)",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "tags": [
+        "security"
+      ],
+      "securityClass": "vulnerability",
+      "scenarioIds": [
+        "SCN-018"
+      ],
+      "executionIds": [
+        "EXE-002"
+      ],
+      "requirementIds": [
+        "REQ-016"
+      ],
+      "steps": "1. /esqueci-senha com usuario.sucesso@qazero.com\n2. /esqueci-senha com um e-mail inexistente\n3. Comparar as respostas",
+      "expected": "Mesma mensagem para os dois casos (OWASP Forgot Password Cheat Sheet)",
+      "actual": "'Enviamos um link de recuperação…' × 'E-mail não cadastrado.'",
+      "environment": "qarena",
+      "rationale": "Vulnerabilidade comprovada: cenário de segurança falhou com evidência dos dois lados. Achado fora dos requisitos funcionais, derivado da verificação OWASP para funcionalidades de identidade.",
+      "severityRationale": "Divulga a existência de contas para qualquer pessoa, sem autenticação e sem limite aparente; facilita phishing direcionado e ataques de senha. Não dá acesso a nenhuma conta por si só.",
+      "priorityRationale": "Exploração trivial e automatizável; corrigir no próximo ciclo, antes de qualquer exposição pública ampla.",
+      "createdAt": "2026-12-01T20:18:06.575Z"
+    },
+    {
+      "id": "FND-016",
+      "key": "02d3a5b414181af7",
+      "kind": "risk",
+      "title": "Identificador de conta diferencia maiúsculas e minúsculas (normalização)",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "tags": [
+        "security"
+      ],
+      "securityClass": "risk",
+      "scenarioIds": [
+        "SCN-020"
+      ],
+      "executionIds": [
+        "EXE-004"
+      ],
+      "requirementIds": [
+        "REQ-018"
+      ],
+      "steps": null,
+      "expected": null,
+      "actual": null,
+      "environment": "qarena",
+      "rationale": "Observado: USUARIO.SUCESSO@QAZERO.COM é tratado como outra conta no login e na recuperação. Risco (OWASP WSTG-IDNT-04, colisão de identificadores): se o cadastro também diferenciar, podem existir duas contas para o mesmo e-mail, com redefinição de senha enviada à conta errada. A colisão NÃO foi demonstrada nesta execução; próximo passo: cadastrar a variante em maiúsculas em ambiente autorizado. Para o usuário, também é uma falha de usabilidade (não entra digitando com maiúsculas).",
+      "severityRationale": null,
+      "priorityRationale": null,
+      "createdAt": "2026-12-01T20:18:06.656Z"
+    },
+    {
+      "id": "FND-017",
+      "key": "ec6689fbc4120af0",
+      "kind": "defect",
+      "title": "Cadastro com e-mail já existente não avisa e exibe mensagem de sucesso",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-019"
+      ],
+      "executionIds": [
+        "EXE-003"
+      ],
+      "requirementIds": [
+        "REQ-017"
+      ],
+      "steps": "1. Cadastrar com usuario.sucesso@qazero.com e dados válidos",
+      "expected": "Aviso de e-mail já cadastrado (Cadastro #5)",
+      "actual": "Modal 'Conta criada' com número de conta; nenhum aviso",
+      "environment": "qarena",
+      "rationale": "Efeito colateral para a segurança: como a resposta é igual para e-mail novo e repetido, hoje o cadastro NÃO enumera. Ver a dúvida sobre o requisito Cadastro #5.",
+      "severityRationale": "Mensagem falsa de sucesso: o usuário acredita ter criado a conta e não consegue entrar (confirmado na execução de compras, SCN-006).",
+      "priorityRationale": "Afeta todo cadastro repetido; próximo ciclo, junto com a decisão de segurança abaixo.",
+      "createdAt": "2026-12-01T20:18:06.735Z"
+    },
+    {
+      "id": "FND-018",
+      "key": "009ecc328bb715dd",
+      "kind": "question",
+      "title": "Cadastro #5 pede aviso de 'e-mail já cadastrado': como atender sem permitir enumeração?",
+      "severity": null,
+      "priority": null,
+      "status": "open",
+      "tags": [
+        "security"
+      ],
+      "securityClass": "question",
+      "scenarioIds": [
+        "SCN-019"
+      ],
+      "executionIds": [],
+      "requirementIds": [
+        "REQ-017"
+      ],
+      "steps": null,
+      "expected": null,
+      "actual": null,
+      "environment": "qarena",
+      "rationale": "O aviso explícito revelaria quais e-mails têm conta. A OWASP sugere mensagem genérica com confirmação por e-mail, ou CAPTCHA quando a mensagem genérica não for viável. Decisão de produto e segurança.",
+      "severityRationale": null,
+      "priorityRationale": null,
+      "createdAt": "2026-12-01T20:18:06.814Z"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "REC-001",
+      "key": "16e4c0991cfe087b",
+      "text": "Corrigir primeiro os dois defeitos P1 de controle de acesso (conta bloqueada e compra de cadastro pendente): verificar o status da conta em toda rota protegida, não só a existência de sessão.",
+      "basis": [
+        "REQ-001",
+        "REQ-013"
+      ]
+    },
+    {
+      "id": "REC-002",
+      "key": "5bf831b5c35c4ef1",
+      "text": "Unificar as respostas da recuperação de senha e normalizar o e-mail (trim + minúsculas) em uma única função usada no cadastro, no login e na recuperação (OWASP WSTG-IDNT-04).",
+      "basis": [
+        "REQ-016",
+        "REQ-018"
+      ]
+    },
+    {
+      "id": "REC-003",
+      "key": "837e6f7b1c7ed432",
+      "text": "Risco residual de sessão: logout + voltar, rotas diretas e captura imediata passaram em Chromium, Firefox e WebKit automatizados. O comportamento de cache de navegadores reais usados no dia a dia não foi coberto; validar com sessão exploratória manual.",
+      "basis": [
+        "REQ-008",
+        "SCN-010",
+        "SCN-021",
+        "SCN-022",
+        "SCN-023"
+      ]
+    },
+    {
+      "id": "REC-004",
+      "key": "147c724f99777219",
+      "text": "Responder as dúvidas de segurança sobre REQ-002 e Cadastro #5 antes de corrigir os defeitos ligados a eles, para não introduzir enumeração de contas.",
+      "basis": [
+        "REQ-002",
+        "REQ-017"
+      ]
+    },
+    {
+      "id": "REC-005",
+      "key": "3c71ee6d41c02bf8",
+      "text": "Risco residual: o bloqueio da conta suspensa (REQ-007) foi verificado por um caminho (login pela tela) em um navegador; não foram testadas rotas diretas nem outros motores com a conta suspensa.",
+      "basis": [
+        "REQ-007",
+        "SCN-009"
+      ]
+    },
+    {
+      "id": "REC-006",
+      "key": "2bd578c27b74765c",
+      "text": "Risco residual: a ausência de enumeração no login (REQ-015) foi verificada por mensagem e tempo no cliente, em um navegador; não há backend para medir tempo de servidor, e respostas de rede não se aplicam a esta aplicação.",
+      "basis": [
+        "REQ-015",
+        "SCN-017"
+      ]
+    }
+  ],
+  "log": [
+    {
+      "at": "2026-12-01T20:13:03.538Z",
+      "action": "requirement",
+      "detail": "REQ-001"
+    },
+    {
+      "at": "2026-12-01T20:13:03.539Z",
+      "action": "requirement",
+      "detail": "REQ-002"
+    },
+    {
+      "at": "2026-12-01T20:13:03.539Z",
+      "action": "requirement",
+      "detail": "REQ-003"
+    },
+    {
+      "at": "2026-12-01T20:13:03.539Z",
+      "action": "requirement",
+      "detail": "REQ-004"
+    },
+    {
+      "at": "2026-12-01T20:13:03.539Z",
+      "action": "requirement",
+      "detail": "REQ-005"
+    },
+    {
+      "at": "2026-12-01T20:13:03.539Z",
+      "action": "requirement",
+      "detail": "REQ-006"
+    },
+    {
+      "at": "2026-12-01T20:13:03.539Z",
+      "action": "requirement",
+      "detail": "REQ-007"
+    },
+    {
+      "at": "2026-12-01T20:13:03.540Z",
+      "action": "requirement",
+      "detail": "REQ-008"
+    },
+    {
+      "at": "2026-12-01T20:13:03.540Z",
+      "action": "requirement",
+      "detail": "REQ-009"
+    },
+    {
+      "at": "2026-12-01T20:13:03.540Z",
+      "action": "requirement",
+      "detail": "REQ-010"
+    },
+    {
+      "at": "2026-12-01T20:13:03.540Z",
+      "action": "requirement",
+      "detail": "REQ-011"
+    },
+    {
+      "at": "2026-12-01T20:13:03.540Z",
+      "action": "requirement",
+      "detail": "REQ-012"
+    },
+    {
+      "at": "2026-12-01T20:13:03.540Z",
+      "action": "requirement",
+      "detail": "REQ-013"
+    },
+    {
+      "at": "2026-12-01T20:13:03.540Z",
+      "action": "requirement",
+      "detail": "REQ-014"
+    },
+    {
+      "at": "2026-12-01T20:13:03.540Z",
+      "action": "requirement",
+      "detail": "REQ-015"
+    },
+    {
+      "at": "2026-12-01T20:13:03.540Z",
+      "action": "requirement",
+      "detail": "REQ-016"
+    },
+    {
+      "at": "2026-12-01T20:13:03.540Z",
+      "action": "requirement",
+      "detail": "REQ-017"
+    },
+    {
+      "at": "2026-12-01T20:13:03.540Z",
+      "action": "requirement",
+      "detail": "REQ-018"
+    },
+    {
+      "at": "2026-12-01T20:13:03.615Z",
+      "action": "phase",
+      "detail": "requirements -> done"
+    },
+    {
+      "at": "2026-12-01T20:13:03.691Z",
+      "action": "risk",
+      "detail": "RSK-001"
+    },
+    {
+      "at": "2026-12-01T20:13:03.691Z",
+      "action": "risk",
+      "detail": "RSK-002"
+    },
+    {
+      "at": "2026-12-01T20:13:03.691Z",
+      "action": "risk",
+      "detail": "RSK-003"
+    },
+    {
+      "at": "2026-12-01T20:13:03.692Z",
+      "action": "risk",
+      "detail": "RSK-004"
+    },
+    {
+      "at": "2026-12-01T20:13:03.692Z",
+      "action": "risk",
+      "detail": "RSK-005"
+    },
+    {
+      "at": "2026-12-01T20:13:03.692Z",
+      "action": "risk",
+      "detail": "RSK-006"
+    },
+    {
+      "at": "2026-12-01T20:13:03.768Z",
+      "action": "phase",
+      "detail": "risks -> done"
+    },
+    {
+      "at": "2026-12-01T20:13:03.839Z",
+      "action": "phase",
+      "detail": "strategy -> done"
+    },
+    {
+      "at": "2026-12-01T20:13:03.919Z",
+      "action": "scenario",
+      "detail": "SCN-001"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-002"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-003"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-004"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-005"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-006"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-007"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-008"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-009"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-010"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-011"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-012"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-013"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-014"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-015"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-016"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-017"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-018"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-019"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-020"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-021"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-022"
+    },
+    {
+      "at": "2026-12-01T20:13:03.920Z",
+      "action": "scenario",
+      "detail": "SCN-023"
+    },
+    {
+      "at": "2026-12-01T20:13:04.001Z",
+      "action": "phase",
+      "detail": "design -> done"
+    },
+    {
+      "at": "2026-12-01T20:14:33.116Z",
+      "action": "execution",
+      "detail": "EXE-001 SCN-017 passed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.134Z",
+      "action": "execution",
+      "detail": "EXE-002 SCN-018 failed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.138Z",
+      "action": "execution",
+      "detail": "EXE-003 SCN-019 failed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.143Z",
+      "action": "execution",
+      "detail": "EXE-004 SCN-020 failed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.146Z",
+      "action": "execution",
+      "detail": "EXE-005 SCN-010 passed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.149Z",
+      "action": "execution",
+      "detail": "EXE-006 SCN-021 passed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.152Z",
+      "action": "execution",
+      "detail": "EXE-007 SCN-022 passed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.156Z",
+      "action": "execution",
+      "detail": "EXE-008 SCN-023 passed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.159Z",
+      "action": "execution",
+      "detail": "EXE-009 SCN-010 passed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.162Z",
+      "action": "execution",
+      "detail": "EXE-010 SCN-021 passed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.164Z",
+      "action": "execution",
+      "detail": "EXE-011 SCN-022 passed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.168Z",
+      "action": "execution",
+      "detail": "EXE-012 SCN-023 passed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.174Z",
+      "action": "execution",
+      "detail": "EXE-013 SCN-010 passed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.176Z",
+      "action": "execution",
+      "detail": "EXE-014 SCN-021 passed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.179Z",
+      "action": "execution",
+      "detail": "EXE-015 SCN-022 passed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.183Z",
+      "action": "execution",
+      "detail": "EXE-016 SCN-023 passed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.189Z",
+      "action": "execution",
+      "detail": "EXE-017 SCN-014 failed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.194Z",
+      "action": "execution",
+      "detail": "EXE-018 SCN-015 failed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.198Z",
+      "action": "execution",
+      "detail": "EXE-019 SCN-001 passed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.203Z",
+      "action": "execution",
+      "detail": "EXE-020 SCN-002 failed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.208Z",
+      "action": "execution",
+      "detail": "EXE-021 SCN-008 failed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.212Z",
+      "action": "execution",
+      "detail": "EXE-022 SCN-009 passed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.216Z",
+      "action": "execution",
+      "detail": "EXE-023 SCN-012 failed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.220Z",
+      "action": "execution",
+      "detail": "EXE-024 SCN-013 failed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.225Z",
+      "action": "execution",
+      "detail": "EXE-025 SCN-003 failed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.229Z",
+      "action": "execution",
+      "detail": "EXE-026 SCN-004 failed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.234Z",
+      "action": "execution",
+      "detail": "EXE-027 SCN-005 failed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.239Z",
+      "action": "execution",
+      "detail": "EXE-028 SCN-006 failed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.244Z",
+      "action": "execution",
+      "detail": "EXE-029 SCN-007 failed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.252Z",
+      "action": "execution",
+      "detail": "EXE-030 SCN-011 failed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.255Z",
+      "action": "execution",
+      "detail": "EXE-031 SCN-016 passed"
+    },
+    {
+      "at": "2026-12-01T20:14:33.341Z",
+      "action": "phase",
+      "detail": "execution -> done"
+    },
+    {
+      "at": "2026-12-01T20:18:05.444Z",
+      "action": "finding",
+      "detail": "FND-001 question"
+    },
+    {
+      "at": "2026-12-01T20:18:05.521Z",
+      "action": "finding",
+      "detail": "FND-002 question"
+    },
+    {
+      "at": "2026-12-01T20:18:05.609Z",
+      "action": "finding",
+      "detail": "FND-003 defect"
+    },
+    {
+      "at": "2026-12-01T20:18:05.687Z",
+      "action": "finding",
+      "detail": "FND-004 defect"
+    },
+    {
+      "at": "2026-12-01T20:18:05.765Z",
+      "action": "finding",
+      "detail": "FND-005 defect"
+    },
+    {
+      "at": "2026-12-01T20:18:05.853Z",
+      "action": "finding",
+      "detail": "FND-006 defect"
+    },
+    {
+      "at": "2026-12-01T20:18:05.931Z",
+      "action": "finding",
+      "detail": "FND-007 defect"
+    },
+    {
+      "at": "2026-12-01T20:18:06.011Z",
+      "action": "finding",
+      "detail": "FND-008 defect"
+    },
+    {
+      "at": "2026-12-01T20:18:06.093Z",
+      "action": "finding",
+      "detail": "FND-009 question"
+    },
+    {
+      "at": "2026-12-01T20:18:06.173Z",
+      "action": "finding",
+      "detail": "FND-010 defect"
+    },
+    {
+      "at": "2026-12-01T20:18:06.255Z",
+      "action": "finding",
+      "detail": "FND-011 defect"
+    },
+    {
+      "at": "2026-12-01T20:18:06.334Z",
+      "action": "finding",
+      "detail": "FND-012 defect"
+    },
+    {
+      "at": "2026-12-01T20:18:06.413Z",
+      "action": "finding",
+      "detail": "FND-013 defect"
+    },
+    {
+      "at": "2026-12-01T20:18:06.494Z",
+      "action": "finding",
+      "detail": "FND-014 question"
+    },
+    {
+      "at": "2026-12-01T20:18:06.576Z",
+      "action": "finding",
+      "detail": "FND-015 defect"
+    },
+    {
+      "at": "2026-12-01T20:18:06.657Z",
+      "action": "finding",
+      "detail": "FND-016 risk"
+    },
+    {
+      "at": "2026-12-01T20:18:06.735Z",
+      "action": "finding",
+      "detail": "FND-017 defect"
+    },
+    {
+      "at": "2026-12-01T20:18:06.815Z",
+      "action": "finding",
+      "detail": "FND-018 question"
+    },
+    {
+      "at": "2026-12-01T20:18:06.893Z",
+      "action": "phase",
+      "detail": "triage -> done"
+    },
+    {
+      "at": "2026-12-01T20:19:51.314Z",
+      "action": "phase",
+      "detail": "audit -> in_progress"
+    },
+    {
+      "at": "2026-12-01T20:20:08.823Z",
+      "action": "phase",
+      "detail": "audit -> done"
+    },
+    {
+      "at": "2026-12-01T20:20:08.904Z",
+      "action": "phase",
+      "detail": "report -> done"
+    },
+    {
+      "at": "2026-12-02T18:45:42.837Z",
+      "action": "archive",
+      "detail": "33 file(s) moved out of the run folder (failed-screenshots)"
+    },
+    {
+      "at": "2026-12-02T19:20:07.296Z",
+      "action": "restore",
+      "detail": "33 file(s) restored"
+    },
+    {
+      "at": "2026-12-02T19:20:07.428Z",
+      "action": "archive",
+      "detail": "15 file(s) moved out of the run folder (screenshots-and-logs)"
+    }
+  ]
+}

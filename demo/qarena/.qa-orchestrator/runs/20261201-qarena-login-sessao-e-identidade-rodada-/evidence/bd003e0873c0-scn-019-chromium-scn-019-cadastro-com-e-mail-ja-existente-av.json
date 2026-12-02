@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "identidade-sessao.spec.ts › Identidade · enumeração de contas e normalização (OWASP WSTG-IDNT-04) › [SCN-019] Cadastro com e-mail já existente avisa o usuário",
+  "file": "identidade-sessao.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 6546,
+    "startTime": "2026-12-01T20:13:25.456Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('modal-cadastro-sucesso')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByTestId('modal-cadastro-sucesso')\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  46 |     await page.getByTestId('cadastro-checkbox-termos').check();\n  47 |     await page.getByTestId('cadastro-btn-cadastrar').click();\n> 48 |     await expect(page.getByTestId('modal-cadastro-sucesso')).toHaveCount(0);\n     |                                                              ^\n  49 |     await expect(page.locator('main')).toContainText(/j[áa] (est[áa] )?cadastrad|em uso|j[áa] existe/i);\n  50 |   });\n  51 |\n    at <project>\\tests\\identidade-sessao.spec.ts:48:62"
+  ]
+}

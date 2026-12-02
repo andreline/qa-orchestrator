@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "id": "20261202-exemplo-api-de-reservas-3-cenarios",
+  "title": "Exemplo · API de reservas (3 cenários)",
+  "createdAt": "2026-12-02T19:24:48.947Z",
+  "updatedAt": "2026-12-02T19:25:39.717Z",
+  "environment": "restful-booker",
+  "profiles": [
+    "cliente anônimo"
+  ],
+  "source": {
+    "type": "text",
+    "ref": "Exemplo de relatório de evidências de back-end com cenários automatizados, documentados e manuais",
+    "fingerprint": "b6c3c262671f9277ec27bdc74985e13e87df59a2395f254aec674facf3211315",
+    "content": null
+  },
+  "phases": {
+    "intake": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:24:48.948Z",
+      "notes": "Source registered: text:Exemplo de relatório de evidências de back-end com cenários automatizados, documentados e manuais"
+    },
+    "requirements": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:24:49.240Z",
+      "notes": "exemplo"
+    },
+    "risks": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:24:49.330Z",
+      "notes": "exemplo"
+    },
+    "strategy": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:24:49.425Z",
+      "notes": "exemplo"
+    },
+    "design": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:24:49.515Z",
+      "notes": "exemplo"
+    },
+    "execution": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:25:39.336Z",
+      "notes": null
+    },
+    "triage": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:25:39.536Z",
+      "notes": null
+    },
+    "audit": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:25:39.626Z",
+      "notes": null
+    },
+    "report": {
+      "status": "done",
+      "updatedAt": "2026-12-02T19:25:39.716Z",
+      "notes": null
+    }
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "key": "13a19147f616acc3",
+      "text": "POST /booking com uma reserva válida responde 200 com bookingid e a reserva enviada",
+      "source": "apidoc · CreateBooking",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-002",
+      "key": "02c05df42424d92b",
+      "text": "Dados inválidos são recusados com erro do cliente (4xx), nunca 5xx",
+      "source": "implicit: convenção HTTP/REST",
+      "ambiguities": []
+    },
+    {
+      "id": "REQ-003",
+      "key": "216dbe5a20568ba9",
+      "text": "GET /ping responde 201 (verificação de saúde)",
+      "source": "apidoc · HealthCheck",
+      "ambiguities": []
+    }
+  ],
+  "risks": [],
+  "scenarios": [
+    {
+      "id": "SCN-001",
+      "key": "500ae98a40de5d1a",
+      "title": "Criar reserva válida devolve bookingid e os dados enviados",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P1",
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": "reserva fictícia com sobrenome único",
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": "200 com bookingid e booking igual ao enviado",
+      "gherkin": null,
+      "automation": {
+        "file": "exemplo.api.json",
+        "test": "criar reserva válida",
+        "runner": "qa-api-runner"
+      },
+      "documentation": {
+        "link": "casos-de-teste/CT-001-criar-reserva.md",
+        "title": "CT-001 · Criar reserva válida",
+        "tool": "markdown"
+      },
+      "knownBug": null
+    },
+    {
+      "id": "SCN-002",
+      "key": "feda62e04628613b",
+      "title": "Reserva com tipos inválidos é recusada com 4xx",
+      "type": "negative",
+      "layer": "api",
+      "priority": "P2",
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": "totalprice e datas como texto",
+      "state": null,
+      "preconditions": null,
+      "steps": "1. POST /booking com totalprice \"muito\", depositpaid \"talvez\" e datas \"ontem\"/\"amanhã\"\n2. Conferir o status e o corpo",
+      "expected": "4xx, sem detalhes internos",
+      "gherkin": null,
+      "automation": {
+        "file": "exemplo.api.json",
+        "test": "reserva com tipos inválidos",
+        "runner": "qa-api-runner"
+      },
+      "documentation": null,
+      "knownBug": null
+    },
+    {
+      "id": "SCN-003",
+      "key": "5ab8e880ee574e6d",
+      "title": "Verificação manual do health check",
+      "type": "functional",
+      "layer": "api",
+      "priority": "P3",
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "riskIds": [],
+      "profile": null,
+      "data": null,
+      "state": null,
+      "preconditions": null,
+      "steps": null,
+      "expected": null,
+      "gherkin": null,
+      "automation": null,
+      "documentation": null,
+      "knownBug": null
+    }
+  ],
+  "executions": [
+    {
+      "id": "EXE-001",
+      "scenarioId": "SCN-001",
+      "status": "passed",
+      "executedAt": "2026-12-02T19:24:50.870Z",
+      "executor": "qa-api-runner",
+      "environment": "restful-booker",
+      "durationMs": null,
+      "notes": null,
+      "actual": null,
+      "sourceRef": "api:exemplo.api.json:SCN-001:2026-12-02T19:24:50.870Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/ac163b8ea8b0-scn-001-1-criar-reserva-valida.json",
+          "sha256": "ac163b8ea8b0af0ac16084f633d02e3ac9cc0a1d1a8a0f494752ce23e18d9bd8",
+          "label": "HTTP POST /booking"
+        }
+      ],
+      "fingerprint": "ffcda5a69d2c5aecc41e3cb05cadd4238745fb5e3b9b785d836cad834342250c"
+    },
+    {
+      "id": "EXE-002",
+      "scenarioId": "SCN-002",
+      "status": "failed",
+      "executedAt": "2026-12-02T19:24:50.870Z",
+      "executor": "qa-api-runner",
+      "environment": "restful-booker",
+      "durationMs": null,
+      "notes": null,
+      "actual": "reserva com tipos inválidos: status class expected \"4xx\" got 200",
+      "sourceRef": "api:exemplo.api.json:SCN-002:2026-12-02T19:24:50.870Z",
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/7bbe865c103b-scn-002-1-reserva-com-tipos-invalidos.json",
+          "sha256": "7bbe865c103be4b6adde93c88d9bd1b1800e1a6c30ae623a256d99a95895ec6f",
+          "label": "HTTP POST /booking"
+        }
+      ],
+      "fingerprint": "f9719e44a98fe1458e5fdc6721590bb64509c5f7502d6f729db7adb088c12ab4"
+    },
+    {
+      "id": "EXE-003",
+      "scenarioId": "SCN-003",
+      "status": "passed",
+      "executedAt": "2026-12-02T19:24:51.858Z",
+      "executor": "manual (curl)",
+      "environment": "restful-booker",
+      "durationMs": null,
+      "notes": "Executado manualmente com curl -i GET /ping; resposta 201 Created",
+      "actual": null,
+      "sourceRef": null,
+      "evidence": [
+        {
+          "type": "log",
+          "path": "evidence/ce5685709dc3-ping-manual.txt",
+          "sha256": "ce5685709dc398fd816dc90af6a6b77026648c7fa4aab7ed8859e3a27fa09f2b",
+          "label": null
+        }
+      ],
+      "fingerprint": "c2cd903d5d0c9feef26619cadd5150863a556293584e13f09d180da08e3cf1e0"
+    }
+  ],
+  "findings": [
+    {
+      "id": "FND-001",
+      "key": "7dde8171febc17c1",
+      "kind": "defect",
+      "title": "Tipos inválidos são aceitos e gravados como dados corrompidos",
+      "severity": "high",
+      "priority": "P1",
+      "status": "open",
+      "tags": [],
+      "securityClass": null,
+      "scenarioIds": [
+        "SCN-002"
+      ],
+      "executionIds": [
+        "EXE-002"
+      ],
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "steps": "POST /booking com totalprice \"muito\", depositpaid \"talvez\" e datas \"ontem\"/\"amanhã\"",
+      "expected": "4xx recusando a reserva",
+      "actual": "200 e reserva gravada com totalprice null e datas 0NaN-aN-aN",
+      "environment": "restful-booker",
+      "rationale": null,
+      "severityRationale": "Corrupção silenciosa de dados de negócio, sem erro para quem chamou.",
+      "priorityRationale": "Qualquer integração com bug de serialização grava dados inválidos; corrigir antes de novos clientes.",
+      "createdAt": "2026-12-02T19:25:39.436Z"
+    }
+  ],
+  "recommendations": [],
+  "log": [
+    {
+      "at": "2026-12-02T19:24:49.060Z",
+      "action": "requirement",
+      "detail": "REQ-001"
+    },
+    {
+      "at": "2026-12-02T19:24:49.061Z",
+      "action": "requirement",
+      "detail": "REQ-002"
+    },
+    {
+      "at": "2026-12-02T19:24:49.061Z",
+      "action": "requirement",
+      "detail": "REQ-003"
+    },
+    {
+      "at": "2026-12-02T19:24:49.061Z",
+      "action": "scenario",
+      "detail": "SCN-001"
+    },
+    {
+      "at": "2026-12-02T19:24:49.061Z",
+      "action": "scenario",
+      "detail": "SCN-002"
+    },
+    {
+      "at": "2026-12-02T19:24:49.061Z",
+      "action": "scenario",
+      "detail": "SCN-003"
+    },
+    {
+      "at": "2026-12-02T19:24:49.150Z",
+      "action": "documentation",
+      "detail": "SCN-001"
+    },
+    {
+      "at": "2026-12-02T19:24:49.241Z",
+      "action": "phase",
+      "detail": "requirements -> done"
+    },
+    {
+      "at": "2026-12-02T19:24:49.331Z",
+      "action": "phase",
+      "detail": "risks -> done"
+    },
+    {
+      "at": "2026-12-02T19:24:49.426Z",
+      "action": "phase",
+      "detail": "strategy -> done"
+    },
+    {
+      "at": "2026-12-02T19:24:49.515Z",
+      "action": "phase",
+      "detail": "design -> done"
+    },
+    {
+      "at": "2026-12-02T19:24:50.878Z",
+      "action": "execution",
+      "detail": "EXE-001 SCN-001 passed"
+    },
+    {
+      "at": "2026-12-02T19:24:50.881Z",
+      "action": "execution",
+      "detail": "EXE-002 SCN-002 failed"
+    },
+    {
+      "at": "2026-12-02T19:24:51.863Z",
+      "action": "execution",
+      "detail": "EXE-003 SCN-003 passed"
+    },
+    {
+      "at": "2026-12-02T19:25:39.337Z",
+      "action": "phase",
+      "detail": "execution -> done"
+    },
+    {
+      "at": "2026-12-02T19:25:39.438Z",
+      "action": "finding",
+      "detail": "FND-001 defect"
+    },
+    {
+      "at": "2026-12-02T19:25:39.537Z",
+      "action": "phase",
+      "detail": "triage -> done"
+    },
+    {
+      "at": "2026-12-02T19:25:39.627Z",
+      "action": "phase",
+      "detail": "audit -> done"
+    },
+    {
+      "at": "2026-12-02T19:25:39.717Z",
+      "action": "phase",
+      "detail": "report -> done"
+    }
+  ]
+}

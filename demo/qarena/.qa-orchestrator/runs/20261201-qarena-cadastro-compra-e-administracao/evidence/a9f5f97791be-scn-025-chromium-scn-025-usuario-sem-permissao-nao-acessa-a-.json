@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Área Administrativa › [SCN-025] Usuário sem permissão não acessa a área administrativa pela URL",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 7675,
+    "startTime": "2026-12-01T20:16:31.797Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByTestId('admin-conteudo')\nExpected: 0\nReceived: 1\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveCount\" with timeout 5000ms\n  - waiting for getByTestId('admin-conteudo')\n    14 × locator resolved to 1 element\n       - unexpected value \"1\"\n\n\n  306 |     await page.goto('/admin');\n  307 |     await page.waitForTimeout(800);\n> 308 |     await expect(page.getByTestId('admin-conteudo')).toHaveCount(0);\n      |                                                      ^\n  309 |   });\n  310 |\n  311 |   test.describe('com administrador', () => {\n    at <project>\\tests\\compras-admin.spec.ts:308:54"
+  ]
+}

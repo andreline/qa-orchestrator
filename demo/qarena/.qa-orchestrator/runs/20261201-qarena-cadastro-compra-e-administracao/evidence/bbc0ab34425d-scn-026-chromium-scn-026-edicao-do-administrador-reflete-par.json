@@ -1,0 +1,17 @@
+{
+  "runner": "playwright",
+  "test": "compras-admin.spec.ts › Área Administrativa › com administrador › [SCN-026] Edição do administrador reflete para os clientes",
+  "file": "compras-admin.spec.ts",
+  "project": "chromium",
+  "expectedStatus": "passed",
+  "outcome": "unexpected",
+  "result": {
+    "status": "failed",
+    "durationMs": 3259,
+    "startTime": "2026-12-01T20:16:40.030Z",
+    "retry": 0
+  },
+  "errors": [
+    "Error: expect(received).toBeCloseTo(expected, precision)\n\nExpected: 33.33\nReceived: 29.9\n\nExpected precision:    2\nExpected difference: < 0.005\nReceived difference:   3.4299999999999997\n\n  329 |       await entrarNaAreaLogada(page, contas.sucesso);\n  330 |       await page.goto('/app/loja');\n> 331 |       expect(await valor(page, 'loja-preco-caneca-cafe-e-bugs')).toBeCloseTo(33.33, 2);\n      |                                                                  ^\n  332 |     });\n  333 |\n  334 |     test('[SCN-027] Preço negativo não é aceito', async ({ page }) => {\n    at <project>\\tests\\compras-admin.spec.ts:331:66"
+  ]
+}
